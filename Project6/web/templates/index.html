@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>边缘网关管理</h1>
+                <p>云原生工业物联网平台</p>
+            </div>
+            <nav class="menu">
+                <div class="menu-item active" data-page="dashboard">
+                    <span class="icon">📊</span>
+                    <span>总览仪表盘</span>
+                </div>
+                <div class="menu-item" data-page="nodes">
+                    <span class="icon">🖥️</span>
+                    <span>边缘节点</span>
+                </div>
+                <div class="menu-item" data-page="devices">
+                    <span class="icon">📡</span>
+                    <span>终端设备</span>
+                </div>
+                <div class="menu-item" data-page="deployments">
+                    <span class="icon">🚀</span>
+                    <span>应用部署</span>
+                </div>
+                <div class="menu-item" data-page="clusters">
+                    <span class="icon">☸️</span>
+                    <span>集群管理</span>
+                </div>
+                <div class="menu-item" data-page="scheduler">
+                    <span class="icon">⚙️</span>
+                    <span>算力调度</span>
+                </div>
+                <div class="menu-item" data-page="alerts">
+                    <span class="icon">⚠️</span>
+                    <span>告警中心</span>
+                </div>
+                <div class="menu-item" data-page="cache">
+                    <span class="icon">💾</span>
+                    <span>数据缓存</span>
+                </div>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb" id="breadcrumb">总览仪表盘</div>
+                <div class="top-actions">
+                    <span class="status-badge online">● 系统运行中</span>
+                    <span class="time-display" id="time-display"></span>
+                </div>
+            </header>
+            <div class="content-area" id="content-area">
+            </div>
+        </main>
+    </div>
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">标题</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
