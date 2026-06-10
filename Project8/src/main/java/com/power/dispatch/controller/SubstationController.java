@@ -23,6 +23,28 @@ public class SubstationController {
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
             @RequestParam(required = false) String regionCode,
+            @RequestParam(required = false) Integer runStatus,
+            @RequestParam(required = false) String keyword) {
+        LambdaQueryWrapper<Substation> wrapper = new LambdaQueryWrapper<>();
+        if (regionCode != null && !regionCode.isEmpty()) {
+            wrapper.eq(Substation::getRegionCode, regionCode);
+        }
+        if (runStatus != null) {
+            wrapper.eq(Substation::getRunStatus, runStatus);
+        }
+        if (keyword != null && !keyword.isEmpty()) {
+            wrapper.and(w -> w.like(Substation::getStationName, keyword)
+                    .or().like(Substation::getStationCode, keyword));
+        }
+        wrapper.orderByDesc(Substation::getCreateTime);
+        IPage<Substation> result = substationMapper.selectPage(new Page<>(page, size), wrapper);
+        return Result.success(PageResult.of(
+                result.getTotal(), result.getPages(), result.getCurrent(), result.getSize(), result.getRecords()));
+    }
+
+    @GetMapping("/list")
+    public Result<java.util.List<Substation>> list(
+            @RequestParam(required = false) String regionCode,
             @RequestParam(required = false) Integer runStatus) {
         LambdaQueryWrapper<Substation> wrapper = new LambdaQueryWrapper<>();
         if (regionCode != null && !regionCode.isEmpty()) {
@@ -32,9 +54,7 @@ public class SubstationController {
             wrapper.eq(Substation::getRunStatus, runStatus);
         }
         wrapper.orderByDesc(Substation::getCreateTime);
-        IPage<Substation> result = substationMapper.selectPage(new Page<>(page, size), wrapper);
-        return Result.success(PageResult.of(
-                result.getTotal(), result.getPages(), result.getCurrent(), result.getSize(), result.getRecords()));
+        return Result.success(substationMapper.selectList(wrapper));
     }
 
     @GetMapping("/{id}")

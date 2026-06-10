@@ -933,7 +933,7 @@ const app = createApp({
         const substationOpts = ref([]);
         const loadSubstationOpts = async () => {
             if (substationOpts.value.length) return;
-            try { const res = await axiosInstance.get('/substation/list', {params:{size:500}}); if (res.code===200) substationOpts.value = res.data.records || res.data || []; }
+            try { const res = await axiosInstance.get('/substation/list'); if (res.code===200) substationOpts.value = res.data || []; }
             catch (e) {}
         };
 
