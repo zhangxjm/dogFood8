@@ -1,0 +1,64 @@
+server:
+  port: 9003
+
+spring:
+  application:
+    name: diagnosis-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8721
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/diagnosis.db
+    username: admin
+    password: admin
+  rocketmq:
+    name-server: localhost:9876
+    producer:
+      group: diagnosis-producer-group
+      send-message-timeout: 3000
+      retry-times-when-send-failed: 2
+      retry-times-when-send-async-failed: 2
+    consumer:
+      group: diagnosis-consumer-group
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+seata:
+  enabled: true
+  application-id: diagnosis-service
+  tx-service-group: my_test_tx_group
+  service:
+    vgroup-mapping:
+      my_test_tx_group: default
+    grouplist:
+      default: 127.0.0.1:8091
+  registry:
+    type: file
+  config:
+    type: file
+
+diagnosis:
+  threshold:
+    attitude-angle-deviation: 5.0
+    orbit-parameter-deviation: 0.01
+  z-score-threshold: 3.0
+  topics:
+    attitude: ATTITUDE_DATA_TOPIC
+    orbit: ORBIT_DATA_TOPIC
+    payload: PAYLOAD_DATA_TOPIC
+    fault-alert: FAULT_ALERT_TOPIC

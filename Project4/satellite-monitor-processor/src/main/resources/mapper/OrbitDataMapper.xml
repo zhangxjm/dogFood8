@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.satellite.monitor.processor.mapper.OrbitDataMapper">
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO orbit_data (id, satellite_id, semi_major_axis, eccentricity, inclination, raan,
+                                arg_perigee, true_anomaly, position_x, position_y, position_z,
+                                velocity_x, velocity_y, velocity_z, collect_time, create_time, deleted)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.satelliteId}, #{item.semiMajorAxis}, #{item.eccentricity},
+             #{item.inclination}, #{item.raan}, #{item.argPerigee}, #{item.trueAnomaly},
+             #{item.positionX}, #{item.positionY}, #{item.positionZ},
+             #{item.velocityX}, #{item.velocityY}, #{item.velocityZ},
+             #{item.collectTime}, #{item.createTime}, 0)
+        </foreach>
+    </insert>
+
+</mapper>

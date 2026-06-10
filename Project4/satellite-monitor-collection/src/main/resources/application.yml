@@ -1,0 +1,58 @@
+server:
+  port: 9001
+
+spring:
+  application:
+    name: collection-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8719
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/collection.db
+    username: admin
+    password: admin
+  rocketmq:
+    name-server: localhost:9876
+    producer:
+      group: collection-producer-group
+      send-message-timeout: 3000
+      retry-times-when-send-failed: 2
+      retry-times-when-send-async-failed: 2
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+seata:
+  enabled: true
+  application-id: collection-service
+  tx-service-group: my_test_tx_group
+  service:
+    vgroup-mapping:
+      my_test_tx_group: default
+    grouplist:
+      default: 127.0.0.1:8091
+  registry:
+    type: file
+  config:
+    type: file
+
+telemetry:
+  batch:
+    size: 1000
+    flush-interval: 100
+  queue:
+    capacity: 100000

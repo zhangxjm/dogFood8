@@ -1,0 +1,53 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+      eager: true
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: collection-service
+          uri: lb://collection-service
+          predicates:
+            - Path=/collection/**
+          filters:
+            - StripPrefix=1
+
+        - id: processor-service
+          uri: lb://processor-service
+          predicates:
+            - Path=/processor/**
+          filters:
+            - StripPrefix=1
+
+        - id: diagnosis-service
+          uri: lb://diagnosis-service
+          predicates:
+            - Path=/diagnosis/**
+          filters:
+            - StripPrefix=1
+
+        - id: command-service
+          uri: lb://command-service
+          predicates:
+            - Path=/command/**
+          filters:
+            - StripPrefix=1
+
+        - id: trace-service
+          uri: lb://trace-service
+          predicates:
+            - Path=/trace/**
+          filters:
+            - StripPrefix=1

@@ -1,0 +1,54 @@
+server:
+  port: 9004
+
+spring:
+  application:
+    name: command-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+        port: 8722
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/command.db
+    username: admin
+    password: admin
+  rocketmq:
+    name-server: localhost:9876
+    producer:
+      group: command-producer-group
+      send-message-timeout: 3000
+      retry-times-when-send-failed: 2
+      retry-times-when-send-async-failed: 2
+    consumer:
+      group: command-ack-consumer-group
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_id
+
+seata:
+  enabled: true
+  application-id: command-service
+  tx-service-group: my_test_tx_group
+  service:
+    vgroup-mapping:
+      my_test_tx_group: default
+    grouplist:
+      default: 127.0.0.1:8091
+  registry:
+    type: file
+  config:
+    type: file
+
+command:
+  max-retry: 3
+  operator-sign-secret: SatelliteMonitorOperatorSecret2024

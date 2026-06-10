@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.satellite.monitor.processor.mapper.AttitudeDataMapper">
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO attitude_data (id, satellite_id, roll_angle, pitch_angle, yaw_angle,
+                                   roll_rate, pitch_rate, yaw_rate, control_mode, collect_time, create_time, deleted)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.id}, #{item.satelliteId}, #{item.rollAngle}, #{item.pitchAngle}, #{item.yawAngle},
+             #{item.rollRate}, #{item.pitchRate}, #{item.yawRate}, #{item.controlMode},
+             #{item.collectTime}, #{item.createTime}, 0)
+        </foreach>
+    </insert>
+
+</mapper>

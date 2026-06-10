@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  nacos:
+    image: nacos/nacos-server:latest
+    container_name: nacos
+    ports:
+      - "8848:8848"
+    environment:
+      - MODE=standalone
+    networks:
+      - satellite-network
+
+  seata-server:
+    image: seataio/seata-server:1.4.2
+    container_name: seata-server
+    ports:
+      - "8091:8091"
+    environment:
+      - SEATA_PORT=8091
+      - STORE_MODE=file
+      - SEATA_IP=127.0.0.1
+    depends_on:
+      - nacos
+    networks:
+      - satellite-network
+
+  rocketmq-namesrv:
+    image: apache/rocketmq:4.9.4
+    container_name: rocketmq-namesrv
+    ports:
+      - "9876:9876"
+    command: sh mqnamesrv
+    networks:
+      - satellite-network
+
+  rocketmq-broker:
+    image: apache/rocketmq:4.9.4
+    container_name: rocketmq-broker
+    ports:
+      - "10911:10911"
+      - "10909:10909"
+    environment:
+      - NAMESRV_ADDR=rocketmq-namesrv:9876
+    command: sh mqbroker -n rocketmq-namesrv:9876 -c ../conf/broker.conf autoCreateTopicEnable=true
+    depends_on:
+      - rocketmq-namesrv
+    networks:
+      - satellite-network
+
+  sentinel-dashboard:
+    image: bladex/sentinel-dashboard:1.8.1
+    container_name: sentinel-dashboard
+    ports:
+      - "8858:8858"
+    networks:
+      - satellite-network
+
+networks:
+  satellite-network:
+    driver: bridge

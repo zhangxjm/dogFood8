@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.satellite.monitor.collection.mapper.TelemetryRawDataMapper">
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO telemetry_raw_data (station_code, satellite_id, data_type, payload, collect_time, create_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.stationCode}, #{item.satelliteId}, #{item.dataType}, #{item.payload}, #{item.collectTime}, #{item.createTime})
+        </foreach>
+    </insert>
+
+</mapper>
