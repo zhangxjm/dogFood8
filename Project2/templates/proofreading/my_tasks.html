@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}我的任务 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">我的校对任务</h1>
+    <a href="{% url 'proofreading:task_list' %}" class="btn btn-secondary">任务大厅</a>
+</div>
+
+<div class="filter-bar">
+    <form method="get" style="display: flex; gap: 10px;">
+        <select name="status" onchange="this.form.submit()">
+            <option value="">全部状态</option>
+            <option value="in_progress" {% if status == 'in_progress' %}selected{% endif %}>进行中</option>
+            <option value="completed" {% if status == 'completed' %}selected{% endif %}>已完成</option>
+        </select>
+    </form>
+</div>
+
+{% if tasks %}
+    <div class="card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>书籍</th>
+                    <th>页码</th>
+                    <th>状态</th>
+                    <th>领取时间</th>
+                    <th>完成时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.page.book.title }}</td>
+                        <td>第 {{ task.page.page_number }} 页</td>
+                        <td><span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span></td>
+                        <td>{{ task.assigned_at|date:'Y-m-d H:i' }}</td>
+                        <td>{{ task.completed_at|date:'Y-m-d H:i'|default:'-' }}</td>
+                        <td>
+                            <a href="{% url 'proofreading:proofread_page' task.page.id %}" class="btn btn-sm btn-primary">
+                                {% if task.status == 'in_progress' %}继续校对{% else %}查看{% endif %}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if tasks.has_other_pages %}
+        <div class="pagination">
+            {% if tasks.has_previous %}
+                <a href="?page={{ tasks.previous_page_number }}{% if status %}&status={{ status }}{% endif %}">上一页</a>
+            {% endif %}
+            {% for i in tasks.paginator.page_range %}
+                {% if tasks.number == i %}
+                    <span class="current">{{ i }}</span>
+                {% else %}
+                    <a href="?page={{ i }}{% if status %}&status={{ status }}{% endif %}">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if tasks.has_next %}
+                <a href="?page={{ tasks.next_page_number }}{% if status %}&status={{ status }}{% endif %}">下一页</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="card" style="text-align: center; padding: 60px;">
+        <p style="font-size: 48px; margin-bottom: 20px;">📋</p>
+        <p style="color: #666;">您还没有领取任何校对任务</p>
+        <a href="{% url 'proofreading:task_list' %}" class="btn btn-primary" style="margin-top: 20px;">去领取任务</a>
+    </div>
+{% endif %}
+{% endblock %}

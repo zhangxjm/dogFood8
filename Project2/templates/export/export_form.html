@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}导出电子书 - {{ book.title }}{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <a href="{% url 'books:book_detail' book.id %}">{{ book.title }}</a>
+    <span>›</span>
+    <span>导出电子书</span>
+</div>
+
+<div class="card" style="max-width: 500px; margin: 50px auto;">
+    <h2 class="card-title">导出电子书</h2>
+    <p style="color: #666; margin-bottom: 20px;">选择导出格式，系统将自动生成电子书文件。</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>导出格式</label>
+            <div style="display: flex; gap: 20px;">
+                <label style="flex: 1; padding: 20px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; text-align: center;">
+                    <input type="radio" name="export_type" value="pdf" checked style="margin-bottom: 10px;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📄</div>
+                    <div><strong>PDF格式</strong></div>
+                    <div style="font-size: 12px; color: #999;">适合打印和阅读</div>
+                </label>
+                <label style="flex: 1; padding: 20px; border: 2px solid #ddd; border-radius: 8px; cursor: pointer; text-align: center;">
+                    <input type="radio" name="export_type" value="epub" style="margin-bottom: 10px;">
+                    <div style="font-size: 36px; margin-bottom: 10px;">📱</div>
+                    <div><strong>EPUB格式</strong></div>
+                    <div style="font-size: 12px; color: #999;">适合手机和平板</div>
+                </label>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">开始导出</button>
+            <a href="{% url 'books:book_detail' book.id %}" class="btn btn-secondary" style="width: 100%; margin-top: 10px;">返回</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

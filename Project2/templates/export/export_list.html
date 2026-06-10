@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}我的导出 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">我的导出</h1>
+</div>
+
+{% if tasks %}
+    <div class="card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>书籍</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th>创建时间</th>
+                    <th>完成时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.book.title }}</td>
+                        <td>{{ task.get_export_type_display }}</td>
+                        <td><span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span></td>
+                        <td>{{ task.created_at|date:'Y-m-d H:i' }}</td>
+                        <td>{{ task.completed_at|date:'Y-m-d H:i'|default:'-' }}</td>
+                        <td>
+                            {% if task.status == 'completed' and task.file %}
+                                <a href="{% url 'export:export_download' task.id %}" class="btn btn-sm btn-success">下载</a>
+                            {% endif %}
+                            <form method="post" action="{% url 'export:export_delete' task.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('确定删除吗？');">删除</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if tasks.has_other_pages %}
+        <div class="pagination">
+            {% if tasks.has_previous %}
+                <a href="?page={{ tasks.previous_page_number }}">上一页</a>
+            {% endif %}
+            {% for i in tasks.paginator.page_range %}
+                {% if tasks.number == i %}
+                    <span class="current">{{ i }}</span>
+                {% else %}
+                    <a href="?page={{ i }}">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if tasks.has_next %}
+                <a href="?page={{ tasks.next_page_number }}">下一页</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="card" style="text-align: center; padding: 60px;">
+        <p style="font-size: 48px; margin-bottom: 20px;">📥</p>
+        <p style="color: #666;">暂无导出记录</p>
+        <p style="color: #999; margin-top: 10px;">去书籍详情页导出电子书吧</p>
+    </div>
+{% endif %}
+{% endblock %}

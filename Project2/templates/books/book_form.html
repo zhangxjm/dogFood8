@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <span>{{ title }}</span>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">{{ title }}</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: red; font-size: 12px; margin-top: 5px;">
+                        {% for error in field.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">保存</button>
+        <a href="javascript:history.back()" class="btn btn-secondary">取消</a>
+    </form>
+</div>
+{% endblock %}

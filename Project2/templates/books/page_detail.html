@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}第 {{ page.page_number }} 页 - {{ page.book.title }}{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <a href="{% url 'books:book_detail' page.book.id %}">{{ page.book.title }}</a>
+    <span>›</span>
+    <span>第 {{ page.page_number }} 页</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">第 {{ page.page_number }} 页</h1>
+    <div>
+        <span class="status-badge status-{{ page.status }}">{{ page.get_status_display }}</span>
+        {% if user.is_authenticated %}
+            <a href="{% url 'proofreading:proofread_page' page.id %}" class="btn btn-primary" style="margin-left: 10px;">开始校对</a>
+            <a href="{% url 'comments:annotation_create' page.id %}" class="btn btn-secondary">添加注释</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div>
+            <h3>原图</h3>
+            <div style="text-align: center; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                <img src="{{ page.image.url }}" alt="第{{ page.page_number }}页原图" style="max-width: 100%; max-height: 500px;">
+            </div>
+        </div>
+        <div>
+            <h3>修复后</h3>
+            <div style="text-align: center; padding: 20px; background: #f9f9f9; border-radius: 8px; min-height: 200px;">
+                {% if page.cleaned_image %}
+                    <img src="{{ page.cleaned_image.url }}" alt="第{{ page.page_number }}页修复后" style="max-width: 100%; max-height: 500px;">
+                {% else %}
+                    <p style="color: #999; padding: 50px 0;">暂无修复后图片</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">OCR识别文本</h2>
+    <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; line-height: 2; font-size: 16px;">
+        {% if page.ocr_text %}
+            {{ page.ocr_text|linebreaks }}
+        {% else %}
+            <p style="color: #999;">暂无OCR识别结果</p>
+        {% endif %}
+    </div>
+    <p style="margin-top: 10px; color: #666; font-size: 13px;">
+        OCR置信度：{{ page.ocr_confidence|floatformat:1 }}%
+    </p>
+</div>
+
+<div class="card">
+    <h2 class="card-title">页面注释 ({{ annotations|length }})</h2>
+    {% if annotations %}
+        {% for annotation in annotations %}
+            <div class="annotation-item">
+                <span class="annotation-type">{{ annotation.get_annotation_type_display }}</span>
+                <p style="margin: 5px 0;"><strong>{{ annotation.author.username }}</strong> · {{ annotation.created_at|date:'Y-m-d H:i' }}</p>
+                <p style="color: #555;">{{ annotation.annotation_text }}</p>
+                <a href="{% url 'comments:annotation_detail' annotation.id %}" style="color: #8b4513;">查看详情</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="color: #666;">暂无注释</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2 class="card-title">版本历史</h2>
+    <p><a href="{% url 'proofreading:version_history' page.id %}" style="color: #8b4513;">查看所有校对版本</a></p>
+</div>
+{% endblock %}

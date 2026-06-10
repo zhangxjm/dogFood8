@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}登录 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 50px auto;">
+    <h2 class="card-title">用户登录</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: red; font-size: 12px; margin-top: 5px;">
+                        {% for error in field.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">登录</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px; color: #666;">
+        还没有账号？<a href="{% url 'users:register' %}">立即注册</a>
+    </p>
+</div>
+{% endblock %}

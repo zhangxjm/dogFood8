@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}校对 - 第{{ page.page_number }}页{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <a href="{% url 'books:book_detail' page.book.id %}">{{ page.book.title }}</a>
+    <span>›</span>
+    <a href="{% url 'books:page_detail' page.id %}">第 {{ page.page_number }} 页</a>
+    <span>›</span>
+    <span>校对</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">在线校对 - 第 {{ page.page_number }} 页</h1>
+    <div>
+        <a href="{% url 'proofreading:version_history' page.id %}" class="btn btn-secondary">版本历史</a>
+        <a href="{% url 'proofreading:version_compare' page.id %}" class="btn btn-secondary">版本对比</a>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <div class="proofread-container">
+        <div class="proofread-image">
+            <h3>页面图像</h3>
+            {% if page.cleaned_image %}
+                <img src="{{ page.cleaned_image.url }}" alt="页面图像">
+            {% else %}
+                <img src="{{ page.image.url }}" alt="页面图像">
+            {% endif %}
+            <div style="margin-top: 15px; text-align: left;">
+                <p style="color: #666; font-size: 13px;">
+                    状态：<span class="status-badge status-{{ page.status }}">{{ page.get_status_display }}</span>
+                </p>
+                {% if task %}
+                    <p style="color: #666; font-size: 13px; margin-top: 5px;">
+                        任务状态：{{ task.get_status_display }}
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="proofread-text">
+            <h3>校对文本</h3>
+            {{ form.text }}
+            <div style="margin-top: 15px;">
+                <div class="form-group">
+                    {{ form.comment.label_tag }}
+                    {{ form.comment }}
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">保存校对结果</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+{% if versions %}
+<div class="card" style="margin-top: 30px;">
+    <h2 class="card-title">历史版本</h2>
+    <div class="version-timeline">
+        {% for version in versions|slice:":5" %}
+            <div class="version-item">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>版本 {{ version.version_number }}</strong>
+                        {% if version.is_approved %}
+                            <span class="status-badge status-completed" style="margin-left: 10px;">已通过</span>
+                        {% endif %}
+                    </div>
+                    <span style="color: #999; font-size: 13px;">
+                        {{ version.proofreader.username|default:'系统' }} · {{ version.created_at|date:'Y-m-d H:i' }}
+                    </span>
+                </div>
+                {% if version.comment %}
+                    <p style="color: #666; margin-top: 5px; font-size: 13px;">说明：{{ version.comment }}</p>
+                {% endif %}
+                <a href="{% url 'proofreading:version_detail' version.id %}" style="color: #8b4513; font-size: 13px;">查看详情</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

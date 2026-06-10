@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}古籍数字化修复协作平台{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'books:book_list' %}" class="navbar-brand">古籍修复协作平台</a>
+            <ul class="navbar-nav">
+                <li><a href="{% url 'books:book_list' %}">书籍库</a></li>
+                <li><a href="{% url 'proofreading:task_list' %}">校对任务</a></li>
+                <li><a href="{% url 'comments:annotation_list' %}">注释讨论</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'export:export_list' %}">我的导出</a></li>
+                    <li><a href="{% url 'users:profile' %}">{{ user.username }}</a></li>
+                    <li><a href="{% url 'users:logout' %}">退出</a></li>
+                {% else %}
+                    <li><a href="{% url 'users:login' %}">登录</a></li>
+                    <li><a href="{% url 'users:register' %}">注册</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 古籍数字化修复协作平台 - 传承文明，修复经典</p>
+        </div>
+    </footer>
+</body>
+</html>

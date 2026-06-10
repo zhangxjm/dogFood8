@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}删除确认{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 50px auto; text-align: center;">
+    <h2 class="card-title">确认删除</h2>
+    <p style="margin: 20px 0; color: #666;">
+        确定要删除第 {{ page.page_number }} 页吗？此操作不可撤销。
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">确认删除</button>
+        <a href="{% url 'books:page_detail' page.id %}" class="btn btn-secondary">取消</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}编辑资料 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <h2 class="card-title">编辑个人资料</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div style="color: red; font-size: 12px; margin-top: 5px;">
+                        {% for error in field.errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">保存修改</button>
+        <a href="{% url 'users:profile' %}" class="btn btn-secondary">取消</a>
+    </form>
+</div>
+{% endblock %}

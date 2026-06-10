@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}个人中心 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">个人中心</h1>
+    <a href="{% url 'users:profile_edit' %}" class="btn btn-primary">编辑资料</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ user.proofread_count }}</div>
+        <div class="stat-label">校对页数</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ user.contribution_points }}</div>
+        <div class="stat-label">贡献积分</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ user.uploaded_books.count }}</div>
+        <div class="stat-label">上传书籍</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ user.annotations.count }}</div>
+        <div class="stat-label">注释数量</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">基本信息</h2>
+    <table class="table">
+        <tr>
+            <th style="width: 150px;">用户名</th>
+            <td>{{ user.username }}</td>
+        </tr>
+        <tr>
+            <th>昵称</th>
+            <td>{{ user.nickname|default:'未设置' }}</td>
+        </tr>
+        <tr>
+            <th>邮箱</th>
+            <td>{{ user.email }}</td>
+        </tr>
+        <tr>
+            <th>个人简介</th>
+            <td>{{ user.bio|default:'未设置' }}</td>
+        </tr>
+        <tr>
+            <th>注册时间</th>
+            <td>{{ user.date_joined|date:'Y-m-d H:i' }}</td>
+        </tr>
+    </table>
+</div>
+{% endblock %}

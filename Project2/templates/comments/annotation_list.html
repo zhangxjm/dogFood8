@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}注释讨论 - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">
+        {% if book %}{{ book.title }} - 注释列表{% else %}全部注释{% endif %}
+    </h1>
+</div>
+
+<div class="filter-bar">
+    <form method="get" style="display: flex; gap: 10px;">
+        <select name="type" onchange="this.form.submit()">
+            <option value="">全部类型</option>
+            <option value="text" {% if annotation_type == 'text' %}selected{% endif %}>文字注释</option>
+            <option value="translation" {% if annotation_type == 'translation' %}selected{% endif %}>译文</option>
+            <option value="punctuation" {% if annotation_type == 'punctuation' %}selected{% endif %}>标点标注</option>
+            <option value="note" {% if annotation_type == 'note' %}selected{% endif %}>备注</option>
+            <option value="error" {% if annotation_type == 'error' %}selected{% endif %}>勘误</option>
+        </select>
+        <select name="resolved" onchange="this.form.submit()">
+            <option value="">全部状态</option>
+            <option value="false" {% if is_resolved == 'false' %}selected{% endif %}>未解决</option>
+            <option value="true" {% if is_resolved == 'true' %}selected{% endif %}>已解决</option>
+        </select>
+    </form>
+</div>
+
+{% if annotations %}
+    <div class="card">
+        {% for annotation in annotations %}
+            <div class="annotation-item" style="margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #eee;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span class="annotation-type">{{ annotation.get_annotation_type_display }}</span>
+                        {% if annotation.is_resolved %}
+                            <span class="status-badge status-completed" style="margin-left: 10px;">已解决</span>
+                        {% else %}
+                            <span class="status-badge status-pending" style="margin-left: 10px;">未解决</span>
+                        {% endif %}
+                    </div>
+                    <span style="color: #999; font-size: 13px;">
+                        {{ annotation.author.username|default:'匿名' }} · {{ annotation.created_at|date:'Y-m-d H:i' }}
+                    </span>
+                </div>
+                <p style="margin: 10px 0;">
+                    <strong>书籍：</strong>{{ annotation.book.title }} - 第 {{ annotation.page.page_number }} 页
+                </p>
+                {% if annotation.original_text %}
+                    <div style="background: #f9f9f9; padding: 10px; border-radius: 4px; margin: 10px 0;">
+                        <strong>原文：</strong>{{ annotation.original_text }}
+                    </div>
+                {% endif %}
+                <p style="color: #555; line-height: 1.8;">{{ annotation.annotation_text }}</p>
+                <div style="margin-top: 10px;">
+                    <a href="{% url 'comments:annotation_detail' annotation.id %}" class="btn btn-sm btn-primary">查看详情</a>
+                    {% if annotation.page %}
+                        <a href="{% url 'books:page_detail' annotation.page.id %}" class="btn btn-sm btn-secondary">查看页面</a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if annotations.has_other_pages %}
+        <div class="pagination">
+            {% if annotations.has_previous %}
+                <a href="?page={{ annotations.previous_page_number }}{% if annotation_type %}&type={{ annotation_type }}{% endif %}{% if is_resolved %}&resolved={{ is_resolved }}{% endif %}">上一页</a>
+            {% endif %}
+            {% for i in annotations.paginator.page_range %}
+                {% if annotations.number == i %}
+                    <span class="current">{{ i }}</span>
+                {% else %}
+                    <a href="?page={{ i }}{% if annotation_type %}&type={{ annotation_type }}{% endif %}{% if is_resolved %}&resolved={{ is_resolved }}{% endif %}">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+            {% if annotations.has_next %}
+                <a href="?page={{ annotations.next_page_number }}{% if annotation_type %}&type={{ annotation_type }}{% endif %}{% if is_resolved %}&resolved={{ is_resolved }}{% endif %}">下一页</a>
+            {% endif %}
+        </div>
+    {% endif %}
+{% else %}
+    <div class="card" style="text-align: center; padding: 60px;">
+        <p style="font-size: 48px; margin-bottom: 20px;">💬</p>
+        <p style="color: #666;">暂无注释</p>
+    </div>
+{% endif %}
+{% endblock %}

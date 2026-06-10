@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}版本历史 - 第{{ page.page_number }}页{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <a href="{% url 'books:book_detail' page.book.id %}">{{ page.book.title }}</a>
+    <span>›</span>
+    <a href="{% url 'books:page_detail' page.id %}">第 {{ page.page_number }} 页</a>
+    <span>›</span>
+    <span>版本历史</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">版本历史 - 第 {{ page.page_number }} 页</h1>
+    <div>
+        <a href="{% url 'proofreading:version_compare' page.id %}" class="btn btn-secondary">版本对比</a>
+        <a href="{% url 'proofreading:proofread_page' page.id %}" class="btn btn-primary">返回校对</a>
+    </div>
+</div>
+
+{% if versions %}
+    <div class="version-timeline">
+        {% for version in versions %}
+            <div class="version-item">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h3 style="margin-bottom: 5px;">版本 {{ version.version_number }}</h3>
+                        {% if version.is_approved %}
+                            <span class="status-badge status-completed">已通过审核</span>
+                        {% endif %}
+                        {% if version.comment %}
+                            <p style="color: #666; margin-top: 8px;">{{ version.comment }}</p>
+                        {% endif %}
+                    </div>
+                    <div style="text-align: right;">
+                        <p style="color: #666; font-size: 13px;">校对者：{{ version.proofreader.username|default:'系统' }}</p>
+                        <p style="color: #999; font-size: 12px;">{{ version.created_at|date:'Y-m-d H:i:s' }}</p>
+                    </div>
+                </div>
+                <div style="margin-top: 15px; padding: 15px; background: #f9f9f9; border-radius: 4px; max-height: 200px; overflow-y: auto;">
+                    {{ version.text|linebreaks }}
+                </div>
+                <div style="margin-top: 10px;">
+                    <a href="{% url 'proofreading:version_detail' version.id %}" class="btn btn-sm btn-primary">查看详情</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card" style="text-align: center; padding: 60px;">
+        <p style="font-size: 48px; margin-bottom: 20px;">📜</p>
+        <p style="color: #666;">暂无校对版本</p>
+    </div>
+{% endif %}
+{% endblock %}

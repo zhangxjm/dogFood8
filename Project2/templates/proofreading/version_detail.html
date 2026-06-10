@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}版本详情 - 版本{{ version.version_number }}{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <a href="{% url 'books:book_detail' page.book.id %}">{{ page.book.title }}</a>
+    <span>›</span>
+    <a href="{% url 'books:page_detail' page.id %}">第 {{ page.page_number }} 页</a>
+    <span>›</span>
+    <a href="{% url 'proofreading:version_history' page.id %}">版本历史</a>
+    <span>›</span>
+    <span>版本 {{ version.version_number }}</span>
+</div>
+
+<div class="page-header">
+    <h1 class="page-title">版本 {{ version.version_number }} 详情</h1>
+    <div>
+        <a href="{% url 'proofreading:version_compare' page.id %}?version1={{ version.id }}" class="btn btn-secondary">对比版本</a>
+        <a href="{% url 'proofreading:proofread_page' page.id %}" class="btn btn-primary">返回校对</a>
+    </div>
+</div>
+
+<div class="card">
+    <table class="table">
+        <tr>
+            <th style="width: 150px;">版本号</th>
+            <td>{{ version.version_number }}</td>
+        </tr>
+        <tr>
+            <th>校对者</th>
+            <td>{{ version.proofreader.username|default:'系统' }}</td>
+        </tr>
+        <tr>
+            <th>创建时间</th>
+            <td>{{ version.created_at|date:'Y-m-d H:i:s' }}</td>
+        </tr>
+        <tr>
+            <th>版本说明</th>
+            <td>{{ version.comment|default:'无' }}</td>
+        </tr>
+        <tr>
+            <th>审核状态</th>
+            <td>
+                {% if version.is_approved %}
+                    <span class="status-badge status-completed">已通过</span>
+                    （审核者：{{ version.approved_by.username }}，{{ version.approved_at|date:'Y-m-d H:i' }}）
+                {% else %}
+                    <span class="status-badge status-pending">待审核</span>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h2 class="card-title">校对文本</h2>
+    <div style="padding: 20px; background: #f9f9f9; border-radius: 8px; line-height: 2; font-size: 16px; white-space: pre-wrap;">
+        {{ version.text }}
+    </div>
+</div>
+{% endblock %}

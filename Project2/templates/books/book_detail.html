@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} - 古籍修复协作平台{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'books:book_list' %}">书籍库</a>
+    <span>›</span>
+    <span>{{ book.title }}</span>
+</div>
+
+<div class="card">
+    <div style="display: flex; gap: 30px;">
+        <div class="book-cover" style="width: 200px; height: 280px; flex-shrink: 0;">
+            {% if book.cover_image %}
+                <img src="{{ book.cover_image.url }}" alt="{{ book.title }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 4px;">
+            {% else %}
+                📖
+            {% endif %}
+        </div>
+        <div style="flex: 1;">
+            <h1 class="page-title" style="margin-bottom: 15px;">{{ book.title }}</h1>
+            <p style="color: #666; margin-bottom: 10px;">
+                作者：{{ book.author|default:'佚名' }} &nbsp;&nbsp;
+                朝代：{{ book.dynasty|default:'未知' }}
+            </p>
+            <p style="color: #666; margin-bottom: 15px;">
+                状态：<span class="status-badge status-{{ book.status }}">{{ book.get_status_display }}</span>
+                &nbsp;&nbsp;
+                总页数：{{ book.total_pages }} 页
+            </p>
+            <div style="margin-bottom: 15px;">
+                <span style="color: #666;">校对进度：</span>
+                <div class="progress-bar" style="width: 300px; display: inline-block; vertical-align: middle;">
+                    <div class="progress-fill" style="width: {{ progress }}%;"></div>
+                </div>
+                <span style="margin-left: 10px;">{{ progress }}%</span>
+            </div>
+            <p style="color: #555; line-height: 1.8; margin-bottom: 20px;">
+                {{ book.description|default:'暂无简介' }}
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'books:page_upload' book.id %}" class="btn btn-primary">上传页面</a>
+                    <a href="{% url 'proofreading:task_list' %}?book_id={{ book.id }}" class="btn btn-success">参与校对</a>
+                    <a href="{% url 'export:export_create' book.id %}" class="btn btn-secondary">导出电子书</a>
+                    <a href="{% url 'comments:annotation_list_by_book' book.id %}" class="btn btn-secondary">查看注释</a>
+                    {% if user.is_staff or book.uploader == user %}
+                        <a href="{% url 'books:book_edit' book.id %}" class="btn btn-secondary">编辑信息</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="card-title">页面列表</h2>
+    {% if pages %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>页码</th>
+                    <th>状态</th>
+                    <th>OCR置信度</th>
+                    <th>更新时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in pages %}
+                    <tr>
+                        <td>第 {{ page.page_number }} 页</td>
+                        <td><span class="status-badge status-{{ page.status }}">{{ page.get_status_display }}</span></td>
+                        <td>{{ page.ocr_confidence|floatformat:1 }}%</td>
+                        <td>{{ page.updated_at|date:'Y-m-d H:i' }}</td>
+                        <td>
+                            <a href="{% url 'books:page_detail' page.id %}" class="btn btn-sm btn-primary">查看</a>
+                            <a href="{% url 'proofreading:proofread_page' page.id %}" class="btn btn-sm btn-success">校对</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if pages.has_other_pages %}
+            <div class="pagination">
+                {% if pages.has_previous %}
+                    <a href="?page={{ pages.previous_page_number }}">上一页</a>
+                {% endif %}
+                {% for i in pages.paginator.page_range %}
+                    {% if pages.number == i %}
+                        <span class="current">{{ i }}</span>
+                    {% else %}
+                        <a href="?page={{ i }}">{{ i }}</a>
+                    {% endif %}
+                {% endfor %}
+                {% if pages.has_next %}
+                    <a href="?page={{ pages.next_page_number }}">下一页</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        <p style="color: #666; text-align: center; padding: 40px;">暂无页面</p>
+    {% endif %}
+</div>
+{% endblock %}

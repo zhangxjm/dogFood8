@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}注释详情{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'comments:annotation_list' %}">全部注释</a>
+    <span>›</span>
+    <span>注释详情</span>
+</div>
+
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: start;">
+        <div>
+            <span class="annotation-type">{{ annotation.get_annotation_type_display }}</span>
+            {% if annotation.is_resolved %}
+                <span class="status-badge status-completed" style="margin-left: 10px;">已解决</span>
+            {% else %}
+                <span class="status-badge status-pending" style="margin-left: 10px;">未解决</span>
+            {% endif %}
+        </div>
+        <div style="text-align: right;">
+            <p><strong>{{ annotation.author.username|default:'匿名' }}</strong></p>
+            <p style="color: #999; font-size: 13px;">{{ annotation.created_at|date:'Y-m-d H:i:s' }}</p>
+        </div>
+    </div>
+
+    <div style="margin: 20px 0;">
+        <p><strong>书籍：</strong>
+            <a href="{% url 'books:book_detail' annotation.book.id %}">{{ annotation.book.title }}</a>
+            - 第 <a href="{% url 'books:page_detail' annotation.page.id %}">{{ annotation.page.page_number }} 页</a>
+        </p>
+        {% if annotation.text_position %}
+            <p><strong>位置：</strong>{{ annotation.text_position }}</p>
+        {% endif %}
+    </div>
+
+    {% if annotation.original_text %}
+        <div style="background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <p><strong>原文：</strong></p>
+            <p style="line-height: 2;">{{ annotation.original_text }}</p>
+        </div>
+    {% endif %}
+
+    <div style="background: #fffef5; padding: 15px; border-radius: 8px; border: 1px solid #f0e6c8;">
+        <p><strong>注释内容：</strong></p>
+        <p style="line-height: 2; white-space: pre-wrap;">{{ annotation.annotation_text }}</p>
+    </div>
+
+    {% if user.is_authenticated and not annotation.is_resolved %}
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <form method="post" action="{% url 'comments:annotation_resolve' annotation.id %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">标记为已解决</button>
+            </form>
+            {% if annotation.author == user or user.is_staff %}
+                <form method="post" action="{% url 'comments:annotation_delete' annotation.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">删除注释</button>
+                </form>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2 class="card-title">回复讨论 ({{ replies|length }})</h2>
+
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'comments:annotation_reply' annotation.id %}" style="margin-bottom: 20px;">
+            {% csrf_token %}
+            <div class="form-group">
+                {{ reply_form.content.label_tag }}
+                {{ reply_form.content }}
+            </div>
+            <button type="submit" class="btn btn-primary">发表回复</button>
+        </form>
+    {% endif %}
+
+    {% if replies %}
+        {% for reply in replies %}
+            <div style="padding: 15px; background: #f9f9f9; border-radius: 8px; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between;">
+                    <strong>{{ reply.author.username|default:'匿名' }}</strong>
+                    <span style="color: #999; font-size: 12px;">{{ reply.created_at|date:'Y-m-d H:i' }}</span>
+                </div>
+                <p style="margin-top: 8px; line-height: 1.8;">{{ reply.content }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p style="color: #666; text-align: center; padding: 20px;">暂无回复</p>
+    {% endif %}
+</div>
+{% endblock %}
