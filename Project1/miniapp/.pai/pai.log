@@ -1294,3 +1294,49 @@
 [13:06:29.034] [PAI SDK] Received event: log {"content":"✅  编译成功 6/10/2026, 1:06:30 PM\n\n","timestamp":1781067990289}
 [13:06:29.040] [PAI SDK] Sandbox recreated, sandboxId: vefaas-f0vkicge-pyw70jixna-d8kf0h0200p4ii0dnlng-sandbox
 [13:06:29.041] Sending cached status to new connection, lastStatusMessage = {"event":"status_change","message":{"url":"https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8kf0h0200p4ii0dnlng-sandbox&hash=pai-preview-trae-84531c67","schema":"aipa://preview?type=pai&aipa_id=pai-preview-trae-84531c67&uuid=2790f9d3-c0af-423a-bb4b-7df7685cb308","status":"running","msg":"sandbox recreated","framework":"taro"}}
+[13:21:48.501] [Preview Server] Frontend disconnected, clients size = 1
+[13:30:33.466] File change detected. Updating...
+[13:30:33.518] readProjectFiles, Found 43 files to read.
+[13:30:33.638] Files read. Count: 43
+[13:30:33.639] Calling pai.updateCloudDev...
+[13:30:33.676] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-84531c67
+[13:30:36.377] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069437423}
+[13:30:36.379] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069437423}
+[13:30:36.379] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8kf0h0200p4ii0dnlng-sandbox&hash=pai-preview-trae-84531c67
+[13:30:36.380] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-84531c67"
+}
+[13:30:36.380] Update success (pai.updateCloudDev returned)
+[13:30:37.549] [PAI SDK] Received event: log {"content":"✅  编译成功 6/10/2026, 1:30:38 PM\n\n","timestamp":1781069438797}
+[13:35:14.779] File change detected. Updating...
+[13:35:14.815] readProjectFiles, Found 43 files to read.
+[13:35:15.048] Files read. Count: 43
+[13:35:15.049] Calling pai.updateCloudDev...
+[13:35:15.050] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-84531c67
+[13:35:15.591] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069716857}
+[13:35:15.591] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069716857}
+[13:35:15.591] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8kf0h0200p4ii0dnlng-sandbox&hash=pai-preview-trae-84531c67
+[13:35:15.592] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-84531c67"
+}
+[13:35:15.592] Update success (pai.updateCloudDev returned)
+[13:35:16.856] [PAI SDK] Received event: log {"content":"✅  编译成功 6/10/2026, 1:35:18 PM\n\n","timestamp":1781069718115}
+[13:36:38.547] File change detected. Updating...
+[13:36:38.579] readProjectFiles, Found 43 files to read.
+[13:36:38.694] Files read. Count: 43
+[13:36:38.695] Calling pai.updateCloudDev...
+[13:36:38.698] [PAI SDK] cloudServer.update called, appId: pai-preview-trae-84531c67
+[13:36:39.182] [PAI SDK] Received event: reload {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069800447}
+[13:36:39.183] [PAI SDK] CloudServer received reload event: {"url":"aipa://pai-preview-trae-84531c67.aipa-cloud.bytedance.net?type=pai","timestamp":1781069800447}
+[13:36:39.183] [PAI SDK] reload, url = https://sd62opo6oqou1ckhsuo00.apigateway-cn-beijing.volceapi.com/?faasInstanceName=vefaas-f0vkicge-pyw70jixna-d8kf0h0200p4ii0dnlng-sandbox&hash=pai-preview-trae-84531c67
+[13:36:39.183] [PAI SDK] cloudServer.update response: {
+  "status": "running",
+  "reload": false,
+  "hash": "pai-preview-trae-84531c67"
+}
+[13:36:39.184] Update success (pai.updateCloudDev returned)
+[13:36:40.549] [PAI SDK] Received event: log {"content":"✅  编译成功 6/10/2026, 1:36:41 PM\n\n","timestamp":1781069801811}
