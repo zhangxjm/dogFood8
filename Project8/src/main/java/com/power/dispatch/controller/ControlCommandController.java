@@ -91,4 +91,15 @@ public class ControlCommandController {
     public Result<Boolean> verifyChainIntegrity() {
         return Result.success(controlCommandService.verifyChainIntegrity());
     }
+
+    @GetMapping("/{id}")
+    public Result<ControlCommand> getById(@PathVariable Long id) {
+        return Result.success(controlCommandService.getById(id));
+    }
+
+    @GetMapping("/chain/{id}")
+    public Result<Map<String, Object>> getChainInfo(@PathVariable Long id) {
+        Map<String, Object> map = controlCommandService.getChainInfo(id);
+        return Result.success(map);
+    }
 }

@@ -176,13 +176,13 @@ html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkM
                     </div>
                     <div class="chart-card">
                         <el-table :data="substationList.records" stripe>
-                            <el-table-column prop="substationCode" label="编号" width="120"></el-table-column>
-                            <el-table-column prop="substationName" label="变电站名称"></el-table-column>
+                            <el-table-column prop="stationCode" label="编号" width="120"></el-table-column>
+                            <el-table-column prop="stationName" label="变电站名称"></el-table-column>
                             <el-table-column prop="regionName" label="所属区域" width="100"></el-table-column>
-                            <el-table-column prop="substationType" label="类型" width="100"></el-table-column>
+                            <el-table-column prop="stationType" label="类型" width="100"></el-table-column>
                             <el-table-column prop="voltageLevel" label="电压等级" width="90"></el-table-column>
                             <el-table-column prop="transformerModel" label="主变型号" width="150"></el-table-column>
-                            <el-table-column prop="capacity" label="容量(MVA)" width="100"></el-table-column>
+                            <el-table-column prop="ratedCapacity" label="容量(MVA)" width="100"></el-table-column>
                             <el-table-column prop="runStatus" label="运行状态" width="100">
                                 <template #default="s">
                                     <el-tag :type="s.value===1?'success':s.value===0?'info':s.value===2?'danger':'warning'">
@@ -210,10 +210,10 @@ html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkM
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="变电站名称">
-                                <el-input v-model="substationForm.substationName"></el-input>
+                                <el-input v-model="substationForm.stationName"></el-input>
                             </el-form-item>
                             <el-form-item label="变电站类型">
-                                <el-select v-model="substationForm.substationType" style="width:100%;">
+                                <el-select v-model="substationForm.stationType" style="width:100%;">
                                     <el-option label="枢纽变电站" value="枢纽变电站"></el-option>
                                     <el-option label="区域变电站" value="区域变电站"></el-option>
                                     <el-option label="用户变电站" value="用户变电站"></el-option>
@@ -227,7 +227,7 @@ html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkM
                                 <el-input v-model="substationForm.transformerModel"></el-input>
                             </el-form-item>
                             <el-form-item label="容量(MVA)">
-                                <el-input-number v-model="substationForm.capacity" :min="0" style="width:100%;"></el-input-number>
+                                <el-input-number v-model="substationForm.ratedCapacity" :min="0" style="width:100%;"></el-input-number>
                             </el-form-item>
                             <el-form-item label="运行状态">
                                 <el-select v-model="substationForm.runStatus" style="width:100%;">
@@ -344,7 +344,7 @@ html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkM
                         <el-form :model="commandForm" label-width="100px">
                             <el-form-item label="目标变电站">
                                 <el-select v-model="commandForm.targetId" filterable style="width:100%;" @change="onSubstationSelect">
-                                    <el-option v-for="ss in substationOpts" :key="ss.id" :label="ss.substationName" :value="ss.id"></el-option>
+                                    <el-option v-for="ss in substationOpts" :key="ss.id" :label="ss.stationName" :value="ss.id"></el-option>
                                 </el-select>
                             </el-form-item>
                             <el-form-item label="调控类型">
@@ -889,7 +889,7 @@ const app = createApp({
             if (r) substationForm.regionName = r.regionName;
         };
         const saveSubstation = async () => {
-            if (!substationForm.regionCode || !substationForm.substationName) {
+            if (!substationForm.regionCode || !substationForm.stationName) {
                 ElementPlus.ElMessage.warning('请填写必填项'); return;
             }
             try {
@@ -901,14 +901,14 @@ const app = createApp({
         };
         const deleteSubstation = async (row) => {
             try {
-                await ElementPlus.ElMessageBox.confirm(`确定删除变电站【${row.substationName}】？`, '提示', {type:'warning'});
+                await ElementPlus.ElMessageBox.confirm(`确定删除变电站【${row.stationName}】？`, '提示', {type:'warning'});
                 const res = await axiosInstance.delete('/substation/'+row.id);
                 if (res.code === 200) { ElementPlus.ElMessage.success('删除成功'); loadSubstationList(); }
             } catch (e) {}
         };
         const openControlDialog = (row) => {
             controlForm.targetId = row.id;
-            controlForm.targetName = row.substationName;
+            controlForm.targetName = row.stationName;
             controlForm.commandType = 'CLOSE_SWITCH';
             controlForm.commandContent = '';
             controlForm.targetValue = null;
@@ -952,7 +952,7 @@ const app = createApp({
         };
         const onSubstationSelect = (id) => {
             const s = substationOpts.value.find(x=>x.id===id);
-            if (s) commandForm.targetName = s.substationName;
+            if (s) commandForm.targetName = s.stationName;
         };
         const loadCommandList = async () => {
             try {

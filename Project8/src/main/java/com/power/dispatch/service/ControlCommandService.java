@@ -8,12 +8,15 @@ import com.power.dispatch.entity.Substation;
 import com.power.dispatch.mapper.ControlCommandMapper;
 import com.power.dispatch.mapper.SubstationMapper;
 import com.power.dispatch.utils.BlockchainUtil;
+import cn.hutool.crypto.SecureUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class ControlCommandService {
@@ -186,5 +189,24 @@ public class ControlCommandService {
             prevHash = cmd.getCommandHash();
         }
         return true;
+    }
+
+    public ControlCommand getById(Long id) {
+        return controlCommandMapper.selectById(id);
+    }
+
+    public Map<String, Object> getChainInfo(Long id) {
+        ControlCommand cmd = controlCommandMapper.selectById(id);
+        if (cmd == null) {
+            throw new RuntimeException("指令不存在");
+        }
+        Map<String, Object> map = new HashMap<>();
+        map.put("commandNo", cmd.getCommandNo());
+        map.put("previousHash", cmd.getPreviousHash());
+        map.put("currentHash", cmd.getCommandHash());
+        map.put("merkleRoot", SecureUtil.sha256(cmd.getCommandNo() + cmd.getCommandContent() + cmd.getCreateTime()));
+        map.put("blockHeight", cmd.getId());
+        map.put("chainTime", cmd.getCreateTime());
+        return map;
     }
 }
