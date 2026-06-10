@@ -169,8 +169,8 @@ html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkM
                                 <el-option label="故障" :value="2"></el-option>
                                 <el-option label="检修" :value="3"></el-option>
                             </el-select>
-                            <el-input v-model="substationSearchText" placeholder="搜索变电站名称" clearable style="width:200px;" @input="loadSubstationList"></el-input>
-                            <el-button type="primary" @click="loadSubstationList">查询</el-button>
+                            <el-input v-model="substationSearchText" placeholder="搜索变电站名称" clearable style="width:200px;" @keyup.enter="searchSubstation"></el-input>
+                            <el-button type="primary" @click="searchSubstation">查询</el-button>
                         </div>
                         <el-button type="success" @click="openSubstationDialog()">新增变电站</el-button>
                     </div>
@@ -873,10 +873,17 @@ const app = createApp({
 
         const loadSubstationList = async () => {
             try {
-                const params = {page:substationPage.value,size:10,regionCode:substationFilter.regionCode,runStatus:substationFilter.runStatus,keyword:substationSearchText.value};
+                const params = {page:substationPage.value,size:10};
+                if (substationFilter.regionCode) params.regionCode = substationFilter.regionCode;
+                if (substationFilter.runStatus != null && substationFilter.runStatus !== '') params.runStatus = substationFilter.runStatus;
+                if (substationSearchText.value) params.keyword = substationSearchText.value;
                 const res = await axiosInstance.get('/substation/page', {params});
                 if (res.code === 200) substationList.value = res.data;
             } catch (e) {}
+        };
+        const searchSubstation = () => {
+            substationPage.value = 1;
+            loadSubstationList();
         };
         const openSubstationDialog = (row) => {
             Object.keys(substationForm).forEach(k => delete substationForm[k]);
@@ -1202,6 +1209,7 @@ const app = createApp({
             shortTermRef, mediumTermRef, loadPredictionList, doShortPredict, doMediumPredict,
             substationFilter, substationSearchText, substationPage, substationList,
             substationDialogVisible, substationForm, onRegionChange, openSubstationDialog, saveSubstation, deleteSubstation,
+            loadSubstationList, searchSubstation,
             controlDialogVisible, controlForm, openControlDialog, submitControl,
             substationOpts, loadSubstationOpts, typeMap, statusMap, statusType, abnormalTypeMap, abnormalStatusMap,
             // command
