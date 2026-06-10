@@ -1340,3 +1340,6 @@
 }
 [13:36:39.184] Update success (pai.updateCloudDev returned)
 [13:36:40.549] [PAI SDK] Received event: log {"content":"✅  编译成功 6/10/2026, 1:36:41 PM\n\n","timestamp":1781069801811}
+[14:21:46.778] Heartbeat timeout.
+[14:21:46.871] Shutting down...
+[14:21:46.884] Stopping Cloud Dev...

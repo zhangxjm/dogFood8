@@ -7,8 +7,15 @@
 
     <div class="search-bar">
       <el-form :inline="true" :model="searchForm">
-        <el-form-item label="医生ID">
-          <el-input v-model="searchForm.doctorId" placeholder="请输入医生ID" clearable />
+        <el-form-item label="医生姓名">
+          <el-select v-model="searchForm.doctorId" placeholder="请选择医生" clearable filterable style="width: 200px;">
+            <el-option
+              v-for="doctor in doctorList"
+              :key="doctor.id"
+              :label="doctor.name"
+              :value="doctor.id"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="loadData">搜索</el-button>
@@ -20,7 +27,11 @@
     <div class="table-container">
       <el-table :data="tableData" stripe style="width: 100%">
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="doctorId" label="医生ID" width="80" />
+        <el-table-column label="医生姓名" width="100">
+          <template #default="{ row }">
+            {{ getDoctorName(row.doctorId) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="scheduleDate" label="排班日期" width="120" />
         <el-table-column prop="timeSlot" label="时段" width="80" />
         <el-table-column label="时间" width="150">
@@ -64,8 +75,15 @@
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px">
       <el-form :model="formData" label-width="100px">
-        <el-form-item label="医生ID">
-          <el-input-number v-model="formData.doctorId" :min="1" />
+        <el-form-item label="医生">
+          <el-select v-model="formData.doctorId" placeholder="请选择医生" filterable style="width: 100%;">
+            <el-option
+              v-for="doctor in doctorList"
+              :key="doctor.id"
+              :label="doctor.name"
+              :value="doctor.id"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="排班日期">
           <el-date-picker v-model="formData.scheduleDate" type="date" style="width: 100%;" />
@@ -108,11 +126,15 @@ import { ref, reactive, onMounted } from 'vue'
 import { Plus, Search, Refresh } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getSchedules, createSchedule, updateSchedule, deleteSchedule } from '@/api/schedule'
+import { getDoctors } from '@/api/doctor'
 
 const tableData = ref([])
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const isEdit = ref(false)
+
+const doctorList = ref([])
+const doctorMap = ref({})
 
 const searchForm = reactive({
   doctorId: ''
@@ -136,6 +158,23 @@ const formData = reactive({
   location: '',
   status: 'AVAILABLE'
 })
+
+const loadDoctors = async () => {
+  try {
+    const res = await getDoctors({ pageNum: 1, pageSize: 100 })
+    doctorList.value = res.records
+    doctorMap.value = {}
+    res.records.forEach(d => {
+      doctorMap.value[d.id] = d.name
+    })
+  } catch (error) {
+    console.error('加载医生列表失败:', error)
+  }
+}
+
+const getDoctorName = (id) => {
+  return doctorMap.value[id] || `医生${id}`
+}
 
 const loadData = async () => {
   try {
@@ -215,6 +254,7 @@ const handleSubmit = async () => {
 }
 
 onMounted(() => {
+  loadDoctors()
   loadData()
 })
 </script>

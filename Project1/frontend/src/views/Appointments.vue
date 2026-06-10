@@ -6,11 +6,25 @@
 
     <div class="search-bar">
       <el-form :inline="true" :model="searchForm">
-        <el-form-item label="患者ID">
-          <el-input v-model="searchForm.patientId" placeholder="请输入患者ID" clearable />
+        <el-form-item label="患者姓名">
+          <el-select v-model="searchForm.patientId" placeholder="请选择患者" clearable filterable style="width: 160px;">
+            <el-option
+              v-for="patient in patientList"
+              :key="patient.id"
+              :label="patient.name"
+              :value="patient.id"
+            />
+          </el-select>
         </el-form-item>
-        <el-form-item label="医生ID">
-          <el-input v-model="searchForm.doctorId" placeholder="请输入医生ID" clearable />
+        <el-form-item label="医生姓名">
+          <el-select v-model="searchForm.doctorId" placeholder="请选择医生" clearable filterable style="width: 160px;">
+            <el-option
+              v-for="doctor in doctorList"
+              :key="doctor.id"
+              :label="doctor.name"
+              :value="doctor.id"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="searchForm.status" placeholder="请选择" clearable>
@@ -29,8 +43,16 @@
     <div class="table-container">
       <el-table :data="tableData" stripe style="width: 100%">
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="patientId" label="患者ID" width="80" />
-        <el-table-column prop="doctorId" label="医生ID" width="80" />
+        <el-table-column label="患者姓名" width="100">
+          <template #default="{ row }">
+            {{ getPatientName(row.patientId) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="医生姓名" width="100">
+          <template #default="{ row }">
+            {{ getDoctorName(row.doctorId) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="appointmentDate" label="预约日期" width="120" />
         <el-table-column prop="appointmentTime" label="预约时间" width="100" />
         <el-table-column prop="reason" label="预约原因" show-overflow-tooltip />
@@ -71,8 +93,15 @@ import { ref, reactive, onMounted } from 'vue'
 import { Search, Refresh } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getAppointments, updateAppointment, cancelAppointment, deleteAppointment } from '@/api/appointment'
+import { getPatients } from '@/api/patient'
+import { getDoctors } from '@/api/doctor'
 
 const tableData = ref([])
+
+const patientList = ref([])
+const doctorList = ref([])
+const patientMap = ref({})
+const doctorMap = ref({})
 
 const searchForm = reactive({
   patientId: '',
@@ -102,6 +131,40 @@ const getStatusText = (status) => {
     CANCELLED: '已取消'
   }
   return map[status] || status
+}
+
+const loadPatients = async () => {
+  try {
+    const res = await getPatients({ pageNum: 1, pageSize: 100 })
+    patientList.value = res.records
+    patientMap.value = {}
+    res.records.forEach(p => {
+      patientMap.value[p.id] = p.name
+    })
+  } catch (error) {
+    console.error('加载患者列表失败:', error)
+  }
+}
+
+const loadDoctors = async () => {
+  try {
+    const res = await getDoctors({ pageNum: 1, pageSize: 100 })
+    doctorList.value = res.records
+    doctorMap.value = {}
+    res.records.forEach(d => {
+      doctorMap.value[d.id] = d.name
+    })
+  } catch (error) {
+    console.error('加载医生列表失败:', error)
+  }
+}
+
+const getPatientName = (id) => {
+  return patientMap.value[id] || `患者${id}`
+}
+
+const getDoctorName = (id) => {
+  return doctorMap.value[id] || `医生${id}`
 }
 
 const loadData = async () => {
@@ -177,6 +240,8 @@ const handleDelete = (row) => {
 }
 
 onMounted(() => {
+  loadPatients()
+  loadDoctors()
   loadData()
 })
 </script>

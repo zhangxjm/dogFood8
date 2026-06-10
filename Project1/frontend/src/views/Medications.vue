@@ -7,8 +7,15 @@
 
     <div class="search-bar">
       <el-form :inline="true" :model="searchForm">
-        <el-form-item label="患者ID">
-          <el-input v-model="searchForm.patientId" placeholder="请输入患者ID" clearable />
+        <el-form-item label="患者姓名">
+          <el-select v-model="searchForm.patientId" placeholder="请选择患者" clearable filterable style="width: 200px;">
+            <el-option
+              v-for="patient in patientList"
+              :key="patient.id"
+              :label="patient.name"
+              :value="patient.id"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="loadData">搜索</el-button>
@@ -20,7 +27,16 @@
     <div class="table-container">
       <el-table :data="tableData" stripe style="width: 100%">
         <el-table-column prop="id" label="ID" width="60" />
-        <el-table-column prop="patientId" label="患者ID" width="80" />
+        <el-table-column label="患者姓名" width="100">
+          <template #default="{ row }">
+            {{ getPatientName(row.patientId) }}
+          </template>
+        </el-table-column>
+        <el-table-column label="医生" width="100">
+          <template #default="{ row }">
+            {{ getDoctorName(row.doctorId) }}
+          </template>
+        </el-table-column>
         <el-table-column prop="medicationName" label="药品名称" width="180" />
         <el-table-column prop="specification" label="规格" width="100" />
         <el-table-column prop="dosage" label="剂量" width="100" />
@@ -59,11 +75,25 @@
 
     <el-dialog v-model="dialogVisible" :title="dialogTitle" width="500px">
       <el-form :model="formData" label-width="100px">
-        <el-form-item label="患者ID">
-          <el-input-number v-model="formData.patientId" :min="1" />
+        <el-form-item label="患者">
+          <el-select v-model="formData.patientId" placeholder="请选择患者" filterable style="width: 100%;">
+            <el-option
+              v-for="patient in patientList"
+              :key="patient.id"
+              :label="patient.name"
+              :value="patient.id"
+            />
+          </el-select>
         </el-form-item>
-        <el-form-item label="医生ID">
-          <el-input-number v-model="formData.doctorId" :min="1" />
+        <el-form-item label="医生">
+          <el-select v-model="formData.doctorId" placeholder="请选择医生" filterable style="width: 100%;">
+            <el-option
+              v-for="doctor in doctorList"
+              :key="doctor.id"
+              :label="doctor.name"
+              :value="doctor.id"
+            />
+          </el-select>
         </el-form-item>
         <el-form-item label="药品名称">
           <el-input v-model="formData.medicationName" />
@@ -106,11 +136,18 @@ import { ref, reactive, onMounted } from 'vue'
 import { Plus, Search, Refresh } from '@element-plus/icons-vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getMedications, createMedication, updateMedication, deleteMedication } from '@/api/medication'
+import { getPatients } from '@/api/patient'
+import { getDoctors } from '@/api/doctor'
 
 const tableData = ref([])
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const isEdit = ref(false)
+
+const patientList = ref([])
+const doctorList = ref([])
+const patientMap = ref({})
+const doctorMap = ref({})
 
 const searchForm = reactive({
   patientId: ''
@@ -135,6 +172,40 @@ const formData = reactive({
   notes: '',
   status: 'ACTIVE'
 })
+
+const loadPatients = async () => {
+  try {
+    const res = await getPatients({ pageNum: 1, pageSize: 100 })
+    patientList.value = res.records
+    patientMap.value = {}
+    res.records.forEach(p => {
+      patientMap.value[p.id] = p.name
+    })
+  } catch (error) {
+    console.error('加载患者列表失败:', error)
+  }
+}
+
+const loadDoctors = async () => {
+  try {
+    const res = await getDoctors({ pageNum: 1, pageSize: 100 })
+    doctorList.value = res.records
+    doctorMap.value = {}
+    res.records.forEach(d => {
+      doctorMap.value[d.id] = d.name
+    })
+  } catch (error) {
+    console.error('加载医生列表失败:', error)
+  }
+}
+
+const getPatientName = (id) => {
+  return patientMap.value[id] || `患者${id}`
+}
+
+const getDoctorName = (id) => {
+  return doctorMap.value[id] || `医生${id}`
+}
 
 const loadData = async () => {
   try {
@@ -215,6 +286,8 @@ const handleSubmit = async () => {
 }
 
 onMounted(() => {
+  loadPatients()
+  loadDoctors()
   loadData()
 })
 </script>

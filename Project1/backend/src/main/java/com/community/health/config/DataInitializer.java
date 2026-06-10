@@ -8,6 +8,8 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 @Component
@@ -35,6 +37,9 @@ public class DataInitializer implements CommandLineRunner {
     private AppointmentRepository appointmentRepository;
 
     private Random random = new Random();
+
+    private List<Long> doctorIds = new ArrayList<>();
+    private List<Long> patientIds = new ArrayList<>();
 
     @Override
     public void run(String... args) {
@@ -67,7 +72,8 @@ public class DataInitializer implements CommandLineRunner {
             doctor.setTitle(titles[i]);
             doctor.setSpecialty("擅长高血压、糖尿病等慢性疾病的诊治与管理");
             doctor.setStatus("ACTIVE");
-            doctorRepository.save(doctor);
+            Doctor saved = doctorRepository.save(doctor);
+            doctorIds.add(saved.getId());
         }
     }
 
@@ -89,9 +95,10 @@ public class DataInitializer implements CommandLineRunner {
             patient.setDiseaseType(diseases[i]);
             patient.setMedicalHistory("患病" + (5 + i) + "年，长期服药治疗");
             patient.setAllergyHistory(i % 3 == 0 ? "青霉素过敏" : "无");
-            patient.setPrimaryDoctorId((long) (i % 5 + 1));
+            patient.setPrimaryDoctorId(doctorIds.get(i % doctorIds.size()));
             patient.setStatus("ACTIVE");
-            patientRepository.save(patient);
+            Patient saved = patientRepository.save(patient);
+            patientIds.add(saved.getId());
         }
     }
 
@@ -99,11 +106,12 @@ public class DataInitializer implements CommandLineRunner {
         String[] types = {"常规随访", "专项检查", "用药调整", "康复指导", "健康教育"};
         String[] ways = {"门诊", "电话", "上门", "视频"};
         
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 0; i < patientIds.size(); i++) {
+            Long pid = patientIds.get(i);
             for (int j = 0; j < 3; j++) {
                 FollowUpRecord record = new FollowUpRecord();
-                record.setPatientId((long) i);
-                record.setDoctorId((long) ((i + j) % 5 + 1));
+                record.setPatientId(pid);
+                record.setDoctorId(doctorIds.get((i + j) % doctorIds.size()));
                 record.setFollowUpDate(LocalDate.now().minusDays(j * 30 + random.nextInt(10)));
                 record.setFollowUpType(types[j % types.length]);
                 record.setFollowUpWay(ways[j % ways.length]);
@@ -129,12 +137,13 @@ public class DataInitializer implements CommandLineRunner {
             {"缬沙坦胶囊", "80mg", "1粒", "每日1次"}
         };
         
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 0; i < patientIds.size(); i++) {
+            Long pid = patientIds.get(i);
             int medCount = 2 + random.nextInt(3);
             for (int j = 0; j < medCount; j++) {
                 MedicationRecord record = new MedicationRecord();
-                record.setPatientId((long) i);
-                record.setDoctorId((long) ((i + j) % 5 + 1));
+                record.setPatientId(pid);
+                record.setDoctorId(doctorIds.get((i + j) % doctorIds.size()));
                 record.setMedicationName(medications[j % medications.length][0]);
                 record.setSpecification(medications[j % medications.length][1]);
                 record.setDosage(medications[j % medications.length][2]);
@@ -149,10 +158,11 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     private void initVitalSigns() {
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 0; i < patientIds.size(); i++) {
+            Long pid = patientIds.get(i);
             for (int j = 0; j < 10; j++) {
                 VitalSigns vs = new VitalSigns();
-                vs.setPatientId((long) i);
+                vs.setPatientId(pid);
                 vs.setRecordDate(LocalDate.now().minusDays(j * 3));
                 vs.setSystolicPressure(120 + random.nextInt(40));
                 vs.setDiastolicPressure(70 + random.nextInt(25));
@@ -173,7 +183,8 @@ public class DataInitializer implements CommandLineRunner {
         LocalTime[] startTimes = {LocalTime.of(8, 0), LocalTime.of(14, 0)};
         LocalTime[] endTimes = {LocalTime.of(12, 0), LocalTime.of(17, 0)};
         
-        for (int i = 1; i <= 5; i++) {
+        for (int i = 0; i < doctorIds.size(); i++) {
+            Long did = doctorIds.get(i);
             for (int j = 0; j < 14; j++) {
                 LocalDate date = LocalDate.now().plusDays(j);
                 if (date.getDayOfWeek().getValue() > 5) {
@@ -181,7 +192,7 @@ public class DataInitializer implements CommandLineRunner {
                 }
                 for (int k = 0; k < 2; k++) {
                     DoctorSchedule schedule = new DoctorSchedule();
-                    schedule.setDoctorId((long) i);
+                    schedule.setDoctorId(did);
                     schedule.setScheduleDate(date);
                     schedule.setTimeSlot(timeSlots[k]);
                     schedule.setStartTime(startTimes[k]);
@@ -199,12 +210,13 @@ public class DataInitializer implements CommandLineRunner {
     private void initAppointments() {
         String[] reasons = {"定期复诊", "血压监测", "血糖调整", "用药咨询", "体检复查"};
         
-        for (int i = 1; i <= 10; i++) {
+        for (int i = 0; i < patientIds.size(); i++) {
+            Long pid = patientIds.get(i);
             Appointment appointment = new Appointment();
-            appointment.setPatientId((long) i);
-            appointment.setDoctorId((long) ((i % 5) + 1));
+            appointment.setPatientId(pid);
+            appointment.setDoctorId(doctorIds.get(i % doctorIds.size()));
             appointment.setAppointmentDate(LocalDate.now().plusDays(i % 7 + 1));
-            appointment.setAppointmentTime(LocalTime.of(9, i * 5));
+            appointment.setAppointmentTime(LocalTime.of(9, (i * 5) % 60));
             appointment.setReason(reasons[i % reasons.length]);
             appointment.setStatus(i % 3 == 0 ? "COMPLETED" : "PENDING");
             appointmentRepository.save(appointment);
