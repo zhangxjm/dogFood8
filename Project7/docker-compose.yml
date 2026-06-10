@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  redis-node-1:
+    image: redis:7.2-alpine
+    container_name: port-redis-1
+    ports:
+      - "6379:6379"
+    command: redis-server --port 6379 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-1:/data
+    networks:
+      - port-net
+
+  redis-node-2:
+    image: redis:7.2-alpine
+    container_name: port-redis-2
+    ports:
+      - "6380:6380"
+    command: redis-server --port 6380 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-2:/data
+    networks:
+      - port-net
+
+  redis-node-3:
+    image: redis:7.2-alpine
+    container_name: port-redis-3
+    ports:
+      - "6381:6381"
+    command: redis-server --port 6381 --cluster-enabled yes --cluster-config-file nodes.conf --cluster-node-timeout 5000 --appendonly yes
+    volumes:
+      - redis-data-3:/data
+    networks:
+      - port-net
+
+  redis-cluster-init:
+    image: redis:7.2-alpine
+    container_name: port-redis-cluster-init
+    depends_on:
+      - redis-node-1
+      - redis-node-2
+      - redis-node-3
+    command: >
+      sh -c "echo 'yes' | redis-cli --cluster create redis-node-1:6379 redis-node-2:6380 redis-node-3:6381 --cluster-replicas 0 || true"
+    networks:
+      - port-net
+
+volumes:
+  redis-data-1:
+  redis-data-2:
+  redis-data-3:
+
+networks:
+  port-net:
+    driver: bridge
