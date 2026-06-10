@@ -1,0 +1,194 @@
+@use '@/styles/variables.scss' as *;
+
+.doctorDetailPage {
+  min-height: 100vh;
+  padding-bottom: 140rpx;
+}
+
+.doctorHeader {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: $spacing-xl $page-padding;
+  color: $color-text-white;
+  display: flex;
+  gap: $spacing-lg;
+
+  .avatar {
+    width: 160rpx;
+    height: 160rpx;
+    border-radius: $radius-round;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64rpx;
+    font-weight: $font-weight-bold;
+    flex-shrink: 0;
+  }
+
+  .info {
+    flex: 1;
+
+    .name {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-xs;
+    }
+
+    .titleDept {
+      font-size: $font-size-sm;
+      opacity: 0.9;
+      margin-bottom: $spacing-xs;
+    }
+
+    .specialty {
+      font-size: $font-size-xs;
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+  }
+}
+
+.infoCard {
+  margin: -$spacing-lg $page-spacing 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .stats {
+    display: flex;
+    text-align: center;
+
+    .statItem {
+      flex: 1;
+
+      .number {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+        color: $color-primary;
+        margin-bottom: $spacing-xs;
+      }
+
+      .label {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+  }
+}
+
+.section {
+  margin: $spacing-lg $page-spacing 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .sectionTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .content {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.8;
+  }
+}
+
+.scheduleSection {
+  margin: $spacing-lg $page-spacing 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .sectionTitle {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .scheduleList {
+    .scheduleItem {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: $spacing-sm 0;
+      border-bottom: 1rpx solid $color-divider;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .date {
+        font-size: $font-size-md;
+        color: $color-text-primary;
+      }
+
+      .slots {
+        display: flex;
+        gap: $spacing-xs;
+
+        .slot {
+          font-size: $font-size-xs;
+          padding: 4rpx $spacing-sm;
+          border-radius: $radius-xs;
+          background: $color-bg-page;
+          color: $color-text-secondary;
+
+          &.available {
+            background: rgba(16, 185, 129, 0.1);
+            color: $color-primary;
+          }
+        }
+      }
+    }
+  }
+}
+
+.bottomBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: $spacing-md $page-padding;
+  background: $color-bg-card;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.05);
+  display: flex;
+  gap: $spacing-md;
+
+  .collectBtn {
+    @include button-reset;
+    width: 100rpx;
+    height: $button-height-lg;
+    background: $color-bg-page;
+    color: $color-text-secondary;
+    border-radius: $radius-button;
+    font-size: $font-size-xs;
+    flex-direction: column;
+    gap: 4rpx;
+
+    .icon {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .appointmentBtn {
+    @include button-reset;
+    flex: 1;
+    height: $button-height-lg;
+    background: linear-gradient(135deg, $color-primary-light 0%, $color-primary 100%);
+    color: $color-text-white;
+    border-radius: $radius-button;
+    font-size: $font-size-md;
+    font-weight: $font-weight-medium;
+
+    &:active {
+      opacity: 0.9;
+    }
+  }
+}

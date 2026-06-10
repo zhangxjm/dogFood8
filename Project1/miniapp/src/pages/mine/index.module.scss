@@ -1,0 +1,232 @@
+@use '@/styles/variables.scss' as *;
+
+.minePage {
+  min-height: 100vh;
+  padding-bottom: $spacing-xl;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: $spacing-xl $page-padding $spacing-lg * 2;
+  color: $color-text-white;
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+
+  .avatar {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: $radius-round;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56rpx;
+    font-weight: $font-weight-bold;
+    flex-shrink: 0;
+  }
+
+  .info {
+    flex: 1;
+
+    .name {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-xs;
+    }
+
+    .details {
+      font-size: $font-size-sm;
+      opacity: 0.9;
+      line-height: 1.6;
+    }
+  }
+}
+
+.contentCard {
+  margin: -$spacing-lg $page-spacing 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .section {
+    &:not(:last-child) {
+      margin-bottom: $spacing-lg;
+      padding-bottom: $spacing-lg;
+      border-bottom: 1rpx solid $color-divider;
+    }
+
+    .sectionTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-md;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .more {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+        font-weight: normal;
+      }
+    }
+  }
+}
+
+.healthInfo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-md;
+
+  .infoItem {
+    width: 45%;
+
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-bottom: $spacing-xs;
+    }
+
+    .value {
+      font-size: $font-size-md;
+      color: $color-text-primary;
+    }
+  }
+}
+
+.medicationList {
+  .medicationItem {
+    display: flex;
+    align-items: center;
+    padding: $spacing-sm 0;
+    gap: $spacing-md;
+
+    .icon {
+      width: 80rpx;
+      height: 80rpx;
+      border-radius: $radius-md;
+      background: linear-gradient(135deg, #FCD34D 0%, $color-warning 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-xl;
+      flex-shrink: 0;
+    }
+
+    .info {
+      flex: 1;
+      min-width: 0;
+
+      .name {
+        font-size: $font-size-md;
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+        margin-bottom: 4rpx;
+      }
+
+      .desc {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .frequency {
+      font-size: $font-size-xs;
+      color: $color-primary;
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4rpx $spacing-sm;
+      border-radius: $radius-xs;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.followUpList {
+  .followUpItem {
+    padding: $spacing-sm 0;
+    border-bottom: 1rpx solid $color-divider;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .dateRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: $spacing-xs;
+
+      .date {
+        font-size: $font-size-md;
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+      }
+
+      .type {
+        font-size: $font-size-xs;
+        color: $color-secondary;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 4rpx $spacing-sm;
+        border-radius: $radius-xs;
+      }
+    }
+
+    .content {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+  }
+}
+
+.menuList {
+  margin: $spacing-lg $page-spacing 0;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+
+  .menuItem {
+    display: flex;
+    align-items: center;
+    padding: $spacing-lg;
+    border-bottom: 1rpx solid $color-divider;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:active {
+      background: $color-bg-hover;
+    }
+
+    .icon {
+      width: 64rpx;
+      height: 64rpx;
+      border-radius: $radius-md;
+      margin-right: $spacing-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-xl;
+      background: $color-bg-page;
+    }
+
+    .label {
+      flex: 1;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+    }
+
+    .arrow {
+      color: $color-text-tertiary;
+      font-size: $font-size-lg;
+    }
+  }
+}

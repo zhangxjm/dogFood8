@@ -1,0 +1,209 @@
+@use '@/styles/variables.scss' as *;
+
+.homePage {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #10B981 0%, #34D399 30%, $color-bg-page 30%);
+  padding-bottom: $spacing-xl;
+}
+
+.header {
+  padding: $spacing-lg $page-padding $spacing-xl;
+  color: $color-text-white;
+
+  .greeting {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-xs;
+  }
+
+  .subtitle {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+}
+
+.healthOverview {
+  margin: 0 $page-padding;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-lg;
+  }
+
+  .vitalGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  .vitalItem {
+    flex: 1;
+    min-width: 30%;
+    text-align: center;
+    padding: $spacing-md;
+    background: $color-bg-page;
+    border-radius: $radius-md;
+
+    .value {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+
+    .unit {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-left: $spacing-xs;
+    }
+
+    .label {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+    }
+
+    &.bloodPressure .value {
+      color: $color-error;
+    }
+
+    &.bloodSugar .value {
+      color: $color-warning;
+    }
+
+    &.heartRate .value {
+      color: $color-secondary;
+    }
+  }
+}
+
+.quickActions {
+  margin: 0 $page-spacing $spacing-lg;
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    margin-bottom: $spacing-md;
+    padding: 0 $spacing-xs;
+  }
+
+  .actionGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+  }
+
+  .actionItem {
+    flex: 1;
+    min-width: 22%;
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-lg $spacing-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.96);
+    }
+
+    .icon {
+      width: 80rpx;
+      height: 80rpx;
+      border-radius: $radius-md;
+      margin: 0 auto $spacing-sm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-xxl;
+      background: linear-gradient(135deg, $color-primary-light 0%, $color-primary 100%);
+
+      &.blue {
+        background: linear-gradient(135deg, $color-secondary-light 0%, $color-secondary 100%);
+      }
+
+      &.orange {
+        background: linear-gradient(135deg, #FCD34D 0%, $color-warning 100%);
+      }
+
+      &.red {
+        background: linear-gradient(135deg, #FCA5A5 0%, $color-error 100%);
+      }
+    }
+
+    .label {
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.reminderCard {
+  margin: 0 $page-spacing;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  border-left: 8rpx solid $color-warning;
+
+  .headerRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .title {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .tag {
+      font-size: $font-size-xs;
+      color: $color-warning;
+      background: rgba(245, 158, 11, 0.1);
+      padding: $spacing-xs $spacing-sm;
+      border-radius: $radius-sm;
+    }
+  }
+
+  .content {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+
+  .date {
+    margin-top: $spacing-sm;
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}
+
+.tipsCard {
+  margin: $spacing-lg $page-spacing 0;
+  background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+
+  .title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-primary-dark;
+    margin-bottom: $spacing-sm;
+  }
+
+  .content {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+}

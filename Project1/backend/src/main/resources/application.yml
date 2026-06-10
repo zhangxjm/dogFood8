@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: chronic-disease-management
+  datasource:
+    url: jdbc:sqlite:./data/health.db
+    driver-class-name: org.sqlite.JDBC
+    username: admin
+    password: admin123
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          use_get_generated_keys: false
+        id:
+          db_structure_naming_strategy: legacy
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.community.health: INFO
+    org.hibernate.SQL: WARN
