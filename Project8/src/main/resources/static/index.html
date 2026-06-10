@@ -973,14 +973,14 @@ const app = createApp({
         };
         const doApprove = async (row, status) => {
             try {
-                const res = await axiosInstance.put('/command/approve/'+row.id+'?status='+status);
+                const res = await axiosInstance.post('/command/approve/'+row.id, { approveStatus: status, approveRemark: status===1?'审批通过':'审批拒绝' });
                 if (res.code===200) { ElementPlus.ElMessage.success('审批完成'); loadCommandList(); }
             } catch (e) {}
         };
         const doExecute = async (row) => {
             try {
                 ElementPlus.ElMessage.info('正在执行...');
-                const res = await axiosInstance.put('/command/execute/'+row.id);
+                const res = await axiosInstance.post('/command/execute/'+row.id);
                 if (res.code===200) { ElementPlus.ElMessage.success('执行完成：'+(res.data?.executeResult||'OK')); loadCommandList(); }
             } catch (e) {}
         };
