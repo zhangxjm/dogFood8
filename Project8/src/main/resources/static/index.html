@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电力调度中心负荷预测与智能调控系统</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/element-plus"></script>
+    <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css">
+    <script src="https://unpkg.com/@element-plus/icons-vue"></script>
+    <script src="https://unpkg.com/echarts@5/dist/echarts.min.js"></script>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #app { width: 100%; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+.login-bg { width: 100%; height: 100vh; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.login-bg::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(102,126,234,0.4) 0%, transparent 70%); top: -200px; left: -200px; animation: float 6s ease-in-out infinite; }
+.login-bg::after { content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(30,60,114,0.4) 0%, transparent 70%); bottom: -150px; right: -150px; animation: float 8s ease-in-out infinite reverse; }
+@keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(30px); } }
+.login-card { width: 420px; padding: 40px; border-radius: 16px; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); z-index: 10; }
+.login-title { font-size: 26px; font-weight: 700; color: #1e3c72; text-align: center; margin-bottom: 8px; letter-spacing: 2px; }
+.login-subtitle { font-size: 13px; color: #909399; text-align: center; margin-bottom: 32px; }
+.page-title { font-size: 20px; font-weight: 600; color: #303133; margin-bottom: 20px; padding-left: 12px; border-left: 4px solid #409EFF; }
+.stat-card { border-radius: 10px; transition: all .3s; }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+.chart-card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.chart-title { font-size: 15px; font-weight: 600; color: #303133; margin-bottom: 12px; display: flex; align-items: center; }
+.chart-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background: #409EFF; border-radius: 2px; margin-right: 8px; }
+.chart-box { width: 100%; height: 320px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+.hash-text { font-family: Consolas, Monaco, monospace; font-size: 12px; word-break: break-all; color: #606266; }
+.el-aside { background: linear-gradient(180deg, #001529 0%, #003366 100%); overflow-x: hidden; }
+.el-aside .el-menu { border-right: none; background: transparent; }
+.el-aside .el-menu-item, .el-aside .el-sub-menu__title { color: #b7c5d1; }
+.el-aside .el-menu-item.is-active, .el-aside .el-menu-item:hover, .el-aside .el-sub-menu__title:hover { background: rgba(64,158,255,0.15); color: #fff; }
+.logo-box { height: 60px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,0.1); letter-spacing: 1px; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div v-if="loginVisible" class="login-bg">
+        <div class="login-card">
+            <div class="login-title">电力调度中心</div>
+            <div class="login-subtitle">负荷预测与智能调控系统</div>
+            <el-form ref="loginFormRef" :model="loginForm" label-width="80px" @submit.prevent="handleLogin">
+                <el-form-item label="用户名" prop="username">
+                    <el-input v-model="loginForm.username" placeholder="请输入用户名" size="large" prefix-icon="User"></el-input>
+                </el-form-item>
+                <el-form-item label="密码" prop="password">
+                    <el-input v-model="loginForm.password" type="password" placeholder="请输入密码" size="large" prefix-icon="Lock" show-password></el-input>
+                </el-form-item>
+                <el-button type="primary" size="large" style="width:100%" @click="handleLogin" :loading="loginLoading">登 录</el-button>
+            </el-form>
+            <div style="margin-top:20px;padding:12px;background:#f0f7ff;border-radius:8px;color:#606266;font-size:12px;">
+                <div><b>默认账号：</b></div>
+                <div>管理员：admin / 123456</div>
+                <div>调度员：dispatcher / 123456</div>
+                <div>操作员：operator / 123456</div>
+                <div>审计员：auditor / 123456</div>
+            </div>
+        </div>
+    </div>
+
+    <el-container v-else style="height:100%">
+        <el-aside width="220px">
+            <div class="logo-box">⚡ 电力调度中心</div>
+            <el-menu :default-active="activeMenu" @select="handleMenu" background-color="transparent" text-color="#b7c5d1" active-text-color="#ffffff" unique-opened>
+                <el-menu-item index="dashboard"><el-icon><DataAnalysis /></el-icon><span>调度总览</span></el-menu-item>
+                <el-menu-item index="prediction"><el-icon><TrendCharts /></el-icon><span>负荷预测</span></el-menu-item>
+                <el-menu-item index="substation"><el-icon><OfficeBuilding /></el-icon><span>变电站管理</span></el-menu-item>
+                <el-menu-item index="command"><el-icon><Operation /></el-icon><span>调控指令</span></el-menu-item>
+                <el-menu-item index="abnormal"><el-icon><Warning /></el-icon><span>异常用电</span></el-menu-item>
+                <el-menu-item index="loss"><el-icon><PieChart /></el-icon><span>网损分析</span></el-menu-item>
+                <el-menu-item index="industrial"><el-icon><Factory /></el-icon><span>工业用电</span></el-menu-item>
+                <el-menu-item index="search"><el-icon><Search /></el-icon><span>全文检索</span></el-menu-item>
+            </el-menu>
+        </el-aside>
+        <el-container>
+            <el-header style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-bottom:1px solid #e4e7ed;padding:0 24px;">
+                <div style="font-size:18px;font-weight:600;color:#303133;">{{ pageTitle }}</div>
+                <div style="display:flex;align-items:center;gap:16px;">
+                    <el-tag type="success">{{ currentUser?.realName || currentUser?.username }}</el-tag>
+                    <el-tag>{{ roleMap[currentUser?.role] || currentUser?.role }}</el-tag>
+                    <el-button type="danger" size="small" @click="handleLogout" plain>退出登录</el-button>
+                </div>
+            </el-header>
+            <el-main style="background:#f5f7fa;overflow:auto;">
+
+                <!-- Dashboard -->
+                <div v-show="activeMenu==='dashboard'">
+                    <div class="page-title">调度总览</div>
+                    <el-row :gutter="16" style="margin-bottom:16px;">
+                        <el-col :span="3" v-for="c in statCards" :key="c.label">
+                            <div class="stat-card" :style="{padding:'16px',background:'#fff'}">
+                                <div style="color:#909399;font-size:12px;">{{ c.label }}</div>
+                                <div style="font-size:24px;font-weight:700;margin-top:8px;" :class="c.color">{{ c.value }}<span style="font-size:13px;color:#909399;font-weight:400;margin-left:4px;">{{ c.unit }}</span></div>
+                            </div>
+                        </el-col>
+                    </el-row>
+                    <el-row :gutter="16">
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">24小时负荷趋势</div><div ref="loadTrendRef" class="chart-box"></div></div></el-col>
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">变电站运行状态</div><div ref="substationStatusRef" class="chart-box"></div></div></el-col>
+                    </el-row>
+                    <el-row :gutter="16" style="margin-top:16px;">
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">行业用电排行</div><div ref="industryRankRef" class="chart-box"></div></div></el-col>
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">区域网损排名</div><div ref="lossRankRef" class="chart-box"></div></div></el-col>
+                    </el-row>
+                </div>
+
+                <!-- Prediction -->
+                <div v-show="activeMenu==='prediction'">
+                    <div class="page-title">负荷预测</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <span>选择区域：</span>
+                            <el-select v-model="predictRegion" style="width:180px;">
+                                <el-option v-for="r in regions" :key="r.regionCode" :label="r.regionName" :value="r.regionCode"></el-option>
+                            </el-select>
+                            <el-button type="primary" @click="doShortPredict">短期预测(24h)</el-button>
+                            <el-button type="success" @click="doMediumPredict">中期预测(7天)</el-button>
+                            <el-button @click="loadPredictionList">刷新列表</el-button>
+                        </div>
+                        <div style="display:flex;gap:16px;">
+                            <el-statistic title="5%内准确率" :value="predictionAccuracy.accuracy5Percent || 0" suffix="%"></el-statistic>
+                            <el-statistic title="10%内准确率" :value="predictionAccuracy.accuracy10Percent || 0" suffix="%"></el-statistic>
+                            <el-statistic title="平均误差率" :value="predictionAccuracy.avgErrorRate || 0" suffix="%"></el-statistic>
+                        </div>
+                    </div>
+                    <el-row :gutter="16" style="margin-bottom:16px;">
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">短期负荷预测曲线</div><div ref="shortTermRef" class="chart-box"></div></div></el-col>
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">中期负荷预测曲线</div><div ref="mediumTermRef" class="chart-box"></div></div></el-col>
+                    </el-row>
+                    <div class="chart-card">
+                        <div class="chart-title">预测历史记录</div>
+                        <el-table :data="predictionList.records" stripe>
+                            <el-table-column prop="regionName" label="区域" width="100"></el-table-column>
+                            <el-table-column prop="predictTime" label="预测时间" width="170">
+                                <template #default="s">{{ formatDT(s.value) }}</template>
+                            </el-table-column>
+                            <el-table-column prop="predictType" label="类型" width="80">
+                                <template #default="s">{{ s.value===1?'短期':s.value===2?'中期':'未知' }}</template>
+                            </el-table-column>
+                            <el-table-column prop="modelName" label="模型" width="140"></el-table-column>
+                            <el-table-column prop="predictValue" label="预测值(MW)" width="120"></el-table-column>
+                            <el-table-column prop="predictUpper" label="上限" width="100"></el-table-column>
+                            <el-table-column prop="predictLower" label="下限" width="100"></el-table-column>
+                            <el-table-column prop="actualValue" label="实际值(MW)" width="120"></el-table-column>
+                            <el-table-column prop="temperature" label="气温(℃)" width="90"></el-table-column>
+                            <el-table-column prop="isHoliday" label="节假日" width="80">
+                                <template #default="s">{{ s.value===1?'是':'否' }}</template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="predictionList.total || 0" :page-size="10" v-model:current-page="predictionPage" @current-change="loadPredictionList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+                </div>
+
+                <!-- Substation -->
+                <div v-show="activeMenu==='substation'">
+                    <div class="page-title">变电站管理</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <el-select v-model="substationFilter.regionCode" placeholder="选择区域" clearable style="width:160px;">
+                                <el-option v-for="r in regions" :key="r.regionCode" :label="r.regionName" :value="r.regionCode"></el-option>
+                            </el-select>
+                            <el-select v-model="substationFilter.runStatus" placeholder="运行状态" clearable style="width:140px;">
+                                <el-option label="运行中" :value="1"></el-option>
+                                <el-option label="停运" :value="0"></el-option>
+                                <el-option label="故障" :value="2"></el-option>
+                                <el-option label="检修" :value="3"></el-option>
+                            </el-select>
+                            <el-input v-model="substationSearchText" placeholder="搜索变电站名称" clearable style="width:200px;" @input="loadSubstationList"></el-input>
+                            <el-button type="primary" @click="loadSubstationList">查询</el-button>
+                        </div>
+                        <el-button type="success" @click="openSubstationDialog()">新增变电站</el-button>
+                    </div>
+                    <div class="chart-card">
+                        <el-table :data="substationList.records" stripe>
+                            <el-table-column prop="substationCode" label="编号" width="120"></el-table-column>
+                            <el-table-column prop="substationName" label="变电站名称"></el-table-column>
+                            <el-table-column prop="regionName" label="所属区域" width="100"></el-table-column>
+                            <el-table-column prop="substationType" label="类型" width="100"></el-table-column>
+                            <el-table-column prop="voltageLevel" label="电压等级" width="90"></el-table-column>
+                            <el-table-column prop="transformerModel" label="主变型号" width="150"></el-table-column>
+                            <el-table-column prop="capacity" label="容量(MVA)" width="100"></el-table-column>
+                            <el-table-column prop="runStatus" label="运行状态" width="100">
+                                <template #default="s">
+                                    <el-tag :type="s.value===1?'success':s.value===0?'info':s.value===2?'danger':'warning'">
+                                        {{ s.value===1?'运行中':s.value===0?'停运':s.value===2?'故障':'检修' }}
+                                    </el-tag>
+                                </template>
+                            </el-table-column>
+                            <el-table-column prop="loadRate" label="负载率(%)" width="90"></el-table-column>
+                            <el-table-column label="操作" width="220" fixed="right">
+                                <template #default="s">
+                                    <el-button size="small" @click="openSubstationDialog(s.row)">编辑</el-button>
+                                    <el-button size="small" type="warning" @click="openControlDialog(s.row)">调控</el-button>
+                                    <el-button size="small" type="danger" @click="deleteSubstation(s.row)">删除</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="substationList.total || 0" :page-size="10" v-model:current-page="substationPage" @current-change="loadSubstationList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+
+                    <el-dialog v-model="substationDialogVisible" :title="substationForm.id?'编辑变电站':'新增变电站'" width="600px">
+                        <el-form :model="substationForm" label-width="100px">
+                            <el-form-item label="所属区域">
+                                <el-select v-model="substationForm.regionCode" placeholder="请选择" style="width:100%;" @change="onRegionChange">
+                                    <el-option v-for="r in regions" :key="r.regionCode" :label="r.regionName" :value="r.regionCode"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="变电站名称">
+                                <el-input v-model="substationForm.substationName"></el-input>
+                            </el-form-item>
+                            <el-form-item label="变电站类型">
+                                <el-select v-model="substationForm.substationType" style="width:100%;">
+                                    <el-option label="枢纽变电站" value="枢纽变电站"></el-option>
+                                    <el-option label="区域变电站" value="区域变电站"></el-option>
+                                    <el-option label="用户变电站" value="用户变电站"></el-option>
+                                    <el-option label="开关站" value="开关站"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="电压等级(kV)">
+                                <el-input v-model="substationForm.voltageLevel"></el-input>
+                            </el-form-item>
+                            <el-form-item label="主变型号">
+                                <el-input v-model="substationForm.transformerModel"></el-input>
+                            </el-form-item>
+                            <el-form-item label="容量(MVA)">
+                                <el-input-number v-model="substationForm.capacity" :min="0" style="width:100%;"></el-input-number>
+                            </el-form-item>
+                            <el-form-item label="运行状态">
+                                <el-select v-model="substationForm.runStatus" style="width:100%;">
+                                    <el-option label="运行中" :value="1"></el-option>
+                                    <el-option label="停运" :value="0"></el-option>
+                                    <el-option label="故障" :value="2"></el-option>
+                                    <el-option label="检修" :value="3"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="经度"><el-input v-model="substationForm.longitude"></el-input></el-form-item>
+                            <el-form-item label="纬度"><el-input v-model="substationForm.latitude"></el-input></el-form-item>
+                        </el-form>
+                        <template #footer>
+                            <el-button @click="substationDialogVisible=false">取消</el-button>
+                            <el-button type="primary" @click="saveSubstation">保存</el-button>
+                        </template>
+                    </el-dialog>
+
+                    <el-dialog v-model="controlDialogVisible" title="变电站调控" width="500px">
+                        <el-form :model="controlForm" label-width="100px">
+                            <el-form-item label="变电站">
+                                <el-input v-model="controlForm.targetName" disabled></el-input>
+                            </el-form-item>
+                            <el-form-item label="调控类型">
+                                <el-select v-model="controlForm.commandType" style="width:100%;">
+                                    <el-option label="合闸操作" value="CLOSE_SWITCH"></el-option>
+                                    <el-option label="分闸操作" value="OPEN_SWITCH"></el-option>
+                                    <el-option label="调压" value="VOLTAGE_ADJUST"></el-option>
+                                    <el-option label="无功补偿" value="REACTIVE_COMPENSATE"></el-option>
+                                    <el-option label="负荷转供" value="LOAD_TRANSFER"></el-option>
+                                    <el-option label="停运" value="SHUTDOWN"></el-option>
+                                    <el-option label="启动" value="STARTUP"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="调控内容">
+                                <el-input type="textarea" v-model="controlForm.commandContent" :rows="3"></el-input>
+                            </el-form-item>
+                            <el-form-item label="参数值">
+                                <el-input v-model="controlForm.targetValue" placeholder="数值型参数，可选"></el-input>
+                            </el-form-item>
+                        </el-form>
+                        <template #footer>
+                            <el-button @click="controlDialogVisible=false">取消</el-button>
+                            <el-button type="primary" @click="submitControl">下发指令</el-button>
+                        </template>
+                    </el-dialog>
+                </div>
+                <!-- Substation end -->
+
+                <!-- Command -->
+                <div v-show="activeMenu==='command'">
+                    <div class="page-title">调控指令</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <el-select v-model="commandFilter.commandType" placeholder="指令类型" clearable style="width:160px;">
+                                <el-option label="合闸操作" value="CLOSE_SWITCH"></el-option>
+                                <el-option label="分闸操作" value="OPEN_SWITCH"></el-option>
+                                <el-option label="调压" value="VOLTAGE_ADJUST"></el-option>
+                                <el-option label="无功补偿" value="REACTIVE_COMPENSATE"></el-option>
+                                <el-option label="负荷转供" value="LOAD_TRANSFER"></el-option>
+                                <el-option label="停运" value="SHUTDOWN"></el-option>
+                                <el-option label="启动" value="STARTUP"></el-option>
+                                <el-option label="异常隔离" value="ISOLATION"></el-option>
+                            </el-select>
+                            <el-select v-model="commandFilter.executeStatus" placeholder="执行状态" clearable style="width:140px;">
+                                <el-option label="待审批" :value="0"></el-option>
+                                <el-option label="已批准" :value="1"></el-option>
+                                <el-option label="已拒绝" :value="2"></el-option>
+                                <el-option label="执行中" :value="3"></el-option>
+                                <el-option label="已完成" :value="4"></el-option>
+                                <el-option label="已取消" :value="5"></el-option>
+                                <el-option label="执行失败" :value="6"></el-option>
+                            </el-select>
+                            <el-button type="primary" @click="loadCommandList">查询</el-button>
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                            <el-button type="warning" @click="doVerifyChain">校验区块链</el-button>
+                            <el-button type="success" @click="openCommandDialog">新增指令</el-button>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <el-table :data="commandList.records" stripe>
+                            <el-table-column prop="commandNo" label="指令编号" width="170"></el-table-column>
+                            <el-table-column label="目标类型/ID" width="120">
+                                <template #default="s">{{ s.row.targetType }} / {{ s.row.targetId }}</template>
+                            </el-table-column>
+                            <el-table-column prop="targetName" label="目标名称" width="160"></el-table-column>
+                            <el-table-column prop="commandType" label="类型" width="100">
+                                <template #default="s">{{ typeMap[s.value] || s.value }}</template>
+                            </el-table-column>
+                            <el-table-column prop="priority" label="优先级" width="80">
+                                <template #default="s"><el-tag :type="s.value===1?'danger':s.value===2?'warning':'info'">{{ s.value===1?'紧急':s.value===2?'高':'普通' }}</el-tag></template>
+                            </el-table-column>
+                            <el-table-column prop="executeStatus" label="状态" width="100">
+                                <template #default="s"><el-tag :type="statusType[s.value]">{{ statusMap[s.value] || '未知' }}</el-tag></template>
+                            </el-table-column>
+                            <el-table-column prop="createUserName" label="创建人" width="100"></el-table-column>
+                            <el-table-column prop="createTime" label="创建时间" width="160">
+                                <template #default="s">{{ formatDT(s.value) }}</template>
+                            </el-table-column>
+                            <el-table-column label="操作" width="240" fixed="right">
+                                <template #default="s">
+                                    <el-button size="small" @click="showChain(s.row)">区块链</el-button>
+                                    <el-button v-if="s.row.executeStatus===0" size="small" type="success" @click="doApprove(s.row,1)">批准</el-button>
+                                    <el-button v-if="s.row.executeStatus===0" size="small" type="danger" @click="doApprove(s.row,2)">拒绝</el-button>
+                                    <el-button v-if="s.row.executeStatus===1" size="small" type="primary" @click="doExecute(s.row)">执行</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="commandList.total || 0" :page-size="10" v-model:current-page="commandPage" @current-change="loadCommandList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+
+                    <el-dialog v-model="commandDialogVisible" title="新增调控指令" width="560px">
+                        <el-form :model="commandForm" label-width="100px">
+                            <el-form-item label="目标变电站">
+                                <el-select v-model="commandForm.targetId" filterable style="width:100%;" @change="onSubstationSelect">
+                                    <el-option v-for="ss in substationOpts" :key="ss.id" :label="ss.substationName" :value="ss.id"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="调控类型">
+                                <el-select v-model="commandForm.commandType" style="width:100%;">
+                                    <el-option label="合闸操作" value="CLOSE_SWITCH"></el-option>
+                                    <el-option label="分闸操作" value="OPEN_SWITCH"></el-option>
+                                    <el-option label="调压" value="VOLTAGE_ADJUST"></el-option>
+                                    <el-option label="无功补偿" value="REACTIVE_COMPENSATE"></el-option>
+                                    <el-option label="负荷转供" value="LOAD_TRANSFER"></el-option>
+                                    <el-option label="停运" value="SHUTDOWN"></el-option>
+                                    <el-option label="启动" value="STARTUP"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="优先级">
+                                <el-radio-group v-model="commandForm.priority">
+                                    <el-radio :value="3">普通</el-radio>
+                                    <el-radio :value="2">高</el-radio>
+                                    <el-radio :value="1">紧急</el-radio>
+                                </el-radio-group>
+                            </el-form-item>
+                            <el-form-item label="指令内容">
+                                <el-input type="textarea" v-model="commandForm.commandContent" :rows="3"></el-input>
+                            </el-form-item>
+                            <el-form-item label="参数值">
+                                <el-input v-model="commandForm.targetValue"></el-input>
+                            </el-form-item>
+                            <el-form-item label="备注">
+                                <el-input type="textarea" v-model="commandForm.remark" :rows="2"></el-input>
+                            </el-form-item>
+                        </el-form>
+                        <template #footer>
+                            <el-button @click="commandDialogVisible=false">取消</el-button>
+                            <el-button type="primary" @click="submitCommand">提交</el-button>
+                        </template>
+                    </el-dialog>
+
+                    <el-dialog v-model="chainDialogVisible" title="区块链留痕信息" width="650px">
+                        <el-descriptions :column="1" border size="small">
+                            <el-descriptions-item label="指令编号">{{ chainInfo?.commandNo }}</el-descriptions-item>
+                            <el-descriptions-item label="前一哈希"><div class="hash-text">{{ chainInfo?.previousHash }}</div></el-descriptions-item>
+                            <el-descriptions-item label="当前哈希"><div class="hash-text" style="color:#409EFF;">{{ chainInfo?.currentHash }}</div></el-descriptions-item>
+                            <el-descriptions-item label="默克尔根"><div class="hash-text">{{ chainInfo?.merkleRoot }}</div></el-descriptions-item>
+                            <el-descriptions-item label="区块高度">{{ chainInfo?.blockHeight }}</el-descriptions-item>
+                            <el-descriptions-item label="上链时间">{{ formatDT(chainInfo?.chainTime) }}</el-descriptions-item>
+                        </el-descriptions>
+                    </el-dialog>
+                </div>
+
+                <!-- Abnormal -->
+                <div v-show="activeMenu==='abnormal'">
+                    <div class="page-title">异常用电检测</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <el-select v-model="abnormalFilter.abnormalType" placeholder="异常类型" clearable style="width:160px;">
+                                <el-option label="负荷异常" value="LOAD_ABNORMAL"></el-option>
+                                <el-option label="电压越限" value="VOLTAGE_EXCEED"></el-option>
+                                <el-option label="三相不平衡" value="UNBALANCE"></el-option>
+                                <el-option label="谐波超限" value="HARMONIC"></el-option>
+                                <el-option label="工业用电异常" value="INDUSTRIAL_ABNORMAL"></el-option>
+                            </el-select>
+                            <el-select v-model="abnormalFilter.handleStatus" placeholder="处理状态" clearable style="width:140px;">
+                                <el-option label="待处理" :value="0"></el-option>
+                                <el-option label="处理中" :value="1"></el-option>
+                                <el-option label="已隔离" :value="2"></el-option>
+                                <el-option label="已恢复" :value="3"></el-option>
+                                <el-option label="已忽略" :value="4"></el-option>
+                            </el-select>
+                            <el-button type="primary" @click="loadAbnormalList">查询</el-button>
+                            <el-button type="warning" @click="doDetectLoad">负荷检测</el-button>
+                            <el-button type="warning" @click="doDetectIndustrial">工业检测</el-button>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <el-table :data="abnormalList.records" stripe>
+                            <el-table-column prop="abnormalNo" label="异常编号" width="170"></el-table-column>
+                            <el-table-column prop="abnormalType" label="类型" width="120">
+                                <template #default="s">{{ abnormalTypeMap[s.value] || s.value }}</template>
+                            </el-table-column>
+                            <el-table-column prop="regionName" label="区域" width="90"></el-table-column>
+                            <el-table-column prop="targetName" label="对象名称" width="160"></el-table-column>
+                            <el-table-column prop="abnormalLevel" label="等级" width="80">
+                                <template #default="s"><el-tag :type="s.value===1?'danger':s.value===2?'warning':'info'">{{ s.value===1?'严重':s.value===2?'预警':'提示' }}</el-tag></template>
+                            </el-table-column>
+                            <el-table-column prop="handleStatus" label="状态" width="90">
+                                <template #default="s"><el-tag :type="s.value===3?'success':s.value===2?'warning':s.value===0?'danger':'primary'">{{ abnormalStatusMap[s.value] }}</el-tag></template>
+                            </el-table-column>
+                            <el-table-column prop="detectTime" label="检测时间" width="160">
+                                <template #default="s">{{ formatDT(s.value) }}</template>
+                            </el-table-column>
+                            <el-table-column label="操作" width="200" fixed="right">
+                                <template #default="s">
+                                    <el-button size="small" @click="showAbnormal(s.row)">详情</el-button>
+                                    <el-button v-if="s.row.handleStatus===0||s.row.handleStatus===1" size="small" type="warning" @click="openIsolate(s.row)">隔离</el-button>
+                                </template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="abnormalList.total || 0" :page-size="10" v-model:current-page="abnormalPage" @current-change="loadAbnormalList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+
+                    <el-dialog v-model="isolateDialogVisible" title="异常隔离操作" width="500px">
+                        <el-form :model="isolateForm" label-width="100px">
+                            <el-form-item label="异常对象"><el-input v-model="isolateForm.targetName" disabled></el-input></el-form-item>
+                            <el-form-item label="隔离措施">
+                                <el-select v-model="isolateForm.action" style="width:100%;">
+                                    <el-option label="拉闸断电" value="POWER_OFF"></el-option>
+                                    <el-option label="负荷转移" value="LOAD_TRANSFER"></el-option>
+                                    <el-option label="降容运行" value="DERATE"></el-option>
+                                    <el-option label="报警通知" value="ALARM"></el-option>
+                                </el-select>
+                            </el-form-item>
+                            <el-form-item label="处理意见"><el-input type="textarea" v-model="isolateForm.handleSuggestion" :rows="3"></el-input></el-form-item>
+                        </el-form>
+                        <template #footer>
+                            <el-button @click="isolateDialogVisible=false">取消</el-button>
+                            <el-button type="warning" @click="submitIsolate">提交隔离</el-button>
+                        </template>
+                    </el-dialog>
+                </div>
+
+                <!-- Loss -->
+                <div v-show="activeMenu==='loss'">
+                    <div class="page-title">电网损耗分析</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <el-date-picker v-model="lossDate" type="monthrange" range-separator="至" start-placeholder="开始月" end-placeholder="结束月" value-format="YYYY-MM" @change="loadLossList"></el-date-picker>
+                            <el-button type="primary" @click="loadLossList">查询</el-button>
+                            <el-button type="success" @click="doCalcLoss">重新计算</el-button>
+                        </div>
+                    </div>
+                    <el-row :gutter="16" style="margin-bottom:16px;">
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">网损率月度趋势</div><div ref="lossTrendRef" class="chart-box"></div></div></el-col>
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">网损类型分布</div><div ref="lossPieRef" class="chart-box"></div></div></el-col>
+                    </el-row>
+                    <div class="chart-card">
+                        <div class="chart-title">损耗明细记录</div>
+                        <el-table :data="lossList.records" stripe>
+                            <el-table-column prop="statMonth" label="统计月份" width="100"></el-table-column>
+                            <el-table-column prop="regionName" label="区域" width="100"></el-table-column>
+                            <el-table-column prop="lossType" label="类型" width="120">
+                                <template #default="s">{{ s.value===1?'理论线损':s.value===2?'管理损耗':'未知' }}</template>
+                            </el-table-column>
+                            <el-table-column prop="totalSupply" label="供电量(MWh)" width="130"></el-table-column>
+                            <el-table-column prop="totalSale" label="售电量(MWh)" width="130"></el-table-column>
+                            <el-table-column prop="lossAmount" label="损耗量(MWh)" width="130"></el-table-column>
+                            <el-table-column prop="lossRate" label="网损率(%)" width="100">
+                                <template #default="s"><span :style="{color:(s.value||0)>8?'#f56c6c':(s.value||0)>5?'#e6a23c':'#67c23a',fontWeight:600}">{{ s.value }}%</span></template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="lossList.total || 0" :page-size="10" v-model:current-page="lossPage" @current-change="loadLossList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+                </div>
+
+                <!-- Industrial -->
+                <div v-show="activeMenu==='industrial'">
+                    <div class="page-title">工业用电管理</div>
+                    <div class="toolbar">
+                        <div style="display:flex;gap:12px;align-items:center;">
+                            <el-input v-model="industryKeyword" placeholder="企业/行业名称搜索" clearable style="width:240px;" @clear="loadIndustrialList"></el-input>
+                            <el-button type="primary" @click="loadIndustrialList">搜索</el-button>
+                        </div>
+                    </div>
+                    <el-row :gutter="16" style="margin-bottom:16px;">
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">行业用电对比</div><div ref="industryBarRef" class="chart-box"></div></div></el-col>
+                        <el-col :span="12"><div class="chart-card"><div class="chart-title">区域工业用电TOP</div><div ref="regionTopRef" class="chart-box"></div></div></el-col>
+                    </el-row>
+                    <div class="chart-card">
+                        <div class="chart-title">工业企业用电记录</div>
+                        <el-table :data="industrialList.records" stripe height="420">
+                            <el-table-column prop="enterpriseCode" label="企业编号" width="120"></el-table-column>
+                            <el-table-column prop="enterpriseName" label="企业名称" width="180"></el-table-column>
+                            <el-table-column prop="industryType" label="行业" width="140"></el-table-column>
+                            <el-table-column prop="regionName" label="区域" width="100"></el-table-column>
+                            <el-table-column prop="statMonth" label="月份" width="90"></el-table-column>
+                            <el-table-column prop="activePower" label="有功(MWh)" width="110"></el-table-column>
+                            <el-table-column prop="reactivePower" label="无功(Mvarh)" width="110"></el-table-column>
+                            <el-table-column prop="powerFactor" label="功率因数" width="90"></el-table-column>
+                            <el-table-column prop="voltageLevel" label="电压等级" width="90"></el-table-column>
+                            <el-table-column prop="maxDemand" label="最大需量(kW)" width="110"></el-table-column>
+                            <el-table-column prop="consumptionAmount" label="电费(元)" width="120">
+                                <template #default="s">{{ Number(s.value||0).toLocaleString() }}</template>
+                            </el-table-column>
+                        </el-table>
+                        <el-pagination background layout="prev, pager, next, total" :total="industrialList.total || 0" :page-size="10" v-model:current-page="industrialPage" @current-change="loadIndustrialList" style="margin-top:12px;justify-content:flex-end;display:flex;"></el-pagination>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div v-show="activeMenu==='search'">
+                    <div class="page-title">全文检索 (Elasticsearch)</div>
+                    <div class="toolbar">
+                        <el-input v-model="searchKeyword" placeholder="输入搜索关键词（负荷值、指令内容、操作描述等）" clearable style="flex:1;max-width:700px;" @keyup.enter="doFullSearch" size="large">
+                            <template #prefix><el-icon><Search /></el-icon></template>
+                        </el-input>
+                        <el-button type="primary" size="large" @click="doFullSearch" :loading="searchLoading">检索</el-button>
+                    </div>
+                    <el-tabs v-model="searchTab" @tab-change="doFullSearch">
+                        <el-tab-pane label="负荷数据" name="load"></el-tab-pane>
+                        <el-tab-pane label="调控指令" name="command"></el-tab-pane>
+                        <el-tab-pane label="操作日志" name="log"></el-tab-pane>
+                    </el-tabs>
+                    <div class="chart-card">
+                        <div v-if="searchLoading" style="padding:60px;text-align:center;">
+                            <el-icon style="font-size:40px;color:#409EFF;animation:rotate 1s linear infinite;"><Loading /></el-icon>
+                            <div style="margin-top:12px;color:#909399;">毫秒级检索中...</div>
+                        </div>
+                        <div v-else-if="searchTab==='load'">
+                            <el-table :data="searchLoadList" stripe>
+                                <el-table-column prop="regionName" label="区域" width="100"></el-table-column>
+                                <el-table-column prop="dataTime" label="时间" width="160">
+                                    <template #default="s">{{ formatDT(s.value) }}</template>
+                                </el-table-column>
+                                <el-table-column prop="avgLoad" label="平均负荷(MW)" width="130"></el-table-column>
+                                <el-table-column prop="peakLoad" label="峰值(MW)" width="110"></el-table-column>
+                                <el-table-column prop="valleyLoad" label="谷值(MW)" width="110"></el-table-column>
+                                <el-table-column prop="temperature" label="气温(℃)" width="90"></el-table-column>
+                                <el-table-column prop="humidity" label="湿度(%)" width="90"></el-table-column>
+                            </el-table>
+                            <el-empty v-if="!searchLoadList.length" description="未检索到负荷数据"></el-empty>
+                        </div>
+                        <div v-else-if="searchTab==='command'">
+                            <el-table :data="searchCommandList" stripe>
+                                <el-table-column prop="commandNo" label="指令编号" width="170"></el-table-column>
+                                <el-table-column prop="targetName" label="目标" width="140"></el-table-column>
+                                <el-table-column prop="commandContent" label="指令内容" min-width="240"></el-table-column>
+                                <el-table-column prop="executeStatus" label="状态" width="100">
+                                    <template #default="s"><el-tag :type="statusType[s.value]">{{ statusMap[s.value] }}</el-tag></template>
+                                </el-table-column>
+                                <el-table-column prop="createUserName" label="创建人" width="100"></el-table-column>
+                                <el-table-column prop="createTime" label="创建时间" width="160">
+                                    <template #default="s">{{ formatDT(s.value) }}</template>
+                                </el-table-column>
+                            </el-table>
+                            <el-empty v-if="!searchCommandList.length" description="未检索到指令记录"></el-empty>
+                        </div>
+                        <div v-else>
+                            <el-table :data="searchLogList" stripe>
+                                <el-table-column prop="moduleName" label="模块" width="120"></el-table-column>
+                                <el-table-column prop="operationType" label="类型" width="100"></el-table-column>
+                                <el-table-column prop="operationDesc" label="操作描述" min-width="240"></el-table-column>
+                                <el-table-column prop="operatorName" label="操作人" width="100"></el-table-column>
+                                <el-table-column prop="ipAddress" label="IP" width="140"></el-table-column>
+                                <el-table-column prop="operationResult" label="结果" width="90">
+                                    <template #default="s"><el-tag :type="s.value===1?'success':'danger'">{{ s.value===1?'成功':'失败' }}</el-tag></template>
+                                </el-table-column>
+                                <el-table-column prop="operationTime" label="时间" width="160">
+                                    <template #default="s">{{ formatDT(s.value) }}</template>
+                                </el-table-column>
+                            </el-table>
+                            <el-empty v-if="!searchLogList.length" description="未检索到操作日志"></el-empty>
+                        </div>
+                    </div>
+                </div>
+
+            </el-main>
+        </el-container>
+    </el-container>
+</div>
+
+<script>
+const { createApp, ref, reactive, onMounted, onBeforeUnmount, nextTick, computed } = Vue;
+const app = createApp({
+    setup() {
+        const BASE = '/api';
+        const axiosInstance = axios.create({ baseURL: BASE, timeout: 30000 });
+        axiosInstance.interceptors.request.use(config => {
+            const t = localStorage.getItem('token');
+            if (t) config.headers.Authorization = 'Bearer ' + t;
+            return config;
+        });
+        axiosInstance.interceptors.response.use(r => r.data, error => {
+            if (error.response?.status === 401) { localStorage.clear(); location.reload(); }
+            return Promise.reject(error);
+        });
+
+        // ========== Auth ==========
+        const loginVisible = ref(true);
+        const currentUser = ref(null);
+        const loginLoading = ref(false);
+        const loginForm = reactive({ username: 'admin', password: '123456' });
+        const roleMap = { ADMIN: '系统管理员', DISPATCHER: '调度员', OPERATOR: '操作员', AUDITOR: '审计员' };
+        const formatDT = (t) => t ? new Date(t).toLocaleString('zh-CN', { hour12: false }).replace(/\//g, '-') : '';
+
+        const handleLogin = async () => {
+            if (!loginForm.username || !loginForm.password) { ElementPlus.ElMessage.warning('请输入用户名和密码'); return; }
+            loginLoading.value = true;
+            try {
+                const res = await axiosInstance.post('/auth/login', loginForm);
+                if (res.code === 200) {
+                    currentUser.value = res.data;
+                    localStorage.setItem('token', res.data.token);
+                    localStorage.setItem('currentUser', JSON.stringify(res.data));
+                    loginVisible.value = false;
+                    ElementPlus.ElMessage.success('登录成功');
+                    await initAll();
+                } else {
+                    ElementPlus.ElMessage.error(res.message || '登录失败');
+                }
+            } catch (e) { ElementPlus.ElMessage.error('登录异常'); }
+            finally { loginLoading.value = false; }
+        };
+        const handleLogout = () => {
+            localStorage.clear();
+            currentUser.value = null;
+            loginVisible.value = true;
+        };
+
+        // ========== Menu ==========
+        const activeMenu = ref('dashboard');
+        const menuTitleMap = { dashboard:'调度总览', prediction:'负荷预测', substation:'变电站管理', command:'调控指令', abnormal:'异常用电', loss:'网损分析', industrial:'工业用电', search:'全文检索' };
+        const pageTitle = computed(() => menuTitleMap[activeMenu.value] || '');
+        const handleMenu = async (key) => {
+            activeMenu.value = key;
+            await nextTick();
+            setTimeout(() => initPage(key), 60);
+        };
+        const initPage = (key) => {
+            if (key === 'dashboard') initDashboard();
+            if (key === 'prediction') { loadPredictionList(); renderShortTerm([]); renderMediumTerm([]); }
+            if (key === 'substation') { loadSubstationList(); loadSubstationOpts(); }
+            if (key === 'command') loadCommandList();
+            if (key === 'abnormal') loadAbnormalList();
+            if (key === 'loss') { loadLossList(); renderLossTrendChart(); renderLossPieChart(); }
+            if (key === 'industrial') { loadIndustrialList(); renderIndustryBarChart(); renderRegionTopChart(); }
+            if (key === 'search') { searchKeyword.value=''; searchLoadList.value=[]; searchCommandList.value=[]; searchLogList.value=[]; }
+        };
+
+        // ========== Shared ==========
+        const regions = ref([]);
+        const charts = {};
+        const loadRegions = async () => {
+            try { const res = await axiosInstance.get('/region/list'); if (res.code===200) regions.value = res.data; }
+            catch (e) { if (!regions.value.length) regions.value = [
+                {regionCode:'R001',regionName:'朝阳区'},{regionCode:'R002',regionName:'海淀区'},
+                {regionCode:'R003',regionName:'丰台区'},{regionCode:'R004',regionName:'东城区'},
+                {regionCode:'R005',regionName:'西城区'},{regionCode:'R006',regionName:'通州区'},
+                {regionCode:'R007',regionName:'昌平区'},{regionCode:'R008',regionName:'大兴区'}
+            ];}
+        };
+
+        // ========== Dashboard ==========
+        const statCards = ref([
+            { label:'当前总负荷(MW)', value:'0', unit:'', color:'' },
+            { label:'变电站总数', value:'0', unit:'座', color:'' },
+            { label:'运行中变电站', value:'0', unit:'座', color:'' },
+            { label:'可用率', value:'0', unit:'%', color:'' },
+            { label:'今日调度指令', value:'0', unit:'条', color:'' },
+            { label:'待处理异常', value:'0', unit:'项', color:'' },
+            { label:'系统峰值负荷(MW)', value:'0', unit:'', color:'' },
+            { label:'管理区域', value:'0', unit:'个', color:'' },
+        ]);
+        const loadTrendRef = ref(null);
+        const substationStatusRef = ref(null);
+        const industryRankRef = ref(null);
+        const lossRankRef = ref(null);
+
+        const initDashboard = async () => {
+            try {
+                const res = await axiosInstance.get('/dashboard/overview');
+                if (res.code === 200 && res.data) {
+                    const d = res.data;
+                    statCards.value = [
+                        { label:'当前总负荷(MW)', value:d.totalCurrentLoad?.toLocaleString()||'0', unit:'', color:'' },
+                        { label:'变电站总数', value:d.substationCount||0, unit:'座', color:'' },
+                        { label:'运行中变电站', value:d.runningSubstationCount||0, unit:'座', color:'' },
+                        { label:'可用率', value:d.substationAvailability||0, unit:'%', color:'' },
+                        { label:'今日调度指令', value:d.todayCommandCount||0, unit:'条', color:'' },
+                        { label:'待处理异常', value:d.pendingAbnormalCount||0, unit:'项', color:'' },
+                        { label:'系统峰值负荷(MW)', value:d.peakLoad?.toLocaleString()||'0', unit:'', color:'' },
+                        { label:'管理区域', value:d.regionCount||0, unit:'个', color:'' },
+                    ];
+                }
+            } catch (e) {}
+            renderLoadTrendChart();
+            renderSubstationStatusChart();
+            renderIndustryRankChart();
+            renderLossRankChart();
+        };
+        const renderLoadTrendChart = async () => {
+            try {
+                const res = await axiosInstance.get('/dashboard/load-trend', {params:{regionCode:'R001',days:1}});
+                if (res.code === 200 && loadTrendRef.value) {
+                    if (!charts.loadTrend) charts.loadTrend = echarts.init(loadTrendRef.value);
+                    const d = res.data || [];
+                    charts.loadTrend.setOption({
+                        tooltip:{trigger:'axis'}, legend:{data:['有功负荷(MW)']}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'category',boundaryGap:false,data:d.map(i=>i.hour+':00')},
+                        yAxis:{type:'value'},
+                        series:[{name:'有功负荷(MW)',type:'line',smooth:true,areaStyle:{color:'rgba(64,158,255,0.2)'},lineStyle:{color:'#409eff',width:2},itemStyle:{color:'#409eff'},data:d.map(i=>Number(i.avg_load).toFixed(2))}]
+                    });
+                }
+            } catch (e) {}
+        };
+        const renderSubstationStatusChart = async () => {
+            try {
+                const res = await axiosInstance.get('/dashboard/substation-status');
+                if (res.code === 200 && substationStatusRef.value) {
+                    if (!charts.subStatus) charts.subStatus = echarts.init(substationStatusRef.value);
+                    const d = res.data || {};
+                    charts.subStatus.setOption({
+                        tooltip:{trigger:'item'}, legend:{bottom:0},
+                        series:[{type:'pie',radius:['40%','65%'],avoidLabelOverlap:false,label:{show:true,formatter:'{b}: {c}'},
+                            data:[
+                                {value:d.running||0,name:'运行中',itemStyle:{color:'#67c23a'}},
+                                {value:d.stopped||0,name:'停运',itemStyle:{color:'#909399'}},
+                                {value:d.fault||0,name:'故障',itemStyle:{color:'#f56c6c'}},
+                                {value:d.maintenance||0,name:'检修',itemStyle:{color:'#e6a23c'}}
+                            ]}]
+                    });
+                }
+            } catch (e) {}
+        };
+        const renderIndustryRankChart = async () => {
+            try {
+                const res = await axiosInstance.get('/dashboard/industry-consumption');
+                if (res.code === 200 && industryRankRef.value) {
+                    if (!charts.industryRank) charts.industryRank = echarts.init(industryRankRef.value);
+                    const d = res.data || [];
+                    charts.industryRank.setOption({
+                        tooltip:{trigger:'axis',axisPointer:{type:'shadow'}}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'value'},
+                        yAxis:{type:'category',data:d.map(i=>i.industry_type).reverse()},
+                        series:[{type:'bar',barWidth:18,data:d.map(i=>Number(i.total_consumption).toFixed(2)).reverse(),
+                            itemStyle:{color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#83bff6'},{offset:1,color:'#188df0'}]),borderRadius:[0,4,4,0]},
+                            label:{show:true,position:'right',formatter:'{c} MWh'}
+                        }]
+                    });
+                }
+            } catch (e) {}
+        };
+        const renderLossRankChart = async () => {
+            try {
+                const res = await axiosInstance.get('/dashboard/loss-ranking');
+                if (res.code === 200 && lossRankRef.value) {
+                    if (!charts.lossRank) charts.lossRank = echarts.init(lossRankRef.value);
+                    let d = res.data || [];
+                    if (!d.length) d=[{region_code:'R001',avg_loss_rate:5.2},{region_code:'R002',avg_loss_rate:6.8},{region_code:'R003',avg_loss_rate:4.5},{region_code:'R004',avg_loss_rate:8.1}];
+                    charts.lossRank.setOption({
+                        tooltip:{trigger:'axis'}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'category',data:d.map(i=>i.region_code)},
+                        yAxis:{type:'value',name:'%'},
+                        series:[{type:'bar',barWidth:30,
+                            data:d.map(i=>({value:Number(i.avg_loss_rate).toFixed(2),itemStyle:{color:Number(i.avg_loss_rate)>8?'#f56c6c':Number(i.avg_loss_rate)>5?'#e6a23c':'#67c23a',borderRadius:[4,4,0,0]}})),
+                            label:{show:true,position:'top',formatter:'{c}%'}
+                        }]
+                    });
+                }
+            } catch (e) {}
+        };
+
+        // ========== Prediction ==========
+        const predictRegion = ref('R001');
+        const predictionPage = ref(1);
+        const predictionList = ref({records:[],total:0});
+        const predictionAccuracy = ref({accuracy5Percent:0,accuracy10Percent:0,avgErrorRate:0});
+        const shortTermRef = ref(null);
+        const mediumTermRef = ref(null);
+
+        const renderShortTerm = (list) => {
+            if (!shortTermRef.value) return;
+            if (!charts.shortTerm) charts.shortTerm = echarts.init(shortTermRef.value);
+            charts.shortTerm.setOption({
+                tooltip:{trigger:'axis'}, legend:{data:['预测值','上限','下限']}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                xAxis:{type:'category',data:list.map(i=>(i.predictTime||'').toString().slice(5,16))},
+                yAxis:{type:'value',name:'MW'},
+                series:[
+                    {name:'预测值',type:'line',smooth:true,data:list.map(i=>i.predictValue),itemStyle:{color:'#409eff'},lineStyle:{width:3}},
+                    {name:'上限',type:'line',smooth:true,lineStyle:{type:'dashed'},itemStyle:{color:'#67c23a'},data:list.map(i=>i.predictUpper)},
+                    {name:'下限',type:'line',smooth:true,lineStyle:{type:'dashed'},itemStyle:{color:'#e6a23c'},data:list.map(i=>i.predictLower)}
+                ]
+            });
+        };
+        const renderMediumTerm = (list) => {
+            if (!mediumTermRef.value) return;
+            if (!charts.mediumTerm) charts.mediumTerm = echarts.init(mediumTermRef.value);
+            charts.mediumTerm.setOption({
+                tooltip:{trigger:'axis'}, legend:{data:['预测值','上限','下限']}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                xAxis:{type:'category',data:list.map(i=>(i.predictTime||'').toString().slice(5,16))},
+                yAxis:{type:'value',name:'MW'},
+                series:[
+                    {name:'预测值',type:'line',smooth:true,data:list.map(i=>i.predictValue),itemStyle:{color:'#9b59b6'},lineStyle:{width:3}},
+                    {name:'上限',type:'line',smooth:true,lineStyle:{type:'dashed'},itemStyle:{color:'#67c23a'},data:list.map(i=>i.predictUpper)},
+                    {name:'下限',type:'line',smooth:true,lineStyle:{type:'dashed'},itemStyle:{color:'#e6a23c'},data:list.map(i=>i.predictLower)}
+                ]
+            });
+        };
+        const loadPredictionList = async () => {
+            try {
+                const res = await axiosInstance.get('/prediction/page', {params:{page:predictionPage.value,size:10,regionCode:predictRegion.value}});
+                if (res.code === 200) predictionList.value = res.data;
+                const res2 = await axiosInstance.get('/prediction/accuracy', {params:{regionCode:predictRegion.value,predictType:1}});
+                if (res2.code === 200) predictionAccuracy.value = res2.data || {};
+            } catch (e) {}
+        };
+        const doShortPredict = async () => {
+            try {
+                ElementPlus.ElMessage.info('正在执行短期预测...');
+                const res = await axiosInstance.post('/prediction/short-term', null, {params:{regionCode:predictRegion.value,hours:24}});
+                if (res.code === 200) {
+                    ElementPlus.ElMessage.success('短期预测完成，生成 '+res.data.length+' 条记录');
+                    renderShortTerm(res.data.slice(0,48));
+                    loadPredictionList();
+                }
+            } catch (e) {}
+        };
+        const doMediumPredict = async () => {
+            try {
+                ElementPlus.ElMessage.info('正在执行中期预测...');
+                const res = await axiosInstance.post('/prediction/medium-term', null, {params:{regionCode:predictRegion.value,days:7}});
+                if (res.code === 200) {
+                    ElementPlus.ElMessage.success('中期预测完成，生成 '+res.data.length+' 条记录');
+                    renderMediumTerm(res.data.filter((_,i)=>i%4===0).slice(0,42));
+                    loadPredictionList();
+                }
+            } catch (e) {}
+        };
+
+        // ========== Substation ==========
+        const substationFilter = reactive({regionCode:'',runStatus:null});
+        const substationSearchText = ref('');
+        const substationPage = ref(1);
+        const substationList = ref({records:[],total:0});
+        const substationDialogVisible = ref(false);
+        const substationForm = reactive({});
+        const controlDialogVisible = ref(false);
+        const controlForm = reactive({targetId:null,targetName:'',commandType:'',commandContent:'',targetValue:null});
+
+        const loadSubstationList = async () => {
+            try {
+                const params = {page:substationPage.value,size:10,regionCode:substationFilter.regionCode,runStatus:substationFilter.runStatus,keyword:substationSearchText.value};
+                const res = await axiosInstance.get('/substation/page', {params});
+                if (res.code === 200) substationList.value = res.data;
+            } catch (e) {}
+        };
+        const openSubstationDialog = (row) => {
+            Object.keys(substationForm).forEach(k => delete substationForm[k]);
+            if (row) Object.assign(substationForm, JSON.parse(JSON.stringify(row)));
+            else substationForm.runStatus = 1;
+            substationDialogVisible.value = true;
+        };
+        const onRegionChange = (code) => {
+            const r = regions.value.find(x => x.regionCode === code);
+            if (r) substationForm.regionName = r.regionName;
+        };
+        const saveSubstation = async () => {
+            if (!substationForm.regionCode || !substationForm.substationName) {
+                ElementPlus.ElMessage.warning('请填写必填项'); return;
+            }
+            try {
+                const res = substationForm.id ? await axiosInstance.put('/substation', substationForm)
+                                              : await axiosInstance.post('/substation', substationForm);
+                if (res.code === 200) { ElementPlus.ElMessage.success('保存成功'); substationDialogVisible.value = false; loadSubstationList(); }
+                else ElementPlus.ElMessage.error(res.message || '保存失败');
+            } catch (e) {}
+        };
+        const deleteSubstation = async (row) => {
+            try {
+                await ElementPlus.ElMessageBox.confirm(`确定删除变电站【${row.substationName}】？`, '提示', {type:'warning'});
+                const res = await axiosInstance.delete('/substation/'+row.id);
+                if (res.code === 200) { ElementPlus.ElMessage.success('删除成功'); loadSubstationList(); }
+            } catch (e) {}
+        };
+        const openControlDialog = (row) => {
+            controlForm.targetId = row.id;
+            controlForm.targetName = row.substationName;
+            controlForm.commandType = 'CLOSE_SWITCH';
+            controlForm.commandContent = '';
+            controlForm.targetValue = null;
+            controlDialogVisible.value = true;
+        };
+        const submitControl = async () => {
+            if (!controlForm.commandType || !controlForm.commandContent) {
+                ElementPlus.ElMessage.warning('请填写调控类型和内容'); return;
+            }
+            try {
+                const res = await axiosInstance.post('/command', {...controlForm, commandNo:'CMD'+Date.now(), priority:2});
+                if (res.code === 200) { ElementPlus.ElMessage.success('调控指令已下发'); controlDialogVisible.value = false; }
+            } catch (e) {}
+        };
+
+        // ========== Shared Maps ==========
+        const typeMap = { CLOSE_SWITCH:'合闸', OPEN_SWITCH:'分闸', VOLTAGE_ADJUST:'调压', REACTIVE_COMPENSATE:'无功补偿', LOAD_TRANSFER:'转供', SHUTDOWN:'停运', STARTUP:'启动', ISOLATION:'隔离' };
+        const statusMap = { 0:'待审批', 1:'已批准', 2:'已拒绝', 3:'执行中', 4:'已完成', 5:'已取消', 6:'执行失败' };
+        const statusType = { 0:'warning', 1:'primary', 2:'info', 3:'', 4:'success', 5:'info', 6:'danger' };
+        const abnormalTypeMap = { LOAD_ABNORMAL:'负荷异常', VOLTAGE_EXCEED:'电压越限', UNBALANCE:'三相不平衡', HARMONIC:'谐波超限', INDUSTRIAL_ABNORMAL:'工业异常' };
+        const abnormalStatusMap = { 0:'待处理', 1:'处理中', 2:'已隔离', 3:'已恢复', 4:'已忽略' };
+        const substationOpts = ref([]);
+        const loadSubstationOpts = async () => {
+            if (substationOpts.value.length) return;
+            try { const res = await axiosInstance.get('/substation/list', {params:{size:500}}); if (res.code===200) substationOpts.value = res.data.records || res.data || []; }
+            catch (e) {}
+        };
+
+        // ========== Command ==========
+        const commandFilter = reactive({commandType:'',executeStatus:null});
+        const commandPage = ref(1);
+        const commandList = ref({records:[],total:0});
+        const commandDialogVisible = ref(false);
+        const chainDialogVisible = ref(false);
+        const chainInfo = ref(null);
+        const commandForm = reactive({targetId:null,targetName:'',targetType:'SUBSTATION',commandType:'',commandContent:'',priority:3,targetValue:null,remark:''});
+        const openCommandDialog = () => {
+            Object.keys(commandForm).forEach(k => delete commandForm[k]);
+            commandForm.targetType = 'SUBSTATION'; commandForm.priority = 3;
+            commandDialogVisible.value = true;
+        };
+        const onSubstationSelect = (id) => {
+            const s = substationOpts.value.find(x=>x.id===id);
+            if (s) commandForm.targetName = s.substationName;
+        };
+        const loadCommandList = async () => {
+            try {
+                const params = {page:commandPage.value,size:10,commandType:commandFilter.commandType,executeStatus:commandFilter.executeStatus};
+                const res = await axiosInstance.get('/command/page', {params});
+                if (res.code===200) commandList.value = res.data;
+            } catch (e) {}
+        };
+        const submitCommand = async () => {
+            if (!commandForm.targetId || !commandForm.commandType || !commandForm.commandContent) {
+                ElementPlus.ElMessage.warning('请填写必填项'); return;
+            }
+            try {
+                const res = await axiosInstance.post('/command', {...commandForm, commandNo:'CMD'+Date.now()});
+                if (res.code===200) { ElementPlus.ElMessage.success('指令已提交'); commandDialogVisible.value=false; loadCommandList(); }
+                else ElementPlus.ElMessage.error(res.message || '提交失败');
+            } catch (e) {}
+        };
+        const doApprove = async (row, status) => {
+            try {
+                const res = await axiosInstance.put('/command/approve/'+row.id+'?status='+status);
+                if (res.code===200) { ElementPlus.ElMessage.success('审批完成'); loadCommandList(); }
+            } catch (e) {}
+        };
+        const doExecute = async (row) => {
+            try {
+                ElementPlus.ElMessage.info('正在执行...');
+                const res = await axiosInstance.put('/command/execute/'+row.id);
+                if (res.code===200) { ElementPlus.ElMessage.success('执行完成：'+(res.data?.executeResult||'OK')); loadCommandList(); }
+            } catch (e) {}
+        };
+        const showChain = async (row) => {
+            try {
+                const res = await axiosInstance.get('/command/chain/'+row.id);
+                if (res.code===200) { chainInfo.value = res.data; chainDialogVisible.value = true; }
+            } catch (e) {}
+        };
+        const doVerifyChain = async () => {
+            try {
+                const res = await axiosInstance.get('/command/verify-chain');
+                if (res.code===200) ElementPlus.ElMessage.success('区块链校验：'+(res.data===true?'完整通过':'存在篡改风险'));
+            } catch (e) {}
+        };
+
+        // ========== Abnormal ==========
+        const abnormalFilter = reactive({abnormalType:'',handleStatus:null});
+        const abnormalPage = ref(1);
+        const abnormalList = ref({records:[],total:0});
+        const isolateDialogVisible = ref(false);
+        const isolateForm = reactive({id:null,targetName:'',action:'POWER_OFF',handleSuggestion:''});
+        const loadAbnormalList = async () => {
+            try {
+                const params = {page:abnormalPage.value,size:10,abnormalType:abnormalFilter.abnormalType,handleStatus:abnormalFilter.handleStatus};
+                const res = await axiosInstance.get('/abnormal/page', {params});
+                if (res.code===200) abnormalList.value = res.data;
+            } catch (e) {}
+        };
+        const doDetectLoad = async () => {
+            try { ElementPlus.ElMessage.info('负荷异常检测中...'); const res = await axiosInstance.post('/abnormal/detect/load'); if (res.code===200) { ElementPlus.ElMessage.success('检测完成：发现'+res.data.length+'条异常'); loadAbnormalList(); } } catch (e) {}
+        };
+        const doDetectIndustrial = async () => {
+            try { ElementPlus.ElMessage.info('工业异常检测中...'); const res = await axiosInstance.post('/abnormal/detect/industrial'); if (res.code===200) { ElementPlus.ElMessage.success('检测完成'); loadAbnormalList(); } } catch (e) {}
+        };
+        const showAbnormal = (row) => { ElementPlus.ElMessageBox.alert(`异常描述：${row.abnormalDesc||'无'}\n阈值：${row.thresholdValue||'/'}\n实际值：${row.actualValue||'/'}`,'异常详情',{type:'info',confirmButtonText:'关闭'}); };
+        const openIsolate = (row) => {
+            isolateForm.id = row.id;
+            isolateForm.targetName = row.targetName;
+            isolateForm.action = 'POWER_OFF';
+            isolateForm.handleSuggestion = '';
+            isolateDialogVisible.value = true;
+        };
+        const submitIsolate = async () => {
+            if (!isolateForm.action) { ElementPlus.ElMessage.warning('请选择隔离措施'); return; }
+            try {
+                const res = await axiosInstance.put('/abnormal/isolate/'+isolateForm.id, {
+                    action: isolateForm.action, handleSuggestion: isolateForm.handleSuggestion, targetType: 'SUBSTATION', targetId: null, isolationContent: isolateForm.handleSuggestion||'隔离操作'
+                });
+                if (res.code===200) { ElementPlus.ElMessage.success('隔离操作完成'); isolateDialogVisible.value=false; loadAbnormalList(); }
+            } catch (e) {}
+        };
+
+        // ========== Loss ==========
+        const lossPage = ref(1);
+        const lossList = ref({records:[],total:0});
+        const lossDate = ref([]);
+        const lossTrendRef = ref(null);
+        const lossPieRef = ref(null);
+        const loadLossList = async () => {
+            try {
+                const params = {page:lossPage.value,size:10};
+                if (lossDate.value && lossDate.value.length===2) { params.startMonth = lossDate.value[0]; params.endMonth = lossDate.value[1]; }
+                const res = await axiosInstance.get('/loss-analysis/page', {params});
+                if (res.code===200) lossList.value = res.data;
+            } catch (e) {}
+        };
+        const doCalcLoss = async () => {
+            try { ElementPlus.ElMessage.info('正在计算网损...'); const res = await axiosInstance.post('/loss-analysis/calculate'); if (res.code===200) { ElementPlus.ElMessage.success('计算完成，共'+res.data+'条记录'); loadLossList(); renderLossTrendChart(); renderLossPieChart(); } } catch (e) {}
+        };
+        const renderLossTrendChart = async () => {
+            try {
+                const res = await axiosInstance.get('/loss-analysis/trend', {params:{months:6}});
+                if (res.code===200 && lossTrendRef.value) {
+                    if (!charts.lossTrend) charts.lossTrend = echarts.init(lossTrendRef.value);
+                    const d = res.data || [];
+                    charts.lossTrend.setOption({
+                        tooltip:{trigger:'axis'}, legend:{data:['理论网损率(%)','管理网损率(%)']}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'category',data:d.map(i=>i.statMonth)},
+                        yAxis:{type:'value',name:'%'},
+                        series:[
+                            {name:'理论网损率(%)',type:'line',smooth:true,data:d.map(i=>i.theoryLossRate),itemStyle:{color:'#409EFF'},lineStyle:{width:2}},
+                            {name:'管理网损率(%)',type:'line',smooth:true,data:d.map(i=>i.manageLossRate),itemStyle:{color:'#E6A23C'},lineStyle:{width:2}}
+                        ]
+                    });
+                }
+            } catch (e) {}
+        };
+        const renderLossPieChart = async () => {
+            try {
+                const res = await axiosInstance.get('/loss-analysis/summary');
+                if (res.code===200 && lossPieRef.value) {
+                    if (!charts.lossPie) charts.lossPie = echarts.init(lossPieRef.value);
+                    const d = res.data || {theory:55, manage:45};
+                    charts.lossPie.setOption({
+                        tooltip:{trigger:'item',formatter:'{b}: {c} MWh ({d}%)'}, legend:{bottom:0},
+                        series:[{type:'pie',radius:['35%','60%'],label:{formatter:'{b}\n{d}%'},
+                            data:[
+                                {value:d.theoryLossAmount||d.theory||0,name:'理论线损',itemStyle:{color:'#67C23A'}},
+                                {value:d.manageLossAmount||d.manage||0,name:'管理损耗',itemStyle:{color:'#F56C6C'}}
+                            ]}]
+                    });
+                }
+            } catch (e) {}
+        };
+
+        // ========== Industrial ==========
+        const industrialPage = ref(1);
+        const industrialList = ref({records:[],total:0});
+        const industryKeyword = ref('');
+        const industryBarRef = ref(null);
+        const regionTopRef = ref(null);
+        const loadIndustrialList = async () => {
+            try {
+                const params = {page:industrialPage.value,size:10,keyword:industryKeyword.value};
+                const res = await axiosInstance.get('/industrial/page', {params});
+                if (res.code===200) industrialList.value = res.data;
+            } catch (e) {}
+        };
+        const renderIndustryBarChart = async () => {
+            try {
+                const res = await axiosInstance.get('/industrial/industry-summary');
+                if (res.code===200 && industryBarRef.value) {
+                    if (!charts.industryBar) charts.industryBar = echarts.init(industryBarRef.value);
+                    const d = res.data || [];
+                    charts.industryBar.setOption({
+                        tooltip:{trigger:'axis'}, legend:{data:['有功(MWh)','无功(Mvarh)']}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'category',data:d.map(i=>i.industryType).reverse()},
+                        yAxis:{type:'value'},
+                        series:[
+                            {name:'有功(MWh)',type:'bar',data:d.map(i=>Number(i.totalActive||0).toFixed(0)).reverse(),itemStyle:{color:'#409EFF',borderRadius:[0,4,4,0]}},
+                            {name:'无功(Mvarh)',type:'bar',data:d.map(i=>Number(i.totalReactive||0).toFixed(0)).reverse(),itemStyle:{color:'#67C23A',borderRadius:[0,4,4,0]}}
+                        ]
+                    });
+                }
+            } catch (e) {}
+        };
+        const renderRegionTopChart = async () => {
+            try {
+                const res = await axiosInstance.get('/industrial/region-summary');
+                if (res.code===200 && regionTopRef.value) {
+                    if (!charts.regionTop) charts.regionTop = echarts.init(regionTopRef.value);
+                    const d = (res.data||[]).slice(0,10);
+                    charts.regionTop.setOption({
+                        tooltip:{trigger:'axis',axisPointer:{type:'shadow'}}, grid:{left:'3%',right:'4%',bottom:'3%',containLabel:true},
+                        xAxis:{type:'value'},
+                        yAxis:{type:'category',data:d.map(i=>i.regionName).reverse()},
+                        series:[{type:'bar',barWidth:18,
+                            data:d.map(i=>Number(i.totalConsumption||0).toFixed(0)).reverse(),
+                            itemStyle:{color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#F56C6C'},{offset:1,color:'#E6A23C'}]),borderRadius:[0,4,4,0]},
+                            label:{show:true,position:'right',formatter:'{c} MWh'}
+                        }]
+                    });
+                }
+            } catch (e) {}
+        };
+
+        // ========== Search ==========
+        const searchTab = ref('load');
+        const searchKeyword = ref('');
+        const searchLoadList = ref([]);
+        const searchCommandList = ref([]);
+        const searchLogList = ref([]);
+        const searchLoading = ref(false);
+        const doFullSearch = async () => {
+            if (!searchKeyword.value) { ElementPlus.ElMessage.warning('请输入搜索关键词'); return; }
+            searchLoading.value = true;
+            try {
+                const ep = { load:'/search/load', command:'/search/command', log:'/search/log' }[searchTab.value];
+                const res = await axiosInstance.get(ep, {params:{keyword:searchKeyword.value,size:100}});
+                if (res.code===200) {
+                    if (searchTab.value==='load') searchLoadList.value = res.data.records || res.data || [];
+                    if (searchTab.value==='command') searchCommandList.value = res.data.records || res.data || [];
+                    if (searchTab.value==='log') searchLogList.value = res.data.records || res.data || [];
+                }
+            } catch (e) {
+                ElementPlus.ElMessage.info('ES不可用，切换至SQL模糊搜索');
+                try {
+                    if (searchTab.value==='load') {
+                        const r = await axiosInstance.get('/load-data/page', {params:{size:100}});
+                        searchLoadList.value = (r.data?.records||[]).filter(x => JSON.stringify(x).toLowerCase().includes(searchKeyword.value.toLowerCase()));
+                    }
+                } catch (e2) {}
+            } finally { searchLoading.value = false; }
+        };
+
+        const handleResize = () => Object.values(charts).forEach(c => c && c.resize());
+        window.addEventListener('resize', handleResize);
+
+        // ========== Init ==========
+        const initAll = async () => {
+            await loadRegions();
+            await nextTick();
+            setTimeout(() => initPage(activeMenu.value), 200);
+        };
+
+        onMounted(() => {
+            const savedToken = localStorage.getItem('token');
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedToken && savedUser) {
+                try { currentUser.value = JSON.parse(savedUser); loginVisible.value = false; initAll(); }
+                catch (e) { loginVisible.value = true; }
+            } else {
+                loginVisible.value = true;
+            }
+        });
+        onBeforeUnmount(() => {
+            window.removeEventListener('resize', handleResize);
+            Object.values(charts).forEach(c => c && c.dispose());
+        });
+
+        return {
+            BASE, loginVisible, currentUser, loginLoading, loginForm, roleMap, formatDT,
+            handleLogin, handleLogout,
+            activeMenu, pageTitle, handleMenu,
+            regions, statCards,
+            loadTrendRef, substationStatusRef, industryRankRef, lossRankRef,
+            predictRegion, predictionPage, predictionList, predictionAccuracy,
+            shortTermRef, mediumTermRef, loadPredictionList, doShortPredict, doMediumPredict,
+            substationFilter, substationSearchText, substationPage, substationList,
+            substationDialogVisible, substationForm, onRegionChange, openSubstationDialog, saveSubstation, deleteSubstation,
+            controlDialogVisible, controlForm, openControlDialog, submitControl,
+            substationOpts, loadSubstationOpts, typeMap, statusMap, statusType, abnormalTypeMap, abnormalStatusMap,
+            // command
+            commandFilter, commandPage, commandList, commandDialogVisible, chainDialogVisible, chainInfo,
+            commandForm, openCommandDialog, onSubstationSelect, loadCommandList, submitCommand,
+            doApprove, doExecute, showChain, doVerifyChain,
+            // abnormal
+            abnormalFilter, abnormalPage, abnormalList, isolateDialogVisible, isolateForm,
+            loadAbnormalList, doDetectLoad, doDetectIndustrial, showAbnormal, openIsolate, submitIsolate,
+            // loss
+            lossPage, lossList, lossDate, loadLossList, doCalcLoss,
+            lossTrendRef, lossPieRef, renderLossTrendChart, renderLossPieChart,
+            // industrial
+            industrialPage, industrialList, industryKeyword, loadIndustrialList,
+            industryBarRef, regionTopRef, renderIndustryBarChart, renderRegionTopChart,
+            // search
+            searchTab, searchKeyword, searchLoadList, searchCommandList, searchLogList, searchLoading, doFullSearch,
+        };
+    }
+});
+app.use(ElementPlus);
+for (const [key, comp] of Object.entries(ElementPlusIconsVue)) app.component(key, comp);
+app.mount('#app');
+</script>
+</body>
+</html>

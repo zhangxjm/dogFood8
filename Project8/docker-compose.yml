@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: power-dispatch-es
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx1024m"
+      - cluster.name=power-dispatch-cluster
+      - http.cors.enabled=true
+      - http.cors.allow-origin=*
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    mem_limit: 2g
+    restart: unless-stopped
+    networks:
+      - power-dispatch-net
+
+volumes:
+  es-data:
+    driver: local
+
+networks:
+  power-dispatch-net:
+    driver: bridge
