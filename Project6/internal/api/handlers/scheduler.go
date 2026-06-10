@@ -49,12 +49,12 @@ func (h *Handler) GetMetrics(c *gin.Context) {
 
 func (h *Handler) ScheduleTask(c *gin.Context) {
 	var req struct {
-		TaskType    string `json:"task_type" binding:"required"`
+		TaskType    string `json:"taskType" binding:"required"`
 		Region      string `json:"region"`
-		ResourceCPU int    `json:"resource_cpu"`
-		ResourceMem int    `json:"resource_mem"`
+		ResourceCPU int    `json:"resourceCPU"`
+		ResourceMem int    `json:"resourceMem"`
 		Image       string `json:"image"`
-		TaskName    string `json:"task_name"`
+		TaskName    string `json:"taskName"`
 	}
 
 	if err := c.ShouldBindJSON(&req); err != nil {
