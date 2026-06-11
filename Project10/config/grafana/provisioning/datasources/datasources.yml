@@ -1,0 +1,23 @@
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+
+  - name: InfluxDB
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    database: v2x-data
+    secureJsonData:
+      token: v2x-admin-token-2024
+    jsonData:
+      version: Flux
+      organization: v2x-org
+      defaultBucket: v2x-data
+      tlsSkipVerify: true
+    editable: true
