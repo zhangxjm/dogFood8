@@ -20,10 +20,11 @@ services:
     networks:
       - v2x-network
     healthcheck:
-      test: ["CMD", "emqx", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      test: ["CMD", "sh", "-c", "wget --spider -q http://localhost:18083/api/v5 || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
 
   influxdb:
     image: influxdb:2.7.4
@@ -43,10 +44,11 @@ services:
     networks:
       - v2x-network
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8086/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
+      test: ["CMD", "sh", "-c", "wget --spider -q http://localhost:8086/health || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
 
   prometheus:
     image: prom/prometheus:v2.48.1
@@ -106,10 +108,8 @@ services:
     networks:
       - v2x-network
     depends_on:
-      emqx:
-        condition: service_healthy
-      influxdb:
-        condition: service_healthy
+      - emqx
+      - influxdb
 
   frontend:
     build:
