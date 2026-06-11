@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海洋环境立体监测数据处理系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1>🌊 海洋环境立体监测数据处理系统</h1>
+                <p class="subtitle">Ocean Environment Stereo Monitoring System</p>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="systemStatus">
+                    <span class="status-dot"></span>
+                    <span>系统运行中</span>
+                </div>
+                <div class="time-display" id="currentTime"></div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">监控总览</button>
+            <button class="nav-tab" data-tab="devices">监测设备</button>
+            <button class="nav-tab" data-tab="water-quality">水质监测</button>
+            <button class="nav-tab" data-tab="currents">洋流监测</button>
+            <button class="nav-tab" data-tab="trajectory">轨迹可视化</button>
+            <button class="nav-tab" data-tab="alerts">报警管理</button>
+            <button class="nav-tab" data-tab="predictions">灾害预测</button>
+        </nav>
+
+        <main class="main-content">
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #3b82f6;">📡</div>
+                        <div class="stat-info">
+                            <h3 id="deviceCount">0</h3>
+                            <p>在线设备</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #10b981;">💧</div>
+                        <div class="stat-info">
+                            <h3 id="qualityScore">-</h3>
+                            <p>水质指数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #f59e0b;">⚠️</div>
+                        <div class="stat-info">
+                            <h3 id="alertCount">0</h3>
+                            <p>活动报警</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: #ef4444;">🌊</div>
+                        <div class="stat-info">
+                            <h3 id="predictionCount">0</h3>
+                            <p>灾害预警</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="chart-card large">
+                        <div class="card-header">
+                            <h3>监测点位地图</h3>
+                        </div>
+                        <div id="mapChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>实时水质趋势</h3>
+                            <select id="qualityMetric" class="metric-select">
+                                <option value="temperature">水温</option>
+                                <option value="ph">pH值</option>
+                                <option value="dissolved_oxygen">溶解氧</option>
+                                <option value="chlorophyll">叶绿素</option>
+                                <option value="salinity">盐度</option>
+                            </select>
+                        </div>
+                        <div id="qualityChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="card-header">
+                            <h3>最新报警</h3>
+                        </div>
+                        <div id="alertsList" class="alerts-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-devices">
+                <div class="page-header">
+                    <h2>监测设备管理</h2>
+                </div>
+                <div class="devices-grid" id="devicesGrid"></div>
+            </div>
+
+            <div class="tab-content" id="tab-water-quality">
+                <div class="page-header">
+                    <h2>水质监测数据</h2>
+                    <div class="controls">
+                        <select id="waterDeviceSelect">
+                            <option value="">全部设备</option>
+                        </select>
+                        <select id="waterTimeRange">
+                            <option value="1">最近1小时</option>
+                            <option value="6">最近6小时</option>
+                            <option value="24" selected>最近24小时</option>
+                            <option value="168">最近7天</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>水温变化</h3>
+                        <div id="tempChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>pH值变化</h3>
+                        <div id="phChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>溶解氧变化</h3>
+                        <div id="doChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>叶绿素浓度</h3>
+                        <div id="chlChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="chart-card">
+                    <h3>营养盐浓度</h3>
+                    <div id="nutrientChart" class="chart"></div>
+                </div>
+                <div class="chart-card">
+                    <h3>水质数据表格</h3>
+                    <div class="table-container">
+                        <table class="data-table" id="waterQualityTable">
+                            <thead>
+                                <tr>
+                                    <th>设备ID</th>
+                                    <th>时间</th>
+                                    <th>水温(°C)</th>
+                                    <th>pH</th>
+                                    <th>溶解氧(mg/L)</th>
+                                    <th>盐度</th>
+                                    <th>叶绿素(μg/L)</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-currents">
+                <div class="page-header">
+                    <h2>洋流与海浪监测</h2>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>流速变化</h3>
+                        <div id="currentSpeedChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>流向分布</h3>
+                        <div id="currentDirChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>浪高变化</h3>
+                        <div id="waveChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>风速风向</h3>
+                        <div id="windChart" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-trajectory">
+                <div class="page-header">
+                    <h2>监测轨迹可视化</h2>
+                    <div class="controls">
+                        <select id="trajDeviceSelect">
+                            <option value="">选择设备</option>
+                        </select>
+                        <select id="trajTimeRange">
+                            <option value="1">最近1小时</option>
+                            <option value="6" selected>最近6小时</option>
+                            <option value="24">最近24小时</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="chart-card large">
+                    <h3>运动轨迹地图</h3>
+                    <div id="trajectoryChart" class="chart"></div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>深度变化</h3>
+                        <div id="depthChart" class="chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>速度变化</h3>
+                        <div id="speedChart" class="chart"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-alerts">
+                <div class="page-header">
+                    <h2>报警管理</h2>
+                    <div class="controls">
+                        <select id="alertFilter">
+                            <option value="">全部报警</option>
+                            <option value="false">未处理</option>
+                            <option value="true">已处理</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="alert-list" id="alertListFull"></div>
+            </div>
+
+            <div class="tab-content" id="tab-predictions">
+                <div class="page-header">
+                    <h2>海洋灾害预测</h2>
+                </div>
+                <div class="predictions-grid" id="predictionsGrid"></div>
+                <div class="chart-card">
+                    <h3>赤潮风险趋势</h3>
+                    <div id="redTideChart" class="chart"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
