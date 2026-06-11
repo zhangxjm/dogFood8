@@ -1,0 +1,76 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 13:25:19.347  INFO 22204 --- [           main] c.s.monitor.trace.TraceApplication       : No active profile set, falling back to default profiles: default
+2026-06-11 13:25:21.577  INFO 22204 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=16e005d4-ac5a-33d3-9b6c-25e099186fb3
+2026-06-11 13:25:22.363  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:22.490  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:22.502  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$f3a7bf8b] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:22.708  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:22.716  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:22.722  INFO 22204 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$4ae1b627] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:23.444  INFO 22204 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9005 (http)
+2026-06-11 13:25:23.464  INFO 22204 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 13:25:23.465  INFO 22204 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-06-11 13:25:23.614  INFO 22204 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 13:25:23.614  INFO 22204 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4215 ms
+2026-06-11 13:25:24.169  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 遥测数据表初始化完成
+2026-06-11 13:25:24.170  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 姿态数据表初始化完成
+2026-06-11 13:25:24.171  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 轨道数据表初始化完成
+2026-06-11 13:25:24.175  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 载荷数据表初始化完成
+2026-06-11 13:25:24.175  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 故障告警表初始化完成
+2026-06-11 13:25:24.176  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 指令记录表初始化完成
+2026-06-11 13:25:24.181  INFO 22204 --- [           main] c.s.m.trace.config.DataSourceConfig      : 所有数据表和索引初始化完成
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@49b07ee3'
+Property 'mapperLocations' was not specified.
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3.4 
+2026-06-11 13:25:26.857  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-attitude-consumer', namespace='', nameServer='localhost:9876', topic='ATTITUDE_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:26.861  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:attitudeDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-06-11 13:25:26.996  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-command-consumer', namespace='', nameServer='localhost:9876', topic='COMMAND_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:26.997  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:commandRecordConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_2
+2026-06-11 13:25:27.159  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-fault-consumer', namespace='', nameServer='localhost:9876', topic='FAULT_ALERT_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:27.160  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:faultAlertConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_3
+2026-06-11 13:25:27.282  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-orbit-consumer', namespace='', nameServer='localhost:9876', topic='ORBIT_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:27.282  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:orbitDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_4
+2026-06-11 13:25:27.403  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-payload-consumer', namespace='', nameServer='localhost:9876', topic='PAYLOAD_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:27.403  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:payloadDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_5
+2026-06-11 13:25:27.523  INFO 22204 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='trace-telemetry-consumer', namespace='', nameServer='localhost:9876', topic='TELEMETRY_RAW_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:27.524  INFO 22204 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:telemetryRawDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_6
+2026-06-11 13:25:27.584  INFO 22204 --- [           main] c.s.m.common.config.RocketMQConfig       : Initializing RocketMQTemplate with nameServer: localhost:9876
+2026-06-11 13:25:27.755  WARN 22204 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:25:27.755  INFO 22204 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:25:27.767  WARN 22204 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:25:27.768  INFO 22204 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:25:28.219  INFO 22204 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2026-06-11 13:25:28.349  INFO 22204 --- [           main] c.a.c.s.SentinelWebAutoConfiguration     : [Sentinel Starter] register SentinelWebInterceptor with urlPatterns: [/**].
+2026-06-11 13:25:29.076  INFO 22204 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 13:25:30.294  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 140 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 13:25:30.456  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 101 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 13:25:30.560  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 93 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 13:25:31.161  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 595 ms to scan 196 urls, producing 0 keys and 0 values 
+2026-06-11 13:25:31.240  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 77 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 13:25:31.322  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 76 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 13:25:31.401  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 71 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 13:25:31.961  INFO 22204 --- [           main] org.reflections.Reflections              : Reflections took 556 ms to scan 196 urls, producing 0 keys and 0 values 
+2026-06-11 13:25:33.437  INFO 22204 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9005 (http) with context path ''
+2026-06-11 13:25:33.458  INFO 22204 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP trace-service 192.168.1.12:9005 register finished
+2026-06-11 13:25:33.767  INFO 22204 --- [           main] c.s.monitor.trace.TraceApplication       : Started TraceApplication in 17.27 seconds (JVM running for 18.553)
+2026-06-11 13:25:45.055  INFO 22204 --- [nio-9005-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 13:25:45.056  INFO 22204 --- [nio-9005-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 13:25:45.073  INFO 22204 --- [nio-9005-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 17 ms
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+2026-06-11 13:25:45.825  INFO 22204 --- [nio-9005-exec-2] c.s.m.t.c.TraceFrontendController        : 前端查询数据量统计
+2026-06-11 13:28:07.259  INFO 22204 --- [nio-9005-exec-4] c.s.m.t.c.TraceFrontendController        : 前端查询数据量统计

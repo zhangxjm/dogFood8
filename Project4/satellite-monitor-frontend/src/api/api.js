@@ -16,7 +16,11 @@ request.interceptors.request.use(
 
 request.interceptors.response.use(
   response => {
-    return response.data
+    const res = response.data
+    if (res && res.code === 200 && 'data' in res) {
+      return res.data
+    }
+    return res
   },
   error => {
     return Promise.reject(error)
@@ -314,7 +318,23 @@ const api = {
     })
   },
   getAttitudeData() {
-    return request.get('/processor/api/processor/attitude/list').catch(() => ({
+    return request.get('/processor/api/processor/attitude/list').then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        const list = data.slice(-20)
+        return {
+          time: list.map(d => d.collectTime || d.createTime || ''),
+          roll: list.map(d => d.rollAngle || 0),
+          pitch: list.map(d => d.pitchAngle || 0),
+          yaw: list.map(d => d.yawAngle || 0)
+        }
+      }
+      return {
+        time: generateTimeLabels(),
+        roll: randomValue(0, 2),
+        pitch: randomValue(0, 2),
+        yaw: randomValue(0, 2)
+      }
+    }).catch(() => ({
       time: generateTimeLabels(),
       roll: randomValue(0, 2),
       pitch: randomValue(0, 2),
@@ -322,25 +342,57 @@ const api = {
     }))
   },
   getOrbitData() {
-    return request.get('/processor/api/processor/orbit/list').catch(() => ({
+    return request.get('/processor/api/processor/orbit/list').then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        const latest = data[data.length - 1]
+        return {
+          indicators: ['半长轴(km)', '偏心率', '轨道倾角(°)', '升交点赤经(°)', '近地点幅角(°)', '真近点角(°)'],
+          values: [
+            latest.semiMajorAxis || 7000,
+            latest.eccentricity || 0.001,
+            latest.inclination || 97.5,
+            latest.raan || 120,
+            latest.argPerigee || 45,
+            latest.trueAnomaly || 180
+          ],
+          maxValues: [10000, 0.01, 180, 360, 360, 360]
+        }
+      }
+      return {
+        indicators: ['半长轴(km)', '偏心率', '轨道倾角(°)', '升交点赤经(°)', '近地点幅角(°)', '真近点角(°)'],
+        values: [7000, 0.001, 97.5, 120, 45, 180],
+        maxValues: [10000, 0.01, 180, 360, 360, 360]
+      }
+    }).catch(() => ({
       indicators: ['半长轴(km)', '偏心率', '轨道倾角(°)', '升交点赤经(°)', '近地点幅角(°)', '真近点角(°)'],
       values: [7000, 0.001, 97.5, 120, 45, 180],
       maxValues: [10000, 0.01, 180, 360, 360, 360]
     }))
   },
   getDataVolume() {
-    return request.get('/trace/api/trace/statistics/volume').catch(() => ({
+    return request.get('/trace/api/trace/statistics/volume').then(data => {
+      if (data && Array.isArray(data)) {
+        return {
+          dates: data.map(d => d.date || d.statDate || ''),
+          volumes: data.map(d => d.volume || d.totalSize || 0)
+        }
+      }
+      if (data && data.dates) return data
+      return {
+        dates: ['01-09', '01-10', '01-11', '01-12', '01-13', '01-14', '01-15'],
+        volumes: [120, 145, 132, 168, 155, 189, 176]
+      }
+    }).catch(() => ({
       dates: ['01-09', '01-10', '01-11', '01-12', '01-13', '01-14', '01-15'],
       volumes: [120, 145, 132, 168, 155, 189, 176]
     }))
   },
   getFaultLevelStats() {
-    return request.get('/diagnosis/api/diagnosis/statistics/level').then(res => {
-      if (res && res.code === 200 && res.data) {
-        const data = res.data
-        if (Array.isArray(data)) return data
-        if (data.levelStats) return data.levelStats
-        if (data.faultLevelStats) return data.faultLevelStats
+    return request.get('/diagnosis/api/diagnosis/statistics/level').then(data => {
+      if (Array.isArray(data)) return data
+      if (data && data.levelStats) return data.levelStats
+      if (data && data.faultLevelStats) return data.faultLevelStats
+      if (data) {
         return [
           { value: data.level1 || 1, name: '严重' },
           { value: data.level2 || 3, name: '警告' },
@@ -362,7 +414,38 @@ const api = {
     ])
   },
   getPayloadStatus() {
-    return request.get('/processor/api/processor/payload/list').catch(() => ({
+    return request.get('/processor/api/processor/payload/list').then(data => {
+      if (Array.isArray(data) && data.length > 0) {
+        const list = data.slice(-20)
+        return {
+          time: list.map(d => d.collectTime || d.createTime || ''),
+          camera: list.map(d => {
+            if (d.payloadName && d.payloadName.includes('相机')) {
+              return 100 - Math.min(20, (d.operatingTemperature || 25) - 25)
+            }
+            return 85 + Math.random() * 10
+          }),
+          communication: list.map(d => {
+            if (d.payloadName && d.payloadName.includes('通信')) {
+              return Math.min(100, 80 + Math.random() * 15)
+            }
+            return 90 + Math.random() * 8
+          }),
+          sensor: list.map(d => {
+            if (d.payloadName && d.payloadName.includes('传感')) {
+              return Math.min(100, 75 + Math.random() * 20)
+            }
+            return 80 + Math.random() * 15
+          })
+        }
+      }
+      return {
+        time: generateTimeLabels(),
+        camera: randomValue(85, 10),
+        communication: randomValue(92, 5),
+        sensor: randomValue(78, 8)
+      }
+    }).catch(() => ({
       time: generateTimeLabels(),
       camera: randomValue(85, 10),
       communication: randomValue(92, 5),

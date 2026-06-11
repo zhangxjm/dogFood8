@@ -1,0 +1,706 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 13:24:56.271  INFO 45020 --- [           main] c.s.monitor.command.CommandApplication   : No active profile set, falling back to default profiles: default
+2026-06-11 13:24:59.670  INFO 45020 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=21582d86-0852-3ce1-bc55-1966d25dbc86
+2026-06-11 13:25:00.443  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:00.554  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:00.569  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$1e706fa2] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:00.784  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:00.797  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:00.799  INFO 45020 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$75aa663e] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:25:01.587  INFO 45020 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9004 (http)
+2026-06-11 13:25:01.609  INFO 45020 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 13:25:01.609  INFO 45020 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-06-11 13:25:01.751  INFO 45020 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 13:25:01.752  INFO 45020 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5370 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@7726e185'
+Parsed mapper file: 'URL [jar:file:/D:/TraeProject/dogFood8/Project4/satellite-monitor-command/target/satellite-monitor-command-1.0.0.jar!/BOOT-INF/classes!/mapper/CommandRecordMapper.xml]'
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3.4 
+2026-06-11 13:25:03.406  INFO 45020 --- [           main] c.s.m.command.config.DataSourceConfig    : 指令记录表初始化成功
+2026-06-11 13:25:03.447  INFO 45020 --- [           main] c.s.m.common.config.RocketMQConfig       : Initializing RocketMQTemplate with nameServer: localhost:9876
+2026-06-11 13:25:04.591  INFO 45020 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='command-ack-consumer-group', namespace='', nameServer='localhost:9876', topic='COMMAND_ACK_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:25:04.592  INFO 45020 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:commandAckConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-06-11 13:25:04.677  WARN 45020 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:25:04.678  INFO 45020 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:25:04.702  WARN 45020 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:25:04.703  INFO 45020 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:25:05.095  INFO 45020 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2026-06-11 13:25:05.202  INFO 45020 --- [           main] c.a.c.s.SentinelWebAutoConfiguration     : [Sentinel Starter] register SentinelWebInterceptor with urlPatterns: [/**].
+2026-06-11 13:25:05.757  INFO 45020 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 13:25:05.918  INFO 45020 --- [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (command-producer-group) init on namesrv localhost:9876
+2026-06-11 13:25:06.106  INFO 45020 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'taskScheduler'
+2026-06-11 13:25:06.994  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 149 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 13:25:07.152  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 105 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 13:25:07.246  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 80 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 13:25:07.727  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 476 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:25:07.789  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 60 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 13:25:07.851  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 57 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 13:25:07.917  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 59 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 13:25:08.398  INFO 45020 --- [           main] org.reflections.Reflections              : Reflections took 477 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:25:09.873  INFO 45020 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9004 (http) with context path ''
+2026-06-11 13:25:09.891  INFO 45020 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP command-service 192.168.1.12:9004 register finished
+2026-06-11 13:25:10.170  INFO 45020 --- [           main] c.s.monitor.command.CommandApplication   : Started CommandApplication in 17.973 seconds (JVM running for 19.831)
+2026-06-11 13:25:10.172  INFO 45020 --- [           main] c.s.m.command.config.DataInitializer     : 开始初始化指令模拟数据
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@341b13a8] was not registered for synchronization because synchronization is not active
+2026-06-11 13:25:10.532  WARN 45020 --- [           main] c.b.m.c.t.support.ReflectLambdaMeta      : Unable to make field private final java.lang.Class java.lang.invoke.SerializedLambda.capturingClass accessible: module java.base does not "opens java.lang.invoke" to unnamed module @1134affc
+2026-06-11 13:25:10.565  INFO 45020 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 13:25:10.584  INFO 45020 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@376668615 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD001(String), 1001(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926176861380609, 1001, CMD001, 姿态调整, 姿态控制, {"angle": 15.5, "axis": "yaw"}, 系统管理员1, OP001, e365baf1c088e328574d4ea387dc8a62, 执行成功, 0, 3, 2026-06-11T12:27:19.684289700, 2026-06-11T12:32:19.684289700, 2026-06-11T12:37:19.684289700, 指令执行成功，参数已生效, null, 2026-06-11T12:22:19.684289700
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@341b13a8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1756f7cc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@825791803 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD002(String), 1002(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926176957849601, 1002, CMD002, 轨道机动, 轨道控制, {"deltaV": 50.0, "direction": "prograde"}, 系统管理员2, OP002, 3dd91181eeaf3f69adf44b43268e4847, 已发送, 0, 3, 2026-06-10T12:27:19.719722200, null, null, null, null, 2026-06-10T12:22:19.719722200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1756f7cc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b0e9f30] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1592415783 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD003(String), 1003(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177096261634, 1003, CMD003, 载荷开启, 载荷控制, {"payloadId": "PAY001", "mode": "normal"}, 系统管理员3, OP003, 9901e09e43cd17ec8e81f6f9a1fa26a9, 待发送, 0, 3, null, null, null, null, null, 2026-06-09T12:22:19.748654300
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b0e9f30]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3330f3ad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1555928242 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD004(String), 1004(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 0, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-004, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3330f3ad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d535a3d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@762708774 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD005(String), 1005(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177301782529, 1005, CMD005, 数据下传, 数据传输, {"dataType": "telemetry", "priority": "high"}, 系统管理员5, OP002, 9a70b9ea04bdb38e52e7ff9ceb1b6dcd, 执行成功, 0, 3, 2026-06-07T12:27:19.797228200, 2026-06-07T12:32:19.797228200, 2026-06-07T12:37:19.797228200, 指令执行成功，参数已生效, null, 2026-06-07T12:22:19.797228200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d535a3d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e54c59] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1572557043 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD006(String), 1001(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177440194561, 1001, CMD006, 温度控制, 热控, {"targetTemp": 25.0, "zone": "payload"}, 系统管理员6, OP003, 701f0a7aee97fc52d2fc4035a700d395, 已发送, 0, 3, 2026-06-06T12:27:19.819547400, null, null, null, null, 2026-06-06T12:22:19.819547400
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@9e54c59]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a2e7bcb] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1465663131 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD007(String), 1002(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177545052161, 1002, CMD007, 电池充电, 电源控制, {"chargingRate": 0.5, "targetSoc": 90}, 系统管理员7, OP001, a491d7566d55f2b3957bd8d71e904c20, 执行成功, 0, 3, 2026-06-05T12:27:19.853229400, 2026-06-05T12:32:19.853229400, 2026-06-05T12:37:19.853229400, 指令执行成功，参数已生效, null, 2026-06-05T12:22:19.853229400
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a2e7bcb]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@74f827ad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1942211849 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD008(String), 1003(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177645715457, 1003, CMD008, 太阳帆板展开, 结构控制, {"angle": 90.0}, 系统管理员8, OP002, 8480162f8c67f25c75d38213c8a14c46, 待发送, 0, 3, null, null, null, null, null, 2026-06-04T12:22:19.878117900
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@74f827ad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37e69c43] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1551760389 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD009(String), 1004(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177771544577, 1004, CMD009, 对地定向, 姿态控制, {"target": "earth", "precision": 0.1}, 系统管理员9, OP003, 9cacc747d5ad7c123e30bdcdfe8659e9, 执行失败, 2, 3, 2026-06-03T12:27:19.909882500, 2026-06-03T12:32:19.909882500, 2026-06-03T12:34:19.909882500, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-009, 2026-06-03T12:22:19.909882500
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37e69c43]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@345d053b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1024240671 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE (command_code = ? AND satellite_id = ?)
+==> Parameters: CMD010(String), 1005(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177893179393, 1005, CMD010, 系统复位, 系统控制, {"scope": "payload", "graceful": true}, 系统管理员10, OP001, eb2a23969d352c257a47c65ced36d7ed, 执行成功, 0, 3, 2026-06-02T12:27:19.936686700, 2026-06-02T12:32:19.936686700, 2026-06-02T12:37:19.936686700, 指令执行成功，参数已生效, null, 2026-06-02T12:22:19.936686700
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@345d053b]
+2026-06-11 13:25:10.776  INFO 45020 --- [           main] c.s.m.command.config.DataInitializer     : 指令模拟数据初始化完成
+2026-06-11 13:25:40.241  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2716c000] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@775551789 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177771544577, 1004, CMD009, 对地定向, 姿态控制, {"target": "earth", "precision": 0.1}, 系统管理员9, OP003, 9cacc747d5ad7c123e30bdcdfe8659e9, 执行失败, 2, 3, 2026-06-03T12:27:19.909882500, 2026-06-03T12:32:19.909882500, 2026-06-03T12:34:19.909882500, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-009, 2026-06-03T12:22:19.909882500
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 0, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-004, 2026-06-08T12:22:19.775389200
+<==      Total: 2
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2716c000]
+2026-06-11 13:25:40.285  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 2
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@26b85416] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1824494492 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE id=?
+==> Parameters: 2064926177771544577(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177771544577, 1004, CMD009, 对地定向, 姿态控制, {"target": "earth", "precision": 0.1}, 系统管理员9, OP003, 9cacc747d5ad7c123e30bdcdfe8659e9, 执行失败, 2, 3, 2026-06-03T12:27:19.909882500, 2026-06-03T12:32:19.909882500, 2026-06-03T12:34:19.909882500, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-009, 2026-06-03T12:22:19.909882500
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@26b85416]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dba0970] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@655061075 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD009(String), 对地定向(String), 姿态控制(String), {"target": "earth", "precision": 0.1}(String), 系统管理员9(String), OP003(String), 9cacc747d5ad7c123e30bdcdfe8659e9(String), 待发送(String), 3(Integer), 3(Integer), 2026-06-03T12:27:19.909882500(LocalDateTime), 2026-06-03T12:32:19.909882500(LocalDateTime), 2026-06-03T12:34:19.909882500(LocalDateTime), 指令执行失败(String), 2026-06-03T12:22:19.909882500(LocalDateTime), 2064926177771544577(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4dba0970]
+2026-06-11 13:25:40.479 ERROR 45020 --- [   scheduling-1] c.s.m.c.producer.CommandMqProducer       : 指令发送至MQ失败, 指令ID: 2064926177771544577, 指令编码: CMD009
+
+cn.hutool.crypto.CryptoException: InvalidKeyException: Key length not 128/192/256 bits.
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:277) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encrypt(SymmetricEncryptor.java:139) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encryptHex(SymmetricEncryptor.java:149) ~[hutool-all-5.7.22.jar!/:na]
+	at com.satellite.monitor.common.utils.AESUtil.encrypt(AESUtil.java:27) ~[satellite-monitor-common-1.0.0.jar!/:1.0.0]
+	at com.satellite.monitor.command.producer.CommandMqProducer.sendCommand(CommandMqProducer.java:24) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryCommand(CommandServiceImpl.java:145) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryFailedCommands(CommandServiceImpl.java:170) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$FastClassBySpringCGLIB$$c5bf488.invoke(<generated>) ~[classes!/:1.0.0]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:688) ~[spring-aop-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$EnhancerBySpringCGLIB$$ee10baaf.retryFailedCommands(<generated>) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.security.InvalidKeyException: Key length not 128/192/256 bits.
+	at org.bouncycastle.jcajce.provider.symmetric.util.BaseBlockCipher.engineInit(Unknown Source) ~[bcprov-jdk15on-1.64.jar!/:1.64.0]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1311) ~[na:na]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1251) ~[na:na]
+	at cn.hutool.crypto.CipherWrapper.initMode(CipherWrapper.java:116) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.initMode(SymmetricCrypto.java:415) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:274) ~[hutool-all-5.7.22.jar!/:na]
+	... 22 common frames omitted
+
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c472e90] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@783779360 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, fail_reason=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD009(String), 对地定向(String), 姿态控制(String), {"target": "earth", "precision": 0.1}(String), 系统管理员9(String), OP003(String), 9cacc747d5ad7c123e30bdcdfe8659e9(String), 执行失败(String), 3(Integer), 3(Integer), 2026-06-03T12:27:19.909882500(LocalDateTime), 2026-06-03T12:32:19.909882500(LocalDateTime), 2026-06-03T12:34:19.909882500(LocalDateTime), 指令执行失败(String), 第3次重试-MQ发送失败(String), 2026-06-03T12:22:19.909882500(LocalDateTime), 2064926177771544577(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c472e90]
+2026-06-11 13:25:40.494 ERROR 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 指令重发失败, 指令ID: 2064926177771544577, 当前重试次数: 3
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@654aa1ea] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1046146259 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE id=?
+==> Parameters: 2064926177213702146(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 0, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 卫星应答超时，错误码: TIMEOUT-004, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@654aa1ea]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@35bcae0a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@113854120 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 待发送(String), 1(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@35bcae0a]
+2026-06-11 13:25:40.534 ERROR 45020 --- [   scheduling-1] c.s.m.c.producer.CommandMqProducer       : 指令发送至MQ失败, 指令ID: 2064926177213702146, 指令编码: CMD004
+
+cn.hutool.crypto.CryptoException: InvalidKeyException: Key length not 128/192/256 bits.
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:277) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encrypt(SymmetricEncryptor.java:139) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encryptHex(SymmetricEncryptor.java:149) ~[hutool-all-5.7.22.jar!/:na]
+	at com.satellite.monitor.common.utils.AESUtil.encrypt(AESUtil.java:27) ~[satellite-monitor-common-1.0.0.jar!/:1.0.0]
+	at com.satellite.monitor.command.producer.CommandMqProducer.sendCommand(CommandMqProducer.java:24) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryCommand(CommandServiceImpl.java:145) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryFailedCommands(CommandServiceImpl.java:170) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$FastClassBySpringCGLIB$$c5bf488.invoke(<generated>) ~[classes!/:1.0.0]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:688) ~[spring-aop-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$EnhancerBySpringCGLIB$$ee10baaf.retryFailedCommands(<generated>) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.security.InvalidKeyException: Key length not 128/192/256 bits.
+	at org.bouncycastle.jcajce.provider.symmetric.util.BaseBlockCipher.engineInit(Unknown Source) ~[bcprov-jdk15on-1.64.jar!/:1.64.0]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1311) ~[na:na]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1251) ~[na:na]
+	at cn.hutool.crypto.CipherWrapper.initMode(CipherWrapper.java:116) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.initMode(SymmetricCrypto.java:415) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:274) ~[hutool-all-5.7.22.jar!/:na]
+	... 22 common frames omitted
+
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b09c913] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1021264889 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, fail_reason=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 执行失败(String), 1(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 第1次重试-MQ发送失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b09c913]
+2026-06-11 13:25:40.548 ERROR 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 指令重发失败, 指令ID: 2064926177213702146, 当前重试次数: 1
+2026-06-11 13:25:42.934  INFO 45020 --- [nio-9004-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 13:25:42.935  INFO 45020 --- [nio-9004-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 13:25:42.952  INFO 45020 --- [nio-9004-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 17 ms
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+2026-06-11 13:25:43.510  INFO 45020 --- [nio-9004-exec-2] c.s.m.c.controller.CommandsController    : 查询指令列表 - 卫星ID: null, 状态: null
+2026-06-11 13:25:43.510  INFO 45020 --- [nio-9004-exec-2] c.s.m.c.service.impl.CommandServiceImpl  : 查询指令列表, 卫星ID: null, 状态: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52b2838c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@501953325 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM command_record
+==> Parameters: 
+<==    Columns: total
+<==        Row: 10
+<==      Total: 1
+==>  Preparing: SELECT * FROM command_record ORDER BY create_time DESC LIMIT ?
+==> Parameters: 20(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926176861380609, 1001, CMD001, 姿态调整, 姿态控制, {"angle": 15.5, "axis": "yaw"}, 系统管理员1, OP001, e365baf1c088e328574d4ea387dc8a62, 执行成功, 0, 3, 2026-06-11T12:27:19.684289700, 2026-06-11T12:32:19.684289700, 2026-06-11T12:37:19.684289700, 指令执行成功，参数已生效, null, 2026-06-11T12:22:19.684289700
+<==        Row: 2064926176957849601, 1002, CMD002, 轨道机动, 轨道控制, {"deltaV": 50.0, "direction": "prograde"}, 系统管理员2, OP002, 3dd91181eeaf3f69adf44b43268e4847, 已发送, 0, 3, 2026-06-10T12:27:19.719722200, null, null, null, null, 2026-06-10T12:22:19.719722200
+<==        Row: 2064926177096261634, 1003, CMD003, 载荷开启, 载荷控制, {"payloadId": "PAY001", "mode": "normal"}, 系统管理员3, OP003, 9901e09e43cd17ec8e81f6f9a1fa26a9, 待发送, 0, 3, null, null, null, null, null, 2026-06-09T12:22:19.748654300
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 1, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第1次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==        Row: 2064926177301782529, 1005, CMD005, 数据下传, 数据传输, {"dataType": "telemetry", "priority": "high"}, 系统管理员5, OP002, 9a70b9ea04bdb38e52e7ff9ceb1b6dcd, 执行成功, 0, 3, 2026-06-07T12:27:19.797228200, 2026-06-07T12:32:19.797228200, 2026-06-07T12:37:19.797228200, 指令执行成功，参数已生效, null, 2026-06-07T12:22:19.797228200
+<==        Row: 2064926177440194561, 1001, CMD006, 温度控制, 热控, {"targetTemp": 25.0, "zone": "payload"}, 系统管理员6, OP003, 701f0a7aee97fc52d2fc4035a700d395, 已发送, 0, 3, 2026-06-06T12:27:19.819547400, null, null, null, null, 2026-06-06T12:22:19.819547400
+<==        Row: 2064926177545052161, 1002, CMD007, 电池充电, 电源控制, {"chargingRate": 0.5, "targetSoc": 90}, 系统管理员7, OP001, a491d7566d55f2b3957bd8d71e904c20, 执行成功, 0, 3, 2026-06-05T12:27:19.853229400, 2026-06-05T12:32:19.853229400, 2026-06-05T12:37:19.853229400, 指令执行成功，参数已生效, null, 2026-06-05T12:22:19.853229400
+<==        Row: 2064926177645715457, 1003, CMD008, 太阳帆板展开, 结构控制, {"angle": 90.0}, 系统管理员8, OP002, 8480162f8c67f25c75d38213c8a14c46, 待发送, 0, 3, null, null, null, null, null, 2026-06-04T12:22:19.878117900
+<==        Row: 2064926177771544577, 1004, CMD009, 对地定向, 姿态控制, {"target": "earth", "precision": 0.1}, 系统管理员9, OP003, 9cacc747d5ad7c123e30bdcdfe8659e9, 执行失败, 3, 3, 2026-06-03T12:27:19.909882500, 2026-06-03T12:32:19.909882500, 2026-06-03T12:34:19.909882500, 指令执行失败, 第3次重试-MQ发送失败, 2026-06-03T12:22:19.909882500
+<==        Row: 2064926177893179393, 1005, CMD010, 系统复位, 系统控制, {"scope": "payload", "graceful": true}, 系统管理员10, OP001, eb2a23969d352c257a47c65ced36d7ed, 执行成功, 0, 3, 2026-06-02T12:27:19.936686700, 2026-06-02T12:32:19.936686700, 2026-06-02T12:37:19.936686700, 指令执行成功，参数已生效, null, 2026-06-02T12:22:19.936686700
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@52b2838c]
+2026-06-11 13:26:40.550  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@432f734f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@94974040 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 1, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第1次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@432f734f]
+2026-06-11 13:26:40.569  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 1
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@207f6f76] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1763849254 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE id=?
+==> Parameters: 2064926177213702146(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 1, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第1次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@207f6f76]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3841a056] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@829615111 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 待发送(String), 2(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3841a056]
+2026-06-11 13:26:40.586 ERROR 45020 --- [   scheduling-1] c.s.m.c.producer.CommandMqProducer       : 指令发送至MQ失败, 指令ID: 2064926177213702146, 指令编码: CMD004
+
+cn.hutool.crypto.CryptoException: InvalidKeyException: Key length not 128/192/256 bits.
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:277) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encrypt(SymmetricEncryptor.java:139) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encryptHex(SymmetricEncryptor.java:149) ~[hutool-all-5.7.22.jar!/:na]
+	at com.satellite.monitor.common.utils.AESUtil.encrypt(AESUtil.java:27) ~[satellite-monitor-common-1.0.0.jar!/:1.0.0]
+	at com.satellite.monitor.command.producer.CommandMqProducer.sendCommand(CommandMqProducer.java:24) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryCommand(CommandServiceImpl.java:145) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryFailedCommands(CommandServiceImpl.java:170) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$FastClassBySpringCGLIB$$c5bf488.invoke(<generated>) ~[classes!/:1.0.0]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:688) ~[spring-aop-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$EnhancerBySpringCGLIB$$ee10baaf.retryFailedCommands(<generated>) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.security.InvalidKeyException: Key length not 128/192/256 bits.
+	at org.bouncycastle.jcajce.provider.symmetric.util.BaseBlockCipher.engineInit(Unknown Source) ~[bcprov-jdk15on-1.64.jar!/:1.64.0]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1311) ~[na:na]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1251) ~[na:na]
+	at cn.hutool.crypto.CipherWrapper.initMode(CipherWrapper.java:116) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.initMode(SymmetricCrypto.java:415) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:274) ~[hutool-all-5.7.22.jar!/:na]
+	... 22 common frames omitted
+
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1256abf7] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@664857339 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, fail_reason=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 执行失败(String), 2(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 第2次重试-MQ发送失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1256abf7]
+2026-06-11 13:26:40.595 ERROR 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 指令重发失败, 指令ID: 2064926177213702146, 当前重试次数: 2
+2026-06-11 13:27:40.597  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11428dc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@45492303 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 2, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第2次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@11428dc]
+2026-06-11 13:27:40.602  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 1
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259832fd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@89125767 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,command_code,command_name,command_type,command_params,sender,operator_id,signature,status,retry_count,max_retry,send_time,execute_time,finish_time,execute_result,fail_reason,create_time FROM command_record WHERE id=?
+==> Parameters: 2064926177213702146(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 2, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第2次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@259832fd]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@253d693a] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@377145730 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 待发送(String), 3(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@253d693a]
+2026-06-11 13:27:40.617 ERROR 45020 --- [   scheduling-1] c.s.m.c.producer.CommandMqProducer       : 指令发送至MQ失败, 指令ID: 2064926177213702146, 指令编码: CMD004
+
+cn.hutool.crypto.CryptoException: InvalidKeyException: Key length not 128/192/256 bits.
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:277) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encrypt(SymmetricEncryptor.java:139) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricEncryptor.encryptHex(SymmetricEncryptor.java:149) ~[hutool-all-5.7.22.jar!/:na]
+	at com.satellite.monitor.common.utils.AESUtil.encrypt(AESUtil.java:27) ~[satellite-monitor-common-1.0.0.jar!/:1.0.0]
+	at com.satellite.monitor.command.producer.CommandMqProducer.sendCommand(CommandMqProducer.java:24) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryCommand(CommandServiceImpl.java:145) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl.retryFailedCommands(CommandServiceImpl.java:170) ~[classes!/:1.0.0]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$FastClassBySpringCGLIB$$c5bf488.invoke(<generated>) ~[classes!/:1.0.0]
+	at org.springframework.cglib.proxy.MethodProxy.invoke(MethodProxy.java:218) ~[spring-core-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:688) ~[spring-aop-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at com.satellite.monitor.command.service.impl.CommandServiceImpl$$EnhancerBySpringCGLIB$$ee10baaf.retryFailedCommands(<generated>) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.scheduling.support.ScheduledMethodRunnable.run(ScheduledMethodRunnable.java:84) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.scheduling.support.DelegatingErrorHandlingRunnable.run(DelegatingErrorHandlingRunnable.java:54) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539) ~[na:na]
+	at java.base/java.util.concurrent.FutureTask.runAndReset(FutureTask.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:305) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136) ~[na:na]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635) ~[na:na]
+	at java.base/java.lang.Thread.run(Thread.java:840) ~[na:na]
+Caused by: java.security.InvalidKeyException: Key length not 128/192/256 bits.
+	at org.bouncycastle.jcajce.provider.symmetric.util.BaseBlockCipher.engineInit(Unknown Source) ~[bcprov-jdk15on-1.64.jar!/:1.64.0]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1311) ~[na:na]
+	at java.base/javax.crypto.Cipher.init(Cipher.java:1251) ~[na:na]
+	at cn.hutool.crypto.CipherWrapper.initMode(CipherWrapper.java:116) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.initMode(SymmetricCrypto.java:415) ~[hutool-all-5.7.22.jar!/:na]
+	at cn.hutool.crypto.symmetric.SymmetricCrypto.encrypt(SymmetricCrypto.java:274) ~[hutool-all-5.7.22.jar!/:na]
+	... 22 common frames omitted
+
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8381874] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1182979312 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: UPDATE command_record SET satellite_id=?, command_code=?, command_name=?, command_type=?, command_params=?, sender=?, operator_id=?, signature=?, status=?, retry_count=?, max_retry=?, send_time=?, execute_time=?, finish_time=?, execute_result=?, fail_reason=?, create_time=? WHERE id=?
+==> Parameters: 1004(Long), CMD004(String), 载荷关闭(String), 载荷控制(String), {"payloadId": "PAY001"}(String), 系统管理员4(String), OP001(String), 819b8774842d5d114625830001e01593(String), 执行失败(String), 3(Integer), 3(Integer), 2026-06-08T12:27:19.775389200(LocalDateTime), 2026-06-08T12:32:19.775389200(LocalDateTime), 2026-06-08T12:34:19.775389200(LocalDateTime), 指令执行失败(String), 第3次重试-MQ发送失败(String), 2026-06-08T12:22:19.775389200(LocalDateTime), 2064926177213702146(Long)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@8381874]
+2026-06-11 13:27:40.630 ERROR 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 指令重发失败, 指令ID: 2064926177213702146, 当前重试次数: 3
+2026-06-11 13:28:05.800  INFO 45020 --- [nio-9004-exec-4] c.s.m.c.controller.CommandsController    : 查询指令列表 - 卫星ID: null, 状态: null
+2026-06-11 13:28:05.801  INFO 45020 --- [nio-9004-exec-4] c.s.m.c.service.impl.CommandServiceImpl  : 查询指令列表, 卫星ID: null, 状态: null
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@556b083d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1538059488 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM command_record
+==> Parameters: 
+<==    Columns: total
+<==        Row: 10
+<==      Total: 1
+==>  Preparing: SELECT * FROM command_record ORDER BY create_time DESC LIMIT ?
+==> Parameters: 20(Long)
+<==    Columns: id, satellite_id, command_code, command_name, command_type, command_params, sender, operator_id, signature, status, retry_count, max_retry, send_time, execute_time, finish_time, execute_result, fail_reason, create_time
+<==        Row: 2064926176861380609, 1001, CMD001, 姿态调整, 姿态控制, {"angle": 15.5, "axis": "yaw"}, 系统管理员1, OP001, e365baf1c088e328574d4ea387dc8a62, 执行成功, 0, 3, 2026-06-11T12:27:19.684289700, 2026-06-11T12:32:19.684289700, 2026-06-11T12:37:19.684289700, 指令执行成功，参数已生效, null, 2026-06-11T12:22:19.684289700
+<==        Row: 2064926176957849601, 1002, CMD002, 轨道机动, 轨道控制, {"deltaV": 50.0, "direction": "prograde"}, 系统管理员2, OP002, 3dd91181eeaf3f69adf44b43268e4847, 已发送, 0, 3, 2026-06-10T12:27:19.719722200, null, null, null, null, 2026-06-10T12:22:19.719722200
+<==        Row: 2064926177096261634, 1003, CMD003, 载荷开启, 载荷控制, {"payloadId": "PAY001", "mode": "normal"}, 系统管理员3, OP003, 9901e09e43cd17ec8e81f6f9a1fa26a9, 待发送, 0, 3, null, null, null, null, null, 2026-06-09T12:22:19.748654300
+<==        Row: 2064926177213702146, 1004, CMD004, 载荷关闭, 载荷控制, {"payloadId": "PAY001"}, 系统管理员4, OP001, 819b8774842d5d114625830001e01593, 执行失败, 3, 3, 2026-06-08T12:27:19.775389200, 2026-06-08T12:32:19.775389200, 2026-06-08T12:34:19.775389200, 指令执行失败, 第3次重试-MQ发送失败, 2026-06-08T12:22:19.775389200
+<==        Row: 2064926177301782529, 1005, CMD005, 数据下传, 数据传输, {"dataType": "telemetry", "priority": "high"}, 系统管理员5, OP002, 9a70b9ea04bdb38e52e7ff9ceb1b6dcd, 执行成功, 0, 3, 2026-06-07T12:27:19.797228200, 2026-06-07T12:32:19.797228200, 2026-06-07T12:37:19.797228200, 指令执行成功，参数已生效, null, 2026-06-07T12:22:19.797228200
+<==        Row: 2064926177440194561, 1001, CMD006, 温度控制, 热控, {"targetTemp": 25.0, "zone": "payload"}, 系统管理员6, OP003, 701f0a7aee97fc52d2fc4035a700d395, 已发送, 0, 3, 2026-06-06T12:27:19.819547400, null, null, null, null, 2026-06-06T12:22:19.819547400
+<==        Row: 2064926177545052161, 1002, CMD007, 电池充电, 电源控制, {"chargingRate": 0.5, "targetSoc": 90}, 系统管理员7, OP001, a491d7566d55f2b3957bd8d71e904c20, 执行成功, 0, 3, 2026-06-05T12:27:19.853229400, 2026-06-05T12:32:19.853229400, 2026-06-05T12:37:19.853229400, 指令执行成功，参数已生效, null, 2026-06-05T12:22:19.853229400
+<==        Row: 2064926177645715457, 1003, CMD008, 太阳帆板展开, 结构控制, {"angle": 90.0}, 系统管理员8, OP002, 8480162f8c67f25c75d38213c8a14c46, 待发送, 0, 3, null, null, null, null, null, 2026-06-04T12:22:19.878117900
+<==        Row: 2064926177771544577, 1004, CMD009, 对地定向, 姿态控制, {"target": "earth", "precision": 0.1}, 系统管理员9, OP003, 9cacc747d5ad7c123e30bdcdfe8659e9, 执行失败, 3, 3, 2026-06-03T12:27:19.909882500, 2026-06-03T12:32:19.909882500, 2026-06-03T12:34:19.909882500, 指令执行失败, 第3次重试-MQ发送失败, 2026-06-03T12:22:19.909882500
+<==        Row: 2064926177893179393, 1005, CMD010, 系统复位, 系统控制, {"scope": "payload", "graceful": true}, 系统管理员10, OP001, eb2a23969d352c257a47c65ced36d7ed, 执行成功, 0, 3, 2026-06-02T12:27:19.936686700, 2026-06-02T12:32:19.936686700, 2026-06-02T12:37:19.936686700, 指令执行成功，参数已生效, null, 2026-06-02T12:22:19.936686700
+<==      Total: 10
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@556b083d]
+2026-06-11 13:28:40.633  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bf9aefc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1270037071 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7bf9aefc]
+2026-06-11 13:28:40.636  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:29:40.648  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d0bf38b] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@588047316 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7d0bf38b]
+2026-06-11 13:29:40.652  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:30:40.674  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b2ed0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1385700824 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b2ed0]
+2026-06-11 13:30:40.680  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:31:40.682  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@702d2bab] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@880505913 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@702d2bab]
+2026-06-11 13:31:40.686  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:32:40.688  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6dff81c8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2132490098 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6dff81c8]
+2026-06-11 13:32:40.691  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:33:40.693  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66723b49] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@155668738 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@66723b49]
+2026-06-11 13:33:40.700  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:34:40.703  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18a77023] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1050764514 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18a77023]
+2026-06-11 13:34:40.705  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:34:54.161  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:34:57.912  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:58.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:59.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:00.913  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:01.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:03.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:03.922  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:04.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:04.159  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:04.167  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:04.912  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:05.147  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:05.148  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:05.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:06.159  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:06.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:07.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:07.163  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:08.164  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:09.168  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:09.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:10.165  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:10.180  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:11.192  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:12.201  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:12.923  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:13.173  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:13.216  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:14.165  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:14.224  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:15.237  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:15.917  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:16.159  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:16.249  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:17.260  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:18.270  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:18.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:19.163  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:19.167  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:19.282  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:20.292  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:21.303  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:21.912  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:22.160  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:22.306  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:23.310  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:24.162  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:24.321  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:24.920  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:25.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:25.159  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:25.335  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:26.346  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:27.363  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:27.913  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:28.164  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:28.380  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:29.164  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:29.389  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:30.398  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:30.915  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:31.171  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:31.409  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:32.412  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:33.422  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:33.924  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:34.160  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:34.160  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:34.174  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:34.431  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:34.915  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:35.160  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:35.435  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:36.445  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:36.917  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:37.159  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:37.449  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:38.466  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:39.164  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:39.497  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:39.918  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:40.166  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:40.503  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:40.714  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 开始扫描需要重试的失败指令
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49feb80c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2055352176 wrapping org.sqlite.jdbc4.JDBC4Connection@608b1fd2] will not be managed by Spring
+==>  Preparing: SELECT * FROM command_record WHERE status = '执行失败' AND retry_count < max_retry ORDER BY create_time ASC LIMIT 100
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49feb80c]
+2026-06-11 13:35:40.716  INFO 45020 --- [   scheduling-1] c.s.m.c.service.impl.CommandServiceImpl  : 扫描到需要重试的指令数量: 0
+2026-06-11 13:35:41.513  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:42.516  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:42.919  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:43.167  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:43.521  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:44.163  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:44.533  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:45.167  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:45.168  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:45.544  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:45.914  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:46.169  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:46.555  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:47.570  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:48.572  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:48.927  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:49.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:49.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:49.575  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:50.577  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:51.579  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:51.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:52.156  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:52.581  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:53.582  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:54.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:54.585  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:54.910  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:55.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:55.589  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:56.600  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:57.604  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:57.913  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:58.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:58.605  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:59.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:59.608  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:00.610  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:00.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:01.156  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:01.614  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:02.616  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:03.618  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:03.912  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:03.921  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:04.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:04.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:04.168  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:04.622  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:04.913  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:05.163  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:05.182  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:05.183  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:05.624  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:06.626  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:06.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:07.156  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:07.629  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:08.631  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:09.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:09.633  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:09.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:10.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:10.635  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:11.637  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:12.639  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:12.910  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:13.157  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:13.641  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:14.158  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:14.643  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:15.645  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:15.911  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:16.156  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:16.649  INFO 45020 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true

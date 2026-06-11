@@ -1,0 +1,130 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 13:23:43.186  INFO 44780 --- [           main] c.s.m.collection.CollectionApplication   : No active profile set, falling back to default profiles: default
+2026-06-11 13:23:47.474  INFO 44780 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=dadbd585-7c11-32fb-abfb-7f10ab8f4d23
+2026-06-11 13:23:48.750  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:48.988  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:49.070  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$f3a7bf8b] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:49.415  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:49.431  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:49.435  INFO 44780 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$4ae1b627] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:23:50.655  INFO 44780 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9001 (http)
+2026-06-11 13:23:50.720  INFO 44780 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 13:23:50.723  INFO 44780 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-06-11 13:23:50.974  INFO 44780 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 13:23:50.975  INFO 44780 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 7650 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@1bb9aa43'
+Parsed mapper file: 'URL [jar:file:/D:/TraeProject/dogFood8/Project4/satellite-monitor-collection/target/satellite-monitor-collection-1.0.0.jar!/BOOT-INF/classes!/mapper/TelemetryRawDataMapper.xml]'
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3.4 
+2026-06-11 13:23:55.608  INFO 44780 --- [           main] c.s.m.c.config.DataSourceConfig          : Station table initialized
+2026-06-11 13:23:55.609  INFO 44780 --- [           main] c.s.m.c.config.DataSourceConfig          : Telemetry raw data table initialized
+2026-06-11 13:23:55.842  INFO 44780 --- [           main] c.s.m.common.config.RocketMQConfig       : Initializing RocketMQTemplate with nameServer: localhost:9876
+2026-06-11 13:23:56.886  INFO 44780 --- [           main] c.s.m.c.queue.TelemetryDataQueue         : TelemetryDataQueue initialized, batchSize: 1000, flushInterval: 100, capacity: 100000
+2026-06-11 13:23:57.210  WARN 44780 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:23:57.211  INFO 44780 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:23:57.242  WARN 44780 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:23:57.248  INFO 44780 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:23:58.121  INFO 44780 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2026-06-11 13:23:58.279  INFO 44780 --- [           main] c.a.c.s.SentinelWebAutoConfiguration     : [Sentinel Starter] register SentinelWebInterceptor with urlPatterns: [/**].
+2026-06-11 13:23:59.001  INFO 44780 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 13:23:59.250  INFO 44780 --- [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (collection-producer-group) init on namesrv localhost:9876
+2026-06-11 13:24:02.093  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 638 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 13:24:02.357  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 191 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 13:24:02.535  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 165 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 13:24:03.721  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 1172 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:24:03.823  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 97 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 13:24:03.949  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 115 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 13:24:04.067  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 111 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 13:24:05.755  INFO 44780 --- [           main] org.reflections.Reflections              : Reflections took 1678 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:24:10.160  INFO 44780 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9001 (http) with context path ''
+2026-06-11 13:24:10.309  INFO 44780 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP collection-service 192.168.1.12:9001 register finished
+2026-06-11 13:24:11.025  INFO 44780 --- [           main] c.s.m.collection.CollectionApplication   : Started CollectionApplication in 34.26 seconds (JVM running for 36.363)
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58f437b0] was not registered for synchronization because synchronization is not active
+2026-06-11 13:24:11.168  WARN 44780 --- [           main] c.b.m.c.t.support.ReflectLambdaMeta      : Unable to make field private final java.lang.Class java.lang.invoke.SerializedLambda.capturingClass accessible: module java.base does not "opens java.lang.invoke" to unnamed module @1134affc
+2026-06-11 13:24:11.233  INFO 44780 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 13:24:11.267  INFO 44780 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@2060569250 wrapping org.sqlite.jdbc4.JDBC4Connection@6b6b3572] will not be managed by Spring
+==>  Preparing: SELECT id,station_code,station_name,location,longitude,latitude,status,description,create_time,update_time,deleted FROM station WHERE deleted=0 AND (station_code = ?)
+==> Parameters: ST001(String)
+<==    Columns: id, station_code, station_name, location, longitude, latitude, status, description, create_time, update_time, deleted
+<==        Row: 1, ST001, 北京测控站, 北京市海淀区, 116.4074, 39.9042, 1, 初始数据 - 北京测控站, 2026-06-11T12:22:24.849974, 2026-06-11T12:22:24.849974, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@58f437b0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a8816cc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1750490055 wrapping org.sqlite.jdbc4.JDBC4Connection@6b6b3572] will not be managed by Spring
+==>  Preparing: SELECT id,station_code,station_name,location,longitude,latitude,status,description,create_time,update_time,deleted FROM station WHERE deleted=0 AND (station_code = ?)
+==> Parameters: ST002(String)
+<==    Columns: id, station_code, station_name, location, longitude, latitude, status, description, create_time, update_time, deleted
+<==        Row: 2, ST002, 酒泉测控站, 甘肃省酒泉市, 98.4937, 39.7426, 1, 初始数据 - 酒泉测控站, 2026-06-11T12:22:24.947402300, 2026-06-11T12:22:24.947402300, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5a8816cc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37baddde] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1360393616 wrapping org.sqlite.jdbc4.JDBC4Connection@6b6b3572] will not be managed by Spring
+==>  Preparing: SELECT id,station_code,station_name,location,longitude,latitude,status,description,create_time,update_time,deleted FROM station WHERE deleted=0 AND (station_code = ?)
+==> Parameters: ST003(String)
+<==    Columns: id, station_code, station_name, location, longitude, latitude, status, description, create_time, update_time, deleted
+<==        Row: 3, ST003, 西昌测控站, 四川省西昌市, 102.263, 27.8868, 1, 初始数据 - 西昌测控站, 2026-06-11T12:22:24.968160200, 2026-06-11T12:22:24.968160200, 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@37baddde]
+2026-06-11 13:24:11.416  INFO 44780 --- [           main] c.s.m.collection.config.DataInitializer  : Station data initialization completed
+2026-06-11 13:25:43.951  INFO 44780 --- [nio-9001-exec-6] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 13:25:43.952  INFO 44780 --- [nio-9001-exec-6] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 13:25:43.967  INFO 44780 --- [nio-9001-exec-6] o.s.web.servlet.DispatcherServlet        : Completed initialization in 14 ms
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e3aa9a9] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1691776261 wrapping org.sqlite.jdbc4.JDBC4Connection@6b6b3572] will not be managed by Spring
+==>  Preparing: SELECT id,station_code,station_name,location,longitude,latitude,status,description,create_time,update_time,deleted FROM station WHERE deleted=0 AND (deleted = ?) ORDER BY id ASC
+==> Parameters: 0(Integer)
+<==    Columns: id, station_code, station_name, location, longitude, latitude, status, description, create_time, update_time, deleted
+<==        Row: 1, ST001, 北京测控站, 北京市海淀区, 116.4074, 39.9042, 1, 初始数据 - 北京测控站, 2026-06-11T12:22:24.849974, 2026-06-11T12:22:24.849974, 0
+<==        Row: 2, ST002, 酒泉测控站, 甘肃省酒泉市, 98.4937, 39.7426, 1, 初始数据 - 酒泉测控站, 2026-06-11T12:22:24.947402300, 2026-06-11T12:22:24.947402300, 0
+<==        Row: 3, ST003, 西昌测控站, 四川省西昌市, 102.263, 27.8868, 1, 初始数据 - 西昌测控站, 2026-06-11T12:22:24.968160200, 2026-06-11T12:22:24.968160200, 0
+<==      Total: 3
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e3aa9a9]
+2026-06-11 13:34:56.881  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:56.883  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:57.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:34:59.868  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:02.866  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:05.868  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:08.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:11.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:14.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:17.870  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:20.870  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:23.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:26.880  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:27.871  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:29.879  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:32.880  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:35.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:38.868  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:41.883  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:44.869  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:47.889  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:50.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:53.866  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:56.881  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:57.869  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:59.866  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:02.866  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:05.868  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:08.867  INFO 44780 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true

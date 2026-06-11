@@ -1,0 +1,239 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 13:24:06.869  INFO 14944 --- [           main] c.s.m.processor.ProcessorApplication     : No active profile set, falling back to default profiles: default
+2026-06-11 13:24:11.209  INFO 14944 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=34437c4e-8f8d-358e-8ce3-f82be152459e
+2026-06-11 13:24:12.126  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:12.262  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:12.274  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$e07871d0] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:12.455  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:12.469  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:12.472  INFO 14944 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$37b2686c] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 13:24:13.303  INFO 14944 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9002 (http)
+2026-06-11 13:24:13.333  INFO 14944 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 13:24:13.336  INFO 14944 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-06-11 13:24:13.492  INFO 14944 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 13:24:13.493  INFO 14944 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6490 ms
+2026-06-11 13:24:14.015  INFO 14944 --- [           main] c.s.m.processor.config.DataSourceConfig  : 卫星姿态数据表初始化完成
+2026-06-11 13:24:14.016  INFO 14944 --- [           main] c.s.m.processor.config.DataSourceConfig  : 卫星轨道数据表初始化完成
+2026-06-11 13:24:14.016  INFO 14944 --- [           main] c.s.m.processor.config.DataSourceConfig  : 卫星载荷数据表初始化完成
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@1623bbe5'
+Parsed mapper file: 'URL [jar:file:/D:/TraeProject/dogFood8/Project4/satellite-monitor-processor/target/satellite-monitor-processor-1.0.0.jar!/BOOT-INF/classes!/mapper/AttitudeDataMapper.xml]'
+Parsed mapper file: 'URL [jar:file:/D:/TraeProject/dogFood8/Project4/satellite-monitor-processor/target/satellite-monitor-processor-1.0.0.jar!/BOOT-INF/classes!/mapper/OrbitDataMapper.xml]'
+Parsed mapper file: 'URL [jar:file:/D:/TraeProject/dogFood8/Project4/satellite-monitor-processor/target/satellite-monitor-processor-1.0.0.jar!/BOOT-INF/classes!/mapper/PayloadDataMapper.xml]'
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3.4 
+2026-06-11 13:24:15.702  INFO 14944 --- [           main] c.s.m.common.config.RocketMQConfig       : Initializing RocketMQTemplate with nameServer: localhost:9876
+2026-06-11 13:24:17.421  INFO 14944 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='processor-consumer-group', namespace='', nameServer='localhost:9876', topic='TELEMETRY_RAW_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 13:24:17.422  INFO 14944 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:telemetryRawDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-06-11 13:24:17.519  WARN 14944 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:24:17.520  INFO 14944 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:24:17.543  WARN 14944 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 13:24:17.544  INFO 14944 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 13:24:18.323  INFO 14944 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2026-06-11 13:24:18.628  INFO 14944 --- [           main] c.a.c.s.SentinelWebAutoConfiguration     : [Sentinel Starter] register SentinelWebInterceptor with urlPatterns: [/**].
+2026-06-11 13:24:19.957  INFO 14944 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 13:24:20.342  INFO 14944 --- [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (processor-producer-group) init on namesrv localhost:9876
+2026-06-11 13:24:22.220  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 225 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 13:24:22.425  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 123 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 13:24:22.516  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 85 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 13:24:25.354  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 2832 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:24:25.745  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 355 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 13:24:25.948  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 186 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 13:24:26.242  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 287 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 13:24:28.119  INFO 14944 --- [           main] org.reflections.Reflections              : Reflections took 1872 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 13:24:35.963  INFO 14944 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9002 (http) with context path ''
+2026-06-11 13:24:35.987  INFO 14944 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP processor-service 192.168.1.12:9002 register finished
+2026-06-11 13:24:36.529  INFO 14944 --- [           main] c.s.m.processor.ProcessorApplication     : Started ProcessorApplication in 34.146 seconds (JVM running for 36.718)
+2026-06-11 13:28:06.103  INFO 14944 --- [nio-9002-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 13:28:06.104  INFO 14944 --- [nio-9002-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 13:28:06.124  INFO 14944 --- [nio-9002-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 19 ms
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+2026-06-11 13:28:06.669  INFO 14944 --- [nio-9002-exec-2] c.s.m.p.controller.AttitudeController    : 查询所有姿态数据
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e6f5a8b] was not registered for synchronization because synchronization is not active
+2026-06-11 13:28:06.860  INFO 14944 --- [nio-9002-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 13:28:06.887  INFO 14944 --- [nio-9002-exec-2] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@944518098 wrapping org.sqlite.jdbc4.JDBC4Connection@332a0b0a] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,roll_angle,pitch_angle,yaw_angle,roll_rate,pitch_rate,yaw_rate,control_mode,collect_time,create_time FROM attitude_data
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1e6f5a8b]
+2026-06-11 13:28:07.097  INFO 14944 --- [nio-9002-exec-3] c.s.m.p.controller.OrbitController       : 查询所有轨道数据
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4ca2a53d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@161489613 wrapping org.sqlite.jdbc4.JDBC4Connection@332a0b0a] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,semi_major_axis,eccentricity,inclination,raan,arg_perigee,true_anomaly,position_x,position_y,position_z,velocity_x,velocity_y,velocity_z,collect_time,create_time FROM orbit_data
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4ca2a53d]
+2026-06-11 13:28:07.185  INFO 14944 --- [nio-9002-exec-4] c.s.m.p.controller.PayloadController     : 查询所有载荷数据
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a98cbd] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@749412332 wrapping org.sqlite.jdbc4.JDBC4Connection@332a0b0a] will not be managed by Spring
+==>  Preparing: SELECT id,satellite_id,payload_name,payload_type,payload_status,operating_temperature,power_consumption,data_output,collect_time,create_time FROM payload_data
+==> Parameters: 
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@69a98cbd]
+2026-06-11 13:34:55.794  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:56.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:57.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:34:58.016  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:34:58.018  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:58.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:34:59.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:01.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:02.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:02.004  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:04.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:05.004  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:06.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:07.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:07.007  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:07.790  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:08.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:08.011  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:09.013  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:10.024  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:10.798  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:11.016  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:11.032  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:12.005  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:12.037  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:13.041  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:13.795  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:14.008  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:14.054  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:15.060  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:16.076  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:16.800  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:17.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:17.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:17.019  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:17.091  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:17.799  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:18.011  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:18.027  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:18.031  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:18.096  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:19.104  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:19.795  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:20.014  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:20.104  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:21.110  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:22.010  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:22.116  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:22.796  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:23.006  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:23.121  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:24.133  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:25.142  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:25.797  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:26.013  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:26.147  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:27.006  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:27.163  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:28.179  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:28.798  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:29.006  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:29.190  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:30.197  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:31.214  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:31.797  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:32.006  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:32.007  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:32.219  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:33.232  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:34.244  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:34.800  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:35.015  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:35.258  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:36.267  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:37.008  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:37.274  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:37.800  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:38.005  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:38.034  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:38.034  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:38.282  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:39.300  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:40.311  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:40.797  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:41.015  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:41.326  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:42.005  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:42.331  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:43.338  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:43.798  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:44.011  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:44.341  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:45.346  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:46.346  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:46.790  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:46.804  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:47.013  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:47.013  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:47.363  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:47.797  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:48.019  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:48.427  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:49.430  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:49.787  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:50.001  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:50.432  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:51.433  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:52.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:52.435  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:52.788  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:53.001  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:53.449  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:54.451  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:55.454  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:55.792  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:56.004  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:56.455  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:57.000  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:57.459  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:58.039  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:58.041  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:58.461  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:35:58.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:59.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:35:59.465  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:00.467  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:01.470  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:01.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:02.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:02.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:02.472  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:03.476  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:04.479  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:04.788  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:05.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:05.481  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:06.484  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:07.003  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:07.488  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:07.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:08.001  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:08.490  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:09.492  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:10.495  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:10.789  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:11.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:9876] result: true
+2026-06-11 13:36:11.496  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:12.002  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:12.498  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true
+2026-06-11 13:36:13.502  INFO 14944 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[127.0.0.1:10911] result: true

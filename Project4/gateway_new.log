@@ -1,0 +1,72 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 14:09:50.134  INFO 43632 --- [           main] c.s.monitor.gateway.GatewayApplication   : No active profile set, falling back to default profiles: default
+2026-06-11 14:09:52.820  INFO 43632 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=aee8d917-7c65-3041-9783-8d884c1e7d5a
+2026-06-11 14:09:53.686  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+2026-06-11 14:09:54.146  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.160  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$57eba237] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.336  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.344  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.349  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$af2598d3] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.354  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.355  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactiveLoadBalancerConfig' of type [org.springframework.cloud.client.loadbalancer.reactive.LoadBalancerBeanPostProcessorAutoConfiguration$ReactiveLoadBalancerConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.364  INFO 43632 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'deferringLoadBalancerExchangeFilterFunction' of type [org.springframework.cloud.client.loadbalancer.reactive.DeferringLoadBalancerExchangeFilterFunction] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 14:09:54.918  WARN 43632 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 14:09:54.919  INFO 43632 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 14:09:54.933  WARN 43632 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 14:09:54.933  INFO 43632 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 14:09:57.666  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [After]
+2026-06-11 14:09:57.667  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Before]
+2026-06-11 14:09:57.667  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Between]
+2026-06-11 14:09:57.667  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Cookie]
+2026-06-11 14:09:57.668  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Header]
+2026-06-11 14:09:57.668  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Host]
+2026-06-11 14:09:57.668  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Method]
+2026-06-11 14:09:57.669  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Path]
+2026-06-11 14:09:57.669  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Query]
+2026-06-11 14:09:57.670  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [ReadBody]
+2026-06-11 14:09:57.671  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [RemoteAddr]
+2026-06-11 14:09:57.672  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [Weight]
+2026-06-11 14:09:57.672  INFO 43632 --- [           main] o.s.c.g.r.RouteDefinitionRouteLocator    : Loaded RoutePredicateFactory [CloudFoundryRouteService]
+2026-06-11 14:09:57.834  INFO 43632 --- [           main] c.a.c.s.g.s.SentinelSCGAutoConfiguration : [Sentinel SpringCloudGateway] register SentinelGatewayFilter with order: -2147483648
+2026-06-11 14:09:58.290  INFO 43632 --- [           main] c.a.c.s.g.s.SentinelSCGAutoConfiguration : [Sentinel SpringCloudGateway] register SentinelGatewayBlockExceptionHandler
+2026-06-11 14:09:58.338  INFO 43632 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 14:09:58.872  WARN 43632 --- [           main] o.a.r.s.a.RocketMQAutoConfiguration      : The necessary spring property 'rocketmq.name-server' is not defined, all rockertmq beans creation are skipped!
+2026-06-11 14:09:59.921  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 220 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 14:10:00.120  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 150 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 14:10:00.229  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 95 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 14:10:00.774  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 539 ms to scan 172 urls, producing 0 keys and 0 values 
+2026-06-11 14:10:00.857  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 82 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 14:10:00.939  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 74 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 14:10:01.016  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 72 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 14:10:01.498  INFO 43632 --- [           main] org.reflections.Reflections              : Reflections took 479 ms to scan 172 urls, producing 0 keys and 0 values 
+2026-06-11 14:10:04.192  INFO 43632 --- [           main] o.s.b.web.embedded.netty.NettyWebServer  : Netty started on port(s): 9000
+2026-06-11 14:10:04.877  INFO 43632 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP gateway-service 192.168.1.12:9000 register finished
+2026-06-11 14:10:04.942  INFO 43632 --- [           main] c.s.monitor.gateway.GatewayApplication   : Started GatewayApplication in 19.258 seconds (JVM running for 21.123)
+2026-06-11 14:11:26.507  INFO 43632 --- [ctor-http-nio-3] c.netflix.config.ChainedDynamicProperty  : Flipping property: diagnosis-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2026-06-11 14:11:26.617  INFO 43632 --- [ctor-http-nio-3] c.netflix.loadbalancer.BaseLoadBalancer  : Client: diagnosis-service instantiated a LoadBalancer: DynamicServerListLoadBalancer:{NFLoadBalancer:name=diagnosis-service,current list of Servers=[],Load balancer stats=Zone stats: {},Server stats: []}ServerList:null
+2026-06-11 14:11:26.634  INFO 43632 --- [ctor-http-nio-3] c.n.l.DynamicServerListLoadBalancer      : Using serverListUpdater PollingServerListUpdater
+2026-06-11 14:11:26.705  INFO 43632 --- [ctor-http-nio-3] c.netflix.config.ChainedDynamicProperty  : Flipping property: diagnosis-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2026-06-11 14:11:26.748  INFO 43632 --- [ctor-http-nio-3] c.n.l.DynamicServerListLoadBalancer      : DynamicServerListLoadBalancer for client diagnosis-service initialized: DynamicServerListLoadBalancer:{NFLoadBalancer:name=diagnosis-service,current list of Servers=[192.168.1.12:9003],Load balancer stats=Zone stats: {unknown=[Zone:unknown;	Instance count:1;	Active connections count: 0;	Circuit breaker tripped count: 0;	Active connections per server: 0.0;]
+},Server stats: [[Server:192.168.1.12:9003;	Zone:UNKNOWN;	Total Requests:0;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Thu Jan 01 08:00:00 CST 1970;	First connection made: Thu Jan 01 08:00:00 CST 1970;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:0.0;	90 percentile resp time:0.0;	95 percentile resp time:0.0;	min resp time:0.0;	max resp time:0.0;	stddev resp time:0.0]
+]}ServerList:com.alibaba.cloud.nacos.ribbon.NacosServerList@2a12076f
+2026-06-11 14:11:27.391  INFO 43632 --- [ctor-http-nio-3] c.netflix.config.ChainedDynamicProperty  : Flipping property: processor-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2026-06-11 14:11:27.426  INFO 43632 --- [ctor-http-nio-3] c.netflix.loadbalancer.BaseLoadBalancer  : Client: processor-service instantiated a LoadBalancer: DynamicServerListLoadBalancer:{NFLoadBalancer:name=processor-service,current list of Servers=[],Load balancer stats=Zone stats: {},Server stats: []}ServerList:null
+2026-06-11 14:11:27.516  INFO 43632 --- [ctor-http-nio-3] c.n.l.DynamicServerListLoadBalancer      : Using serverListUpdater PollingServerListUpdater
+2026-06-11 14:11:27.605  INFO 43632 --- [ctor-http-nio-3] c.netflix.config.ChainedDynamicProperty  : Flipping property: processor-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2026-06-11 14:11:27.612  INFO 43632 --- [ctor-http-nio-3] c.n.l.DynamicServerListLoadBalancer      : DynamicServerListLoadBalancer for client processor-service initialized: DynamicServerListLoadBalancer:{NFLoadBalancer:name=processor-service,current list of Servers=[192.168.1.12:9002],Load balancer stats=Zone stats: {unknown=[Zone:unknown;	Instance count:1;	Active connections count: 0;	Circuit breaker tripped count: 0;	Active connections per server: 0.0;]
+},Server stats: [[Server:192.168.1.12:9002;	Zone:UNKNOWN;	Total Requests:0;	Successive connection failure:0;	Total blackout seconds:0;	Last connection made:Thu Jan 01 08:00:00 CST 1970;	First connection made: Thu Jan 01 08:00:00 CST 1970;	Active Connections:0;	total failure count in last (1000) msecs:0;	average resp time:0.0;	90 percentile resp time:0.0;	95 percentile resp time:0.0;	min resp time:0.0;	max resp time:0.0;	stddev resp time:0.0]
+]}ServerList:com.alibaba.cloud.nacos.ribbon.NacosServerList@6c2455da
+2026-06-11 14:11:27.652  INFO 43632 --- [erListUpdater-0] c.netflix.config.ChainedDynamicProperty  : Flipping property: diagnosis-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
+2026-06-11 14:11:28.582  INFO 43632 --- [erListUpdater-1] c.netflix.config.ChainedDynamicProperty  : Flipping property: processor-service.ribbon.ActiveConnectionsLimit to use NEXT property: niws.loadbalancer.availabilityFilteringRule.activeConnectionsLimit = 2147483647
