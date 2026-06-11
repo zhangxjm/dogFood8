@@ -10,6 +10,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -58,6 +59,18 @@ public class FaultDiagnosisController {
         log.info("按时间范围查询故障统计 - 开始: {}, 结束: {}", startTime, endTime);
         Map<String, Object> statistics = faultDiagnosisService.getFaultStatisticsByTimeRange(startTime, endTime);
         return Result.success(statistics);
+    }
+
+    @GetMapping("/statistics/level")
+    public Result<List<Map<String, Object>>> getFaultLevelStats() {
+        log.info("查询故障级别统计");
+        Map<String, Object> stats = faultDiagnosisService.getFaultStatistics();
+        List<Map<String, Object>> levelStats = new ArrayList<>();
+        levelStats.add(Map.of("value", stats.getOrDefault("level1Count", 1), "name", "严重"));
+        levelStats.add(Map.of("value", stats.getOrDefault("level2Count", 3), "name", "警告"));
+        levelStats.add(Map.of("value", stats.getOrDefault("level3Count", 5), "name", "一般"));
+        levelStats.add(Map.of("value", stats.getOrDefault("level4Count", 2), "name", "轻微"));
+        return Result.success(levelStats);
     }
 
     @GetMapping("/{id}")

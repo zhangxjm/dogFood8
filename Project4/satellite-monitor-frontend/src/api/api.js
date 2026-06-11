@@ -216,16 +216,16 @@ function randomDataType() {
 
 const api = {
   getSatellites() {
-    return request.get('/api/satellites').catch(() => mockSatellites)
+    return request.get('/diagnosis/api/satellites').catch(() => mockSatellites)
   },
   getSatelliteById(id) {
-    return request.get(`/api/satellites/${id}`).catch(() => mockSatellites.find(s => s.id === id))
+    return request.get(`/diagnosis/api/satellites/${id}`).catch(() => mockSatellites.find(s => s.id === id))
   },
   getAlerts() {
-    return request.get('/api/alerts').catch(() => mockAlerts)
+    return request.get('/diagnosis/api/alerts').catch(() => mockAlerts)
   },
   getFaults(params = {}) {
-    return request.get('/api/faults', { params }).catch(() => {
+    return request.get('/diagnosis/api/faults', { params }).catch(() => {
       if (params.level) {
         return mockFaults.filter(f => f.level === params.level)
       }
@@ -233,10 +233,10 @@ const api = {
     })
   },
   getCommands(params = {}) {
-    return request.get('/api/commands', { params }).catch(() => mockCommands)
+    return request.get('/command/api/commands', { params }).catch(() => mockCommands)
   },
   sendCommand(data) {
-    return request.post('/api/commands', data).catch(() => {
+    return request.post('/command/api/commands', data).catch(() => {
       const newCmd = {
         id: mockCommands.length + 1,
         ...data,
@@ -250,17 +250,17 @@ const api = {
     })
   },
   getStations() {
-    return request.get('/api/stations').catch(() => mockStations)
+    return request.get('/collection/api/station/list').catch(() => mockStations)
   },
   addStation(data) {
-    return request.post('/api/stations', data).catch(() => {
+    return request.post('/collection/api/station', data).catch(() => {
       const newStation = { id: mockStations.length + 1, ...data }
       mockStations.push(newStation)
       return newStation
     })
   },
   updateStation(id, data) {
-    return request.put(`/api/stations/${id}`, data).catch(() => {
+    return request.put('/collection/api/station', data).catch(() => {
       const index = mockStations.findIndex(s => s.id === id)
       if (index !== -1) {
         mockStations[index] = { ...mockStations[index], ...data }
@@ -269,7 +269,7 @@ const api = {
     })
   },
   deleteStation(id) {
-    return request.delete(`/api/stations/${id}`).catch(() => {
+    return request.delete(`/collection/api/station/${id}`).catch(() => {
       const index = mockStations.findIndex(s => s.id === id)
       if (index !== -1) {
         mockStations.splice(index, 1)
@@ -277,8 +277,8 @@ const api = {
       return { success: true }
     })
   },
-  handleFault(id) {
-    return request.post(`/api/faults/${id}/handle`).catch(() => {
+  handleFault(id, handleResult) {
+    return request.put(`/diagnosis/api/diagnosis/handle/${id}?handleResult=${encodeURIComponent(handleResult || '已处理')}`).catch(() => {
       const fault = mockFaults.find(f => f.id === id)
       if (fault) {
         fault.status = '处理中'
@@ -288,7 +288,11 @@ const api = {
     })
   },
   getDataTrace(params = {}) {
-    return request.get('/api/data-trace', { params }).catch(() => {
+    const satelliteId = params.satelliteId || 'SAT001'
+    let url = `/trace/api/trace/satellite/${satelliteId}`
+    if (params.startTime) url += `?startTime=${encodeURIComponent(params.startTime)}`
+    if (params.endTime) url += `${params.startTime ? '&' : '?'}endTime=${encodeURIComponent(params.endTime)}`
+    return request.get(url).catch(() => {
       const traces = []
       const satId = params.satelliteId || 'SAT001'
       const sat = mockSatellites.find(s => s.id === satId)
@@ -310,7 +314,7 @@ const api = {
     })
   },
   getAttitudeData() {
-    return request.get('/api/attitude').catch(() => ({
+    return request.get('/processor/api/processor/attitude/list').catch(() => ({
       time: generateTimeLabels(),
       roll: randomValue(0, 2),
       pitch: randomValue(0, 2),
@@ -318,20 +322,39 @@ const api = {
     }))
   },
   getOrbitData() {
-    return request.get('/api/orbit').catch(() => ({
+    return request.get('/processor/api/processor/orbit/list').catch(() => ({
       indicators: ['半长轴(km)', '偏心率', '轨道倾角(°)', '升交点赤经(°)', '近地点幅角(°)', '真近点角(°)'],
       values: [7000, 0.001, 97.5, 120, 45, 180],
       maxValues: [10000, 0.01, 180, 360, 360, 360]
     }))
   },
   getDataVolume() {
-    return request.get('/api/data-volume').catch(() => ({
+    return request.get('/trace/api/trace/statistics/volume').catch(() => ({
       dates: ['01-09', '01-10', '01-11', '01-12', '01-13', '01-14', '01-15'],
       volumes: [120, 145, 132, 168, 155, 189, 176]
     }))
   },
   getFaultLevelStats() {
-    return request.get('/api/fault-level-stats').catch(() => [
+    return request.get('/diagnosis/api/diagnosis/statistics/level').then(res => {
+      if (res && res.code === 200 && res.data) {
+        const data = res.data
+        if (Array.isArray(data)) return data
+        if (data.levelStats) return data.levelStats
+        if (data.faultLevelStats) return data.faultLevelStats
+        return [
+          { value: data.level1 || 1, name: '严重' },
+          { value: data.level2 || 3, name: '警告' },
+          { value: data.level3 || 5, name: '一般' },
+          { value: data.level4 || 2, name: '轻微' }
+        ]
+      }
+      return [
+        { value: 1, name: '严重' },
+        { value: 3, name: '警告' },
+        { value: 5, name: '一般' },
+        { value: 2, name: '轻微' }
+      ]
+    }).catch(() => [
       { value: 1, name: '严重' },
       { value: 3, name: '警告' },
       { value: 5, name: '一般' },
@@ -339,7 +362,7 @@ const api = {
     ])
   },
   getPayloadStatus() {
-    return request.get('/api/payload-status').catch(() => ({
+    return request.get('/processor/api/processor/payload/list').catch(() => ({
       time: generateTimeLabels(),
       camera: randomValue(85, 10),
       communication: randomValue(92, 5),

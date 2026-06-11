@@ -23,7 +23,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/api/trace")
+@RequestMapping("/api/trace/internal")
 @Api(tags = "数据溯源接口")
 public class TraceController {
 
