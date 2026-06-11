@@ -17,15 +17,16 @@ spring:
     url: jdbc:sqlite:./data/command.db
     username: admin
     password: admin
-  rocketmq:
-    name-server: localhost:9876
-    producer:
-      group: command-producer-group
-      send-message-timeout: 3000
-      retry-times-when-send-failed: 2
-      retry-times-when-send-async-failed: 2
-    consumer:
-      group: command-ack-consumer-group
+
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: command-producer-group
+    send-message-timeout: 3000
+    retry-times-when-send-failed: 2
+    retry-times-when-send-async-failed: 2
+  consumer:
+    group: command-ack-consumer-group
 
 mybatis-plus:
   configuration:

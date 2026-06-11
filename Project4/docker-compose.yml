@@ -2,12 +2,19 @@ version: '3.8'
 
 services:
   nacos:
-    image: nacos/nacos-server:latest
+    image: nacos/nacos-server:v2.3.2
     container_name: nacos
     ports:
       - "8848:8848"
+      - "9848:9848"
     environment:
       - MODE=standalone
+      - PREFER_HOST_MODE=hostname
+      - NACOS_AUTH_ENABLE=false
+      - NACOS_AUTH_TOKEN=VGhpc0lzVGhlU2F0ZWxsaXRlTW9uaXRvclRva2VuMjAyNg==
+      - NACOS_AUTH_IDENTITY_KEY=satellite
+      - NACOS_AUTH_IDENTITY_VALUE=monitor
+      - SPRING_DATASOURCE_PLATFORM=
     networks:
       - satellite-network
 
@@ -40,9 +47,12 @@ services:
     ports:
       - "10911:10911"
       - "10909:10909"
+    volumes:
+      - ./broker.conf:/home/rocketmq/rocketmq-4.9.4/conf/broker.conf
     environment:
       - NAMESRV_ADDR=rocketmq-namesrv:9876
-    command: sh mqbroker -n rocketmq-namesrv:9876 -c ../conf/broker.conf autoCreateTopicEnable=true
+      - JAVA_OPT_EXT=-Drocketmq.broker.ip1=127.0.0.1
+    command: sh mqbroker -n rocketmq-namesrv:9876 -c /home/rocketmq/rocketmq-4.9.4/conf/broker.conf autoCreateTopicEnable=true
     depends_on:
       - rocketmq-namesrv
     networks:

@@ -3,7 +3,7 @@ package com.satellite.monitor.trace.config;
 import io.seata.spring.annotation.datasource.EnableAutoDataSourceProxy;
 import org.springframework.context.annotation.Configuration;
 
-@Configuration
+//@Configuration
 @EnableAutoDataSourceProxy(dataSourceProxyMode = "AT")
 public class SeataConfig {
 }

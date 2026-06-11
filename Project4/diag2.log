@@ -1,0 +1,179 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::       (v2.3.12.RELEASE)
+
+2026-06-11 12:19:29.212  INFO 38208 --- [           main] c.s.m.diagnosis.DiagnosisApplication     : No active profile set, falling back to default profiles: default
+2026-06-11 12:19:31.567  INFO 38208 --- [           main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=e3a4fc04-cbed-32f9-be92-84153a21d4e2
+2026-06-11 12:19:32.214  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'spring.cloud.sentinel-com.alibaba.cloud.sentinel.SentinelProperties' of type [com.alibaba.cloud.sentinel.SentinelProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:32.350  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration' of type [com.alibaba.cloud.sentinel.custom.SentinelAutoConfiguration] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:32.365  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.MessageConverterConfiguration$$EnhancerBySpringCGLIB$$28db02f9] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:32.528  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'createRocketMQMessageConverter' of type [org.apache.rocketmq.spring.support.RocketMQMessageConverter] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:32.544  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'rocketmq-org.apache.rocketmq.spring.autoconfigure.RocketMQProperties' of type [org.apache.rocketmq.spring.autoconfigure.RocketMQProperties] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:32.547  INFO 38208 --- [           main] trationDelegate$BeanPostProcessorChecker : Bean 'org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration' of type [org.apache.rocketmq.spring.autoconfigure.ListenerContainerConfiguration$$EnhancerBySpringCGLIB$$8014f995] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-06-11 12:19:33.588  INFO 38208 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 9003 (http)
+2026-06-11 12:19:33.630  INFO 38208 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-06-11 12:19:33.633  INFO 38208 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.46]
+2026-06-11 12:19:33.799  INFO 38208 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-06-11 12:19:33.800  INFO 38208 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4521 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Registered plugin: 'com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor@71652c98'
+Property 'mapperLocations' was not specified.
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.4.3.4 
+2026-06-11 12:19:35.591  INFO 38208 --- [           main] c.s.m.diagnosis.config.DataSourceConfig  : 故障告警表初始化完成
+2026-06-11 12:19:35.634  INFO 38208 --- [           main] c.s.m.common.config.RocketMQConfig       : Initializing RocketMQTemplate with nameServer: localhost:9876
+2026-06-11 12:19:37.047  INFO 38208 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='diagnosis-attitude-consumer-group', namespace='', nameServer='localhost:9876', topic='ATTITUDE_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 12:19:37.047  INFO 38208 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:attitudeDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_1
+2026-06-11 12:19:37.174  INFO 38208 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='diagnosis-orbit-consumer-group', namespace='', nameServer='localhost:9876', topic='ORBIT_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 12:19:37.174  INFO 38208 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:orbitDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_2
+2026-06-11 12:19:37.286  INFO 38208 --- [           main] a.r.s.s.DefaultRocketMQListenerContainer : running container: DefaultRocketMQListenerContainer{consumerGroup='diagnosis-payload-consumer-group', namespace='', nameServer='localhost:9876', topic='PAYLOAD_DATA_TOPIC', consumeMode=CONCURRENTLY, selectorType=TAG, selectorExpression='*', messageModel=CLUSTERING', tlsEnable=false, instanceName=DEFAULT}
+2026-06-11 12:19:37.287  INFO 38208 --- [           main] o.a.r.s.a.ListenerContainerConfiguration : Register the listener to container, listenerBeanName:payloadDataConsumer, containerBeanName:org.apache.rocketmq.spring.support.DefaultRocketMQListenerContainer_3
+2026-06-11 12:19:37.356  WARN 38208 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 12:19:37.357  INFO 38208 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 12:19:37.371  WARN 38208 --- [           main] c.n.c.sources.URLConfigurationSource     : No URLs will be polled as dynamic configuration sources.
+2026-06-11 12:19:37.372  INFO 38208 --- [           main] c.n.c.sources.URLConfigurationSource     : To enable URLs as dynamic configuration sources, define System property archaius.configurationSource.additionalUrls or make config.properties available on classpath.
+2026-06-11 12:19:37.807  INFO 38208 --- [           main] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2026-06-11 12:19:37.901  INFO 38208 --- [           main] c.a.c.s.SentinelWebAutoConfiguration     : [Sentinel Starter] register SentinelWebInterceptor with urlPatterns: [/**].
+2026-06-11 12:19:38.472  INFO 38208 --- [           main] o.s.s.c.ThreadPoolTaskScheduler          : Initializing ExecutorService 'Nacos-Watch-Task-Scheduler'
+2026-06-11 12:19:38.661  INFO 38208 --- [           main] o.a.r.s.a.RocketMQAutoConfiguration      : a producer (diagnosis-producer-group) init on namesrv localhost:9876
+2026-06-11 12:19:39.777  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 146 ms to scan 1 urls, producing 3 keys and 6 values 
+2026-06-11 12:19:39.943  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 96 ms to scan 1 urls, producing 4 keys and 9 values 
+2026-06-11 12:19:40.025  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 77 ms to scan 1 urls, producing 3 keys and 10 values 
+2026-06-11 12:19:40.113  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:19:40.221  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:19:40.321  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:19:40.369  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:19:40.529  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 500 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 12:19:40.596  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 65 ms to scan 1 urls, producing 1 keys and 5 values 
+2026-06-11 12:19:40.695  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 95 ms to scan 1 urls, producing 1 keys and 7 values 
+2026-06-11 12:19:40.771  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 69 ms to scan 1 urls, producing 2 keys and 8 values 
+2026-06-11 12:19:41.318  INFO 38208 --- [           main] org.reflections.Reflections              : Reflections took 543 ms to scan 175 urls, producing 0 keys and 0 values 
+2026-06-11 12:19:43.675 ERROR 38208 --- [           main] c.a.cloud.nacos.discovery.NacosWatch     : namingService subscribe failed, properties:NacosDiscoveryProperties{serverAddr='localhost:8848', endpoint='', namespace='', watchDelay=30000, logName='', service='diagnosis-service', weight=1.0, clusterName='DEFAULT', group='DEFAULT_GROUP', namingLoadCacheAtStart='false', metadata={preserved.register.source=SPRING_CLOUD}, registerEnabled=true, ip='192.168.1.12', networkInterface='', port=-1, secure=false, accessKey='', secretKey='', heartBeatInterval=null, heartBeatTimeout=null, ipDeleteTimeout=null, failFast=true}
+
+com.alibaba.nacos.api.exception.NacosException: Request nacos server failed: 
+	at com.alibaba.nacos.client.naming.remote.gprc.NamingGrpcClientProxy.requestToServer(NamingGrpcClientProxy.java:279) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.client.naming.remote.gprc.NamingGrpcClientProxy.doSubscribe(NamingGrpcClientProxy.java:227) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.client.naming.remote.gprc.NamingGrpcClientProxy.subscribe(NamingGrpcClientProxy.java:212) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.client.naming.remote.NamingClientProxyDelegate.subscribe(NamingClientProxyDelegate.java:147) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.client.naming.NacosNamingService.subscribe(NacosNamingService.java:393) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.cloud.nacos.discovery.NacosWatch.start(NacosWatch.java:134) ~[spring-cloud-starter-alibaba-nacos-discovery-2.2.7.RELEASE.jar!/:2.2.7.RELEASE]
+	at org.springframework.context.support.DefaultLifecycleProcessor.doStart(DefaultLifecycleProcessor.java:182) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.DefaultLifecycleProcessor.access$200(DefaultLifecycleProcessor.java:53) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.DefaultLifecycleProcessor$LifecycleGroup.start(DefaultLifecycleProcessor.java:360) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.DefaultLifecycleProcessor.startBeans(DefaultLifecycleProcessor.java:158) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.DefaultLifecycleProcessor.onRefresh(DefaultLifecycleProcessor.java:122) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.AbstractApplicationContext.finishRefresh(AbstractApplicationContext.java:895) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:554) ~[spring-context-5.2.15.RELEASE.jar!/:5.2.15.RELEASE]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:755) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:747) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:402) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:312) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1247) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1236) ~[spring-boot-2.3.12.RELEASE.jar!/:2.3.12.RELEASE]
+	at com.satellite.monitor.diagnosis.DiagnosisApplication.main(DiagnosisApplication.java:15) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.boot.loader.MainMethodRunner.run(MainMethodRunner.java:49) ~[satellite-monitor-diagnosis-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:108) ~[satellite-monitor-diagnosis-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:58) ~[satellite-monitor-diagnosis-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.JarLauncher.main(JarLauncher.java:88) ~[satellite-monitor-diagnosis-1.0.0.jar:1.0.0]
+Caused by: com.alibaba.nacos.api.exception.NacosException: Connection is unregistered.
+	at com.alibaba.nacos.common.remote.client.RpcClient.request(RpcClient.java:674) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.common.remote.client.RpcClient.request(RpcClient.java:635) ~[nacos-client-2.0.3.jar!/:na]
+	at com.alibaba.nacos.client.naming.remote.gprc.NamingGrpcClientProxy.requestToServer(NamingGrpcClientProxy.java:269) ~[nacos-client-2.0.3.jar!/:na]
+	... 28 common frames omitted
+
+2026-06-11 12:19:43.756  INFO 38208 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 9003 (http) with context path ''
+2026-06-11 12:19:43.925  INFO 38208 --- [           main] c.a.c.n.registry.NacosServiceRegistry    : nacos registry, DEFAULT_GROUP diagnosis-service 192.168.1.12:9003 register finished
+2026-06-11 12:19:44.298  INFO 38208 --- [           main] c.s.m.diagnosis.DiagnosisApplication     : Started DiagnosisApplication in 17.871 seconds (JVM running for 19.535)
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ed0a8f] was not registered for synchronization because synchronization is not active
+2026-06-11 12:19:44.464  INFO 38208 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-11 12:19:44.491  INFO 38208 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@1617920437 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: SELECT COUNT( * ) FROM fault_alert LIMIT 1
+==> Parameters: 
+<==    Columns: COUNT( * )
+<==        Row: 0
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@44ed0a8f]
+2026-06-11 12:19:44.626  INFO 38208 --- [           main] c.s.m.diagnosis.config.DataInitializer   : 开始初始化模拟故障告警数据
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@123d7057] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2022417982 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, handle_time, handle_result, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526526189569(Long), 1001(Long), ATT_FAULT_001(String), 姿态角超限(String), 严重(String), 卫星滚动角偏差超过15度，可能导致姿态控制失控(String), ATTITUDE(String), 已处理(String), 2026-06-08T12:19:44.627809900(LocalDateTime), 2026-06-08T14:19:44.627809900(LocalDateTime), 已切换至备份姿态控制系统，姿态恢复正常(String), 2026-06-08T12:19:44.627809900(LocalDateTime), 2026-06-08T12:19:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@123d7057]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12a14b74] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1760443245 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, handle_time, handle_result, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526635241474(Long), 1002(Long), ORB_FAULT_001(String), 轨道参数异常(String), 重要(String), 卫星轨道半长轴偏差超过2%，需要进行轨道维持(String), ORBIT(String), 已处理(String), 2026-06-09T12:19:44.627809900(LocalDateTime), 2026-06-09T17:19:44.627809900(LocalDateTime), 已执行轨道机动，轨道参数恢复正常范围(String), 2026-06-09T12:19:44.627809900(LocalDateTime), 2026-06-09T12:19:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@12a14b74]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e76b097] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@864766419 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526689767426(Long), 1001(Long), PLD_FAULT_001(String), 载荷温度异常(String), 一般(String), 光学相机工作温度达到58度，接近上限(String), PAYLOAD(String), 未处理(String), 2026-06-11T06:19:44.627809900(LocalDateTime), 2026-06-11T06:19:44.627809900(LocalDateTime), 2026-06-11T06:19:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@e76b097]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@708f018e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@430119837 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526744293377(Long), 1003(Long), ATT_FAULT_002(String), 姿态角速度异常(String), 警告(String), 卫星偏航角速度轻微波动，暂不影响正常工作(String), ATTITUDE(String), 未处理(String), 2026-06-11T10:19:44.627809900(LocalDateTime), 2026-06-11T10:19:44.627809900(LocalDateTime), 2026-06-11T10:19:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@708f018e]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a5bbaec] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1835043230 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, handle_time, handle_result, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526803013634(Long), 1002(Long), PLD_FAULT_002(String), 通信载荷功耗波动(String), 一般(String), 通信转发器功耗出现周期性波动，可能存在电源问题(String), PAYLOAD(String), 已处理(String), 2026-06-10T12:19:44.627809900(LocalDateTime), 2026-06-10T20:19:44.627809900(LocalDateTime), 已切换至备用电源模块，功耗恢复稳定(String), 2026-06-10T12:19:44.627809900(LocalDateTime), 2026-06-10T12:19:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@a5bbaec]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@334ebcaa] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1488526679 wrapping org.sqlite.jdbc4.JDBC4Connection@5e1fc42f] will not be managed by Spring
+==>  Preparing: INSERT INTO fault_alert ( id, satellite_id, fault_code, fault_name, fault_level, fault_description, fault_source, status, alert_time, create_time, update_time ) VALUES ( ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? )
+==> Parameters: 2064925526870122497(Long), 1003(Long), ORB_FAULT_002(String), 轨道倾角微小偏差(String), 警告(String), 轨道倾角检测到0.5度偏差，在允许范围内但需持续关注(String), ORBIT(String), 未处理(String), 2026-06-11T11:49:44.627809900(LocalDateTime), 2026-06-11T11:49:44.627809900(LocalDateTime), 2026-06-11T11:49:44.627809900(LocalDateTime)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@334ebcaa]
+2026-06-11 12:19:44.734  INFO 38208 --- [           main] c.s.m.diagnosis.config.DataInitializer   : 模拟故障告警数据初始化完成，共插入6条记录
+2026-06-11 12:19:44.734  INFO 38208 --- [           main] c.s.m.diagnosis.config.DataInitializer   : 故障诊断服务模拟数据初始化完成
+2026-06-11 12:19:59.715  INFO 38208 --- [nio-9003-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-06-11 12:19:59.716  INFO 38208 --- [nio-9003-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-06-11 12:19:59.725  INFO 38208 --- [nio-9003-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 9 ms
+INFO: Sentinel log output type is: file
+INFO: Sentinel log charset is: utf-8
+INFO: Sentinel log base directory is: C:\Users\zhang\logs\csp\
+INFO: Sentinel log name use pid is: false
+2026-06-11 12:20:00.157  INFO 38208 --- [nio-9003-exec-2] c.s.m.d.controller.SatelliteController   : 查询卫星列表
+2026-06-11 12:20:03.123  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:03.238  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:03.337  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:10.368  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:10.562  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:11.155  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:11.271  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:26.132  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:26.247  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:26.348  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:40.371  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:40.564  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:41.154  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:41.270  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:49.148  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:49.257  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true
+2026-06-11 12:20:49.356  INFO 38208 --- [lientSelector_1] RocketmqRemoting                         : closeChannel: close the connection to remote address[172.18.0.5:10911] result: true

@@ -36,6 +36,12 @@
         <dependency>
             <groupId>com.satellite.monitor</groupId>
             <artifactId>satellite-monitor-common</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-starter-web</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>

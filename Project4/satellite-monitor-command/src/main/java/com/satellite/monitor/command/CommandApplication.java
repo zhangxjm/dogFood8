@@ -6,7 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-@SpringBootApplication(scanBasePackages = {"com.satellite.monitor"})
+@SpringBootApplication(scanBasePackages = {"com.satellite.monitor"},
+        exclude = {io.seata.spring.boot.autoconfigure.SeataAutoConfiguration.class})
 @EnableDiscoveryClient
 @EnableScheduling
 @MapperScan("com.satellite.monitor.command.mapper")
