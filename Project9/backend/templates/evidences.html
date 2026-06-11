@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block page_title %}证据管理{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-toolbar">
+        <div class="toolbar-left">
+            <input type="text" class="search-input" placeholder="搜索证据名称、提交人..." id="searchKeyword">
+            <select class="filter-select" id="evidenceTypeFilter">
+                <option value="">全部类型</option>
+                <option value="document">法律文书</option>
+                <option value="audio">庭审录音</option>
+                <option value="contract">电子合同</option>
+                <option value="image">图片证据</option>
+                <option value="video">视频证据</option>
+                <option value="other">其他证据</option>
+            </select>
+            <select class="filter-select" id="verifyStatusFilter">
+                <option value="">全部状态</option>
+                <option value="unverified">未核验</option>
+                <option value="verified">已核验</option>
+                <option value="tampered">已篡改</option>
+            </select>
+            <select class="filter-select" id="chainFilter">
+                <option value="">全部</option>
+                <option value="true">已上链</option>
+                <option value="false">未上链</option>
+            </select>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-primary" onclick="showUploadModal()">+ 上传证据</button>
+            <button class="btn btn-success" onclick="mineBlocks()">打包区块</button>
+        </div>
+    </div>
+
+    <div class="data-table-panel">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>证据名称</th>
+                    <th>类型</th>
+                    <th>所属案件</th>
+                    <th>提交人</th>
+                    <th>文件大小</th>
+                    <th>核验状态</th>
+                    <th>上链状态</th>
+                    <th>提交时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="evidenceTableBody">
+                <tr>
+                    <td colspan="9" class="loading-cell">数据加载中...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" id="pagination">
+    </div>
+</div>
+
+<div class="modal" id="uploadModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>上传证据</h3>
+            <button class="modal-close" onclick="closeUploadModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>证据名称 *</label>
+                    <input type="text" name="evidence_name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>证据类型 *</label>
+                        <select name="evidence_type" required>
+                            <option value="document">法律文书</option>
+                            <option value="audio">庭审录音</option>
+                            <option value="contract">电子合同</option>
+                            <option value="image">图片证据</option>
+                            <option value="video">视频证据</option>
+                            <option value="other">其他证据</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>所属案件</label>
+                        <select name="case" id="caseSelect">
+                            <option value="">-- 请选择案件 --</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>证据文件 *</label>
+                    <input type="file" name="file" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>提交人 *</label>
+                        <input type="text" name="submitter" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>证据描述</label>
+                    <textarea name="description" rows="3"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" onclick="closeUploadModal()">取消</button>
+            <button class="btn btn-primary" onclick="submitEvidence()">提交</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/evidences.js"></script>
+{% endblock %}

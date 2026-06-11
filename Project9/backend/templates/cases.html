@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block page_title %}案件管理{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-toolbar">
+        <div class="toolbar-left">
+            <input type="text" class="search-input" placeholder="搜索案件编号、名称、当事人..." id="searchKeyword">
+            <select class="filter-select" id="caseTypeFilter">
+                <option value="">全部类型</option>
+                <option value="civil">民事案件</option>
+                <option value="criminal">刑事案件</option>
+                <option value="administrative">行政案件</option>
+                <option value="economic">经济案件</option>
+                <option value="intellectual">知识产权</option>
+                <option value="labor">劳动争议</option>
+                <option value="real_estate">房产纠纷</option>
+            </select>
+            <select class="filter-select" id="statusFilter">
+                <option value="">全部状态</option>
+                <option value="pending">待受理</option>
+                <option value="processing">审理中</option>
+                <option value="closed">已结案</option>
+                <option value="archived">已归档</option>
+            </select>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-primary" onclick="showCaseModal()">+ 新增案件</button>
+        </div>
+    </div>
+
+    <div class="data-table-panel">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>案件编号</th>
+                    <th>案件名称</th>
+                    <th>案件类型</th>
+                    <th>原告</th>
+                    <th>被告</th>
+                    <th>状态</th>
+                    <th>主审法官</th>
+                    <th>创建时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="caseTableBody">
+                <tr>
+                    <td colspan="9" class="loading-cell">数据加载中...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" id="pagination">
+    </div>
+</div>
+
+<div class="modal" id="caseModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>新增案件</h3>
+            <button class="modal-close" onclick="closeCaseModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="caseForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>案件编号 *</label>
+                        <input type="text" name="case_number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>案件类型 *</label>
+                        <select name="case_type" required>
+                            <option value="civil">民事案件</option>
+                            <option value="criminal">刑事案件</option>
+                            <option value="administrative">行政案件</option>
+                            <option value="economic">经济案件</option>
+                            <option value="intellectual">知识产权</option>
+                            <option value="labor">劳动争议</option>
+                            <option value="real_estate">房产纠纷</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>案件名称 *</label>
+                    <input type="text" name="case_name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>原告 *</label>
+                        <input type="text" name="plaintiff" required>
+                    </div>
+                    <div class="form-group">
+                        <label>被告 *</label>
+                        <input type="text" name="defendant" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>主审法官</label>
+                    <input type="text" name="judge">
+                </div>
+                <div class="form-group">
+                    <label>案件描述</label>
+                    <textarea name="description" rows="4"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" onclick="closeCaseModal()">取消</button>
+            <button class="btn btn-primary" onclick="submitCase()">提交</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/cases.js"></script>
+{% endblock %}

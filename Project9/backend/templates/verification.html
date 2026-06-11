@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block page_title %}证据核验{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="verification-hero">
+        <div class="verification-icon">🔍</div>
+        <h2>一键证据核验</h2>
+        <p>通过区块链哈希比对，快速验证证据的完整性和真实性</p>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>快速核验</h3>
+        </div>
+        <div class="panel-body">
+            <div class="verify-form">
+                <div class="form-group">
+                    <label>选择证据文件</label>
+                    <input type="file" id="verifyFile" class="file-input">
+                </div>
+                <button class="btn btn-primary btn-lg" onclick="verifyEvidence()">开始核验</button>
+            </div>
+            <div class="verify-result" id="verifyResult" style="display: none;">
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>待核验证据列表</h3>
+        </div>
+        <div class="panel-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>证据名称</th>
+                        <th>类型</th>
+                        <th>所属案件</th>
+                        <th>文件哈希</th>
+                        <th>提交人</th>
+                        <th>提交时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="unverifiedList">
+                    <tr>
+                        <td colspan="7" class="loading-cell">数据加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>核验记录</h3>
+        </div>
+        <div class="panel-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>证据名称</th>
+                        <th>核验人</th>
+                        <th>核验方式</th>
+                        <th>核验结果</th>
+                        <th>原始哈希</th>
+                        <th>当前哈希</th>
+                        <th>核验时间</th>
+                    </tr>
+                </thead>
+                <tbody id="verificationLogs">
+                    <tr>
+                        <td colspan="7" class="loading-cell">数据加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/verification.js"></script>
+{% endblock %}

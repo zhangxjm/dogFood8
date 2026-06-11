@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>司法区块链电子证据存证与核验系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">⚖️</div>
+                <h1>司法存证系统</h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>系统概览</span>
+                </a>
+                <a href="/cases/" class="nav-item" data-page="cases">
+                    <span class="nav-icon">📁</span>
+                    <span>案件管理</span>
+                </a>
+                <a href="/evidences/" class="nav-item" data-page="evidences">
+                    <span class="nav-icon">📄</span>
+                    <span>证据管理</span>
+                </a>
+                <a href="/blockchain/" class="nav-item" data-page="blockchain">
+                    <span class="nav-icon">🔗</span>
+                    <span>区块链浏览器</span>
+                </a>
+                <a href="/graph/" class="nav-item" data-page="graph">
+                    <span class="nav-icon">🕸️</span>
+                    <span>案件关联图谱</span>
+                </a>
+                <a href="/analysis/" class="nav-item" data-page="analysis">
+                    <span class="nav-icon">📈</span>
+                    <span>数据分析</span>
+                </a>
+                <a href="/verification/" class="nav-item" data-page="verification">
+                    <span class="nav-icon">✅</span>
+                    <span>证据核验</span>
+                </a>
+                <a href="/documents/" class="nav-item" data-page="documents">
+                    <span class="nav-icon">📝</span>
+                    <span>法律文书</span>
+                </a>
+                <a href="/contracts/" class="nav-item" data-page="contracts">
+                    <span class="nav-icon">🤝</span>
+                    <span>电子合同</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">管</div>
+                    <div class="user-details">
+                        <div class="user-name">管理员</div>
+                        <div class="user-role">系统管理员</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 class="page-title">{% block page_title %}系统概览{% endblock %}</h2>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <span class="status-badge">
+                            <span class="status-dot"></span>
+                            系统运行正常
+                        </span>
+                        <span class="current-time" id="currentTime"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

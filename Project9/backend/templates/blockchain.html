@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block page_title %}区块链浏览器{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="chain-overview">
+        <div class="chain-stat">
+            <div class="chain-stat-icon">🔗</div>
+            <div class="chain-stat-info">
+                <div class="chain-stat-value" id="blockCount">0</div>
+                <div class="chain-stat-label">区块总数</div>
+            </div>
+        </div>
+        <div class="chain-stat">
+            <div class="chain-stat-icon">📝</div>
+            <div class="chain-stat-info">
+                <div class="chain-stat-value" id="txCount">0</div>
+                <div class="chain-stat-label">交易总数</div>
+            </div>
+        </div>
+        <div class="chain-stat">
+            <div class="chain-stat-icon">🖥️</div>
+            <div class="chain-stat-info">
+                <div class="chain-stat-value" id="nodeCount">0</div>
+                <div class="chain-stat-label">节点数量</div>
+            </div>
+        </div>
+        <div class="chain-stat">
+            <div class="chain-stat-icon" id="chainStatusIcon">✅</div>
+            <div class="chain-stat-info">
+                <div class="chain-stat-value" id="chainStatus">正常</div>
+                <div class="chain-stat-label">链状态</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>区块列表</h3>
+            <button class="btn btn-primary btn-sm" onclick="mineBlock()">挖矿生成区块</button>
+        </div>
+        <div class="panel-body">
+            <div class="block-chain-view" id="blockChainView">
+                <div class="empty-state">数据加载中...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>交易记录</h3>
+            <div class="panel-filters">
+                <select class="filter-select" id="txTypeFilter">
+                    <option value="">全部类型</option>
+                    <option value="evidence_upload">证据上传</option>
+                    <option value="evidence_verify">证据核验</option>
+                    <option value="document_upload">文书存证</option>
+                    <option value="hearing_record">庭审记录</option>
+                    <option value="contract_sign">合同签署</option>
+                    <option value="case_create">案件创建</option>
+                </select>
+            </div>
+        </div>
+        <div class="panel-body">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>交易ID</th>
+                        <th>类型</th>
+                        <th>发送方</th>
+                        <th>状态</th>
+                        <th>所属区块</th>
+                        <th>时间</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTableBody">
+                    <tr>
+                        <td colspan="6" class="loading-cell">数据加载中...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>联盟链节点</h3>
+        </div>
+        <div class="panel-body">
+            <div class="node-list" id="nodeList">
+                <div class="empty-state">数据加载中...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/blockchain.js"></script>
+{% endblock %}

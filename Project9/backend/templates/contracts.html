@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block page_title %}电子合同{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-toolbar">
+        <div class="toolbar-left">
+            <input type="text" class="search-input" placeholder="搜索合同编号、名称、当事人..." id="searchKeyword">
+            <select class="filter-select" id="statusFilter">
+                <option value="">全部状态</option>
+                <option value="draft">草稿</option>
+                <option value="signed">已签署</option>
+                <option value="effective">已生效</option>
+                <option value="terminated">已终止</option>
+            </select>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-primary" onclick="showContractModal()">+ 新增合同</button>
+        </div>
+    </div>
+
+    <div class="data-table-panel">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>合同编号</th>
+                    <th>合同名称</th>
+                    <th>甲方</th>
+                    <th>乙方</th>
+                    <th>状态</th>
+                    <th>上链状态</th>
+                    <th>签署日期</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody id="contractTableBody">
+                <tr>
+                    <td colspan="8" class="loading-cell">数据加载中...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination" id="pagination">
+    </div>
+</div>
+
+<div class="modal" id="contractModal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h3>新增电子合同</h3>
+            <button class="modal-close" onclick="closeContractModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <form id="contractForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>合同编号 *</label>
+                        <input type="text" name="contract_number" required>
+                    </div>
+                    <div class="form-group">
+                        <label>合同状态</label>
+                        <select name="status">
+                            <option value="draft">草稿</option>
+                            <option value="signed">已签署</option>
+                            <option value="effective">已生效</option>
+                            <option value="terminated">已终止</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>合同名称 *</label>
+                    <input type="text" name="contract_name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>甲方 *</label>
+                        <input type="text" name="party_a" required>
+                    </div>
+                    <div class="form-group">
+                        <label>乙方 *</label>
+                        <input type="text" name="party_b" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>签署日期</label>
+                        <input type="datetime-local" name="sign_date">
+                    </div>
+                    <div class="form-group">
+                        <label>生效日期</label>
+                        <input type="datetime-local" name="effective_date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>关联案件</label>
+                    <select name="case" id="contractCaseSelect">
+                        <option value="">-- 请选择案件 --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>合同内容 *</label>
+                    <textarea name="content" rows="8" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>上传合同文件</label>
+                    <input type="file" name="file">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default" onclick="closeContractModal()">取消</button>
+            <button class="btn btn-primary" onclick="submitContract()">提交</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/contracts.js"></script>
+{% endblock %}

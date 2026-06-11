@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% block page_title %}案件关联图谱{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="page-toolbar">
+        <div class="toolbar-left">
+            <input type="text" class="search-input" placeholder="输入案件编号查看图谱..." id="caseNumberInput">
+            <button class="btn btn-primary" onclick="loadCaseGraph()">查询图谱</button>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-success" onclick="syncGraphData()">同步图谱数据</button>
+        </div>
+    </div>
+
+    <div class="graph-stats">
+        <div class="graph-stat-card">
+            <div class="graph-stat-icon">📁</div>
+            <div class="graph-stat-info">
+                <div class="graph-stat-value" id="caseNodeCount">0</div>
+                <div class="graph-stat-label">案件节点</div>
+            </div>
+        </div>
+        <div class="graph-stat-card">
+            <div class="graph-stat-icon">👤</div>
+            <div class="graph-stat-info">
+                <div class="graph-stat-value" id="personNodeCount">0</div>
+                <div class="graph-stat-label">人员节点</div>
+            </div>
+        </div>
+        <div class="graph-stat-card">
+            <div class="graph-stat-icon">📄</div>
+            <div class="graph-stat-info">
+                <div class="graph-stat-value" id="evidenceNodeCount">0</div>
+                <div class="graph-stat-label">证据节点</div>
+            </div>
+        </div>
+        <div class="graph-stat-card">
+            <div class="graph-stat-icon">⚖️</div>
+            <div class="graph-stat-info">
+                <div class="graph-stat-value" id="lawyerNodeCount">0</div>
+                <div class="graph-stat-label">律师节点</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>关联图谱可视化</h3>
+            <div class="graph-controls">
+                <button class="btn btn-default btn-sm" onclick="zoomIn()">放大</button>
+                <button class="btn btn-default btn-sm" onclick="zoomOut()">缩小</button>
+                <button class="btn btn-default btn-sm" onclick="resetView()">重置</button>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="graph-container" id="graphContainer">
+                <svg id="graphSvg" width="100%" height="500"></svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>人员搜索</h3>
+            </div>
+            <div class="panel-body">
+                <input type="text" class="search-input" placeholder="输入人员姓名搜索..." id="personSearch">
+                <button class="btn btn-primary btn-sm" onclick="searchPerson()">搜索</button>
+                <div class="search-results" id="personSearchResults"></div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>图例说明</h3>
+            </div>
+            <div class="panel-body">
+                <div class="legend-list">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #667eea;"></div>
+                        <span>案件节点</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f093fb;"></div>
+                        <span>原告</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #f5576c;"></div>
+                        <span>被告</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #4facfe;"></div>
+                        <span>法官</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #43e97b;"></div>
+                        <span>证据节点</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #fa709a;"></div>
+                        <span>关联关系</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="/static/js/graph.js"></script>
+{% endblock %}

@@ -1,0 +1,54 @@
+Port List - Judicial Blockchain Electronic Evidence System
+==========================================================
+
+Service List:
+
+1. Django Backend (Main Web Application)
+   Port: 8000
+   Description: Main web application and REST API server
+   Frontend Access: http://localhost:8000/
+   Admin Panel: http://localhost:8000/admin/
+   REST API Base: http://localhost:8000/api/
+
+2. Neo4j Graph Database
+   HTTP Port: 7474
+   Bolt Port: 7687
+   Description: Graph database for case relationship graph
+   Web Interface: http://localhost:7474/
+   Default Account: neo4j / password123
+
+3. Go + Echo API Gateway
+   Port: 8080
+   Description: API gateway service (optional)
+   Access: http://localhost:8080/
+   API Base: http://localhost:8080/api/gateway/
+
+4. Docker Compose Services
+   - Neo4j container (judicial-neo4j)
+
+API Endpoints:
+
+Evidence Management:
+  - GET /api/evidence/cases/
+  - GET /api/evidence/evidences/
+  - POST /api/evidence/evidences/{id}/verify/
+  - GET /api/evidence/documents/
+  - GET /api/evidence/contracts/
+  - GET /api/evidence/hearings/
+
+Blockchain:
+  - GET /api/blockchain/stats/
+  - POST /api/blockchain/mine/
+  - GET /api/blockchain/blocks/
+  - GET /api/blockchain/transactions/
+  - GET /api/blockchain/nodes/
+
+Case Graph (Neo4j):
+  - GET /api/graph/statistics/
+  - GET /api/graph/case-graph/
+  - POST /api/graph/sync/
+
+Data Analysis:
+  - GET /api/analysis/dashboard/
+  - GET /api/analysis/verification-rate/
+  - POST /api/analysis/clean-data/

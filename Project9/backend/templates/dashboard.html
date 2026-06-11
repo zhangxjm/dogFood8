@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block page_title %}系统概览{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📁</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalCases">0</div>
+                <div class="stat-label">案件总数</div>
+            </div>
+            <div class="stat-trend up">↑ 12%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📄</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalEvidences">0</div>
+                <div class="stat-label">证据总数</div>
+            </div>
+            <div class="stat-trend up">↑ 8%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🔗</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalBlocks">0</div>
+                <div class="stat-label">区块数量</div>
+            </div>
+            <div class="stat-trend up">↑ 5%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">✅</div>
+            <div class="stat-info">
+                <div class="stat-value" id="verifiedCount">0</div>
+                <div class="stat-label">已核验证据</div>
+            </div>
+            <div class="stat-trend up">↑ 15%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">📝</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalDocuments">0</div>
+                <div class="stat-label">法律文书</div>
+            </div>
+            <div class="stat-trend up">↑ 10%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">🤝</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalContracts">0</div>
+                <div class="stat-label">电子合同</div>
+            </div>
+            <div class="stat-trend up">↑ 7%</div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>案件类型分布</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="caseTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>上链趋势</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="chainTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>最新案件</h3>
+                <a href="/cases/" class="more-link">查看全部 →</a>
+            </div>
+            <div class="panel-body">
+                <div class="case-list" id="recentCases">
+                    <div class="empty-state">数据加载中...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>最新区块</h3>
+                <a href="/blockchain/" class="more-link">查看全部 →</a>
+            </div>
+            <div class="panel-body">
+                <div class="block-list" id="recentBlocks">
+                    <div class="empty-state">数据加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>区块链状态</h3>
+        </div>
+        <div class="panel-body">
+            <div class="chain-status">
+                <div class="chain-status-item">
+                    <div class="chain-status-label">链状态</div>
+                    <div class="chain-status-value valid">✓ 运行正常</div>
+                </div>
+                <div class="chain-status-item">
+                    <div class="chain-status-label">节点数量</div>
+                    <div class="chain-status-value" id="nodeCount">3 个</div>
+                </div>
+                <div class="chain-status-item">
+                    <div class="chain-status-label">当前区块高度</div>
+                    <div class="chain-status-value" id="currentHeight">0</div>
+                </div>
+                <div class="chain-status-item">
+                    <div class="chain-status-label">总交易数</div>
+                    <div class="chain-status-value" id="totalTxns">0</div>
+                </div>
+                <div class="chain-status-item">
+                    <div class="chain-status-label">上链证据数</div>
+                    <div class="chain-status-value" id="onChainCount">0</div>
+                </div>
+                <div class="chain-status-item">
+                    <div class="chain-status-label">共识机制</div>
+                    <div class="chain-status-value">PBFT</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

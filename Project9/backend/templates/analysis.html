@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block page_title %}数据分析{% endblock %}
+
+{% block content %}
+<div class="page-container">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">📊</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalCases">0</div>
+                <div class="stat-label">案件总数</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">📄</div>
+            <div class="stat-info">
+                <div class="stat-value" id="totalEvidences">0</div>
+                <div class="stat-label">证据总数</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">✅</div>
+            <div class="stat-info">
+                <div class="stat-value" id="verifyRate">0%</div>
+                <div class="stat-label">核验率</div>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">🔗</div>
+            <div class="stat-info">
+                <div class="stat-value" id="onChainRate">0%</div>
+                <div class="stat-label">上链率</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>案件类型分布</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="caseTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>案件状态分布</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="caseStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="panel">
+            <div class="panel-header">
+                <h3>月度案件趋势</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="monthlyCaseChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="panel-header">
+                <h3>证据类型分布</h3>
+            </div>
+            <div class="panel-body">
+                <div class="chart-container">
+                    <canvas id="evidenceTypeChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>核验状态统计</h3>
+        </div>
+        <div class="panel-body">
+            <div class="verification-stats">
+                <div class="ver-stat-item">
+                    <div class="ver-stat-label">已核验</div>
+                    <div class="ver-stat-value verified" id="verifiedCount">0</div>
+                    <div class="ver-stat-bar">
+                        <div class="ver-stat-bar-fill verified" id="verifiedBar"></div>
+                    </div>
+                </div>
+                <div class="ver-stat-item">
+                    <div class="ver-stat-label">未核验</div>
+                    <div class="ver-stat-value unverified" id="unverifiedCount">0</div>
+                    <div class="ver-stat-bar">
+                        <div class="ver-stat-bar-fill unverified" id="unverifiedBar"></div>
+                    </div>
+                </div>
+                <div class="ver-stat-item">
+                    <div class="ver-stat-label">已篡改</div>
+                    <div class="ver-stat-value tampered" id="tamperedCount">0</div>
+                    <div class="ver-stat-bar">
+                        <div class="ver-stat-bar-fill tampered" id="tamperedBar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-header">
+            <h3>数据清洗</h3>
+        </div>
+        <div class="panel-body">
+            <div class="clean-tools">
+                <select class="filter-select" id="cleanDataType">
+                    <option value="all">全部数据</option>
+                    <option value="evidence">证据数据</option>
+                    <option value="transaction">交易数据</option>
+                </select>
+                <button class="btn btn-warning" onclick="cleanData()">执行数据清洗</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/js/analysis.js"></script>
+{% endblock %}
