@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: scf-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: scf_root_2024
+      MYSQL_DATABASE: scf_canal
+      MYSQL_USER: canal
+      MYSQL_PASSWORD: canal_2024
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password --log-bin=mysql-bin --binlog-format=ROW --server-id=1
+    networks:
+      - scf-network
+
+  canal-server:
+    image: canal/canal-server:v1.1.7
+    container_name: scf-canal-server
+    ports:
+      - "11111:11111"
+    environment:
+      - canal.auto.scan=false
+      - canal.destinations=scf
+      - canal.instance.master.address=mysql:3306
+      - canal.instance.dbUsername=canal
+      - canal.instance.dbPassword=canal_2024
+      - canal.instance.connectionCharset=UTF-8
+      - canal.instance.tsdb.enable=true
+    depends_on:
+      - mysql
+    volumes:
+      - canal_conf:/home/admin/canal-server/conf
+      - canal_logs:/home/admin/canal-server/logs
+    networks:
+      - scf-network
+
+  canal-admin:
+    image: canal/canal-admin:v1.1.7
+    container_name: scf-canal-admin
+    ports:
+      - "8089:8089"
+    environment:
+      - server.port=8089
+      - canal.adminUser=admin
+      - canal.adminPasswd=admin
+      - spring.datasource.address=mysql:3306
+      - spring.datasource.database=canal_manager
+      - spring.datasource.username=root
+      - spring.datasource.password=scf_root_2024
+    depends_on:
+      - mysql
+    networks:
+      - scf-network
+
+volumes:
+  mysql_data:
+  canal_conf:
+  canal_logs:
+
+networks:
+  scf-network:
+    driver: bridge

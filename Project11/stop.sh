@@ -1,0 +1,12 @@
+#!/bin/bash
+echo "Stopping all SCF services..."
+pkill -f "eureka-server-1.0.0.jar"
+pkill -f "gateway-server-1.0.0.jar"
+pkill -f "core-enterprise-service-1.0.0.jar"
+pkill -f "distributor-service-1.0.0.jar"
+pkill -f "logistics-service-1.0.0.jar"
+pkill -f "risk-control-service-1.0.0.jar"
+pkill -f "asset-confirmation-service-1.0.0.jar"
+pkill -f "canal-sync-service-1.0.0.jar"
+pkill -f "vue-cli-service serve"
+echo "All SCF services stopped."

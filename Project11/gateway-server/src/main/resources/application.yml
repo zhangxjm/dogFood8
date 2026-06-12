@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-server
+  cloud:
+    gateway:
+      routes:
+        - id: core-enterprise
+          uri: lb://core-enterprise-service
+          predicates:
+            - Path=/api/core/**
+          filters:
+            - StripPrefix=2
+        - id: distributor
+          uri: lb://distributor-service
+          predicates:
+            - Path=/api/distributor/**
+          filters:
+            - StripPrefix=2
+        - id: logistics
+          uri: lb://logistics-service
+          predicates:
+            - Path=/api/logistics/**
+          filters:
+            - StripPrefix=2
+        - id: risk-control
+          uri: lb://risk-control-service
+          predicates:
+            - Path=/api/risk/**
+          filters:
+            - StripPrefix=2
+        - id: asset-confirmation
+          uri: lb://asset-confirmation-service
+          predicates:
+            - Path=/api/asset/**
+          filters:
+            - StripPrefix=2
+        - id: canal-sync
+          uri: lb://canal-sync-service
+          predicates:
+            - Path=/api/canal/**
+          filters:
+            - StripPrefix=2
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+logging:
+  level:
+    com.scf.gateway: DEBUG
