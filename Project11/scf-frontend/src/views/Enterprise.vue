@@ -135,7 +135,7 @@ export default {
     },
     handleDelete(row) {
       this.$confirm('确认删除该企业?', '提示', { type: 'warning' }).then(() => {
-        request.post('/core/enterprise/save', { ...row, status: 'DELETED' }).then(() => {
+        request.delete('/core/enterprise/' + row.id).then(() => {
           this.$message.success('删除成功')
           this.fetchList()
         })

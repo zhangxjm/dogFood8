@@ -7,4 +7,8 @@ import java.util.List;
 
 public interface EnterpriseRepository extends JpaRepository<Enterprise, Long> {
     List<Enterprise> findByEnterpriseNameContaining(String enterpriseName);
+
+    List<Enterprise> findByStatusNot(String status);
+
+    List<Enterprise> findByEnterpriseNameContainingAndStatusNot(String enterpriseName, String status);
 }

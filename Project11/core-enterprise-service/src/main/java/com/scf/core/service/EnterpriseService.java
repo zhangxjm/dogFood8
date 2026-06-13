@@ -23,14 +23,25 @@ public class EnterpriseService {
     }
 
     public List<Enterprise> findAll() {
-        return enterpriseRepository.findAll();
+        return enterpriseRepository.findByStatusNot("DELETED");
     }
 
     public List<Enterprise> findByName(String enterpriseName) {
         if (enterpriseName == null || enterpriseName.trim().isEmpty()) {
-            return enterpriseRepository.findAll();
+            return enterpriseRepository.findByStatusNot("DELETED");
         }
-        return enterpriseRepository.findByEnterpriseNameContaining(enterpriseName.trim());
+        return enterpriseRepository.findByEnterpriseNameContainingAndStatusNot(enterpriseName.trim(), "DELETED");
+    }
+
+    public boolean delete(Long id) {
+        Optional<Enterprise> optional = enterpriseRepository.findById(id);
+        if (optional.isPresent()) {
+            Enterprise enterprise = optional.get();
+            enterprise.setStatus("DELETED");
+            enterpriseRepository.save(enterprise);
+            return true;
+        }
+        return false;
     }
 
     public Enterprise updateCreditRating(Long id, String rating) {
