@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - JWT_SECRET=edu-metaverse-secret-key-2024
+      - SIGNALING_PORT=3001
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    networks:
+      - edu-network
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - edu-network
+
+volumes:
+  redis-data:
+    driver: local
+
+networks:
+  edu-network:
+    driver: bridge
