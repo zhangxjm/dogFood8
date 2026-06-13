@@ -63,4 +63,8 @@ public class WarningService {
     public List<WarningRecord> findByEntityIdAndEntityType(Long entityId, String entityType) {
         return warningRecordRepository.findByEntityIdAndEntityType(entityId, entityType);
     }
+
+    public List<WarningRecord> findAll() {
+        return warningRecordRepository.findAll();
+    }
 }

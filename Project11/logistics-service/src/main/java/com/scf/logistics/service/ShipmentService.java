@@ -39,6 +39,10 @@ public class ShipmentService {
         return shipmentRepository.findByOrderId(orderId);
     }
 
+    public List<Shipment> findAll() {
+        return shipmentRepository.findAll();
+    }
+
     public Shipment updateStatus(Long id, String status) {
         Optional<Shipment> optional = shipmentRepository.findById(id);
         if (optional.isPresent()) {

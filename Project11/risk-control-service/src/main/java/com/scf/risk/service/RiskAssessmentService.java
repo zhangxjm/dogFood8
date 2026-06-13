@@ -91,6 +91,17 @@ public class RiskAssessmentService {
         return riskAssessmentRepository.findByAssessmentType(assessmentType);
     }
 
+    public RiskAssessment save(RiskAssessment assessment) {
+        if (assessment.getCreateTime() == null) {
+            assessment.setCreateTime(LocalDateTime.now());
+        }
+        assessment.setUpdateTime(LocalDateTime.now());
+        if (assessment.getAssessmentNo() == null) {
+            assessment.setAssessmentNo("RA" + System.currentTimeMillis());
+        }
+        return riskAssessmentRepository.save(assessment);
+    }
+
     private String determineRiskLevel(BigDecimal creditScore) {
         double score = creditScore.doubleValue();
         if (score > 80) {

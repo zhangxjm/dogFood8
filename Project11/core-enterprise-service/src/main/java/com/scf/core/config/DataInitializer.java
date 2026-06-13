@@ -42,56 +42,61 @@ public class DataInitializer implements CommandLineRunner {
         Enterprise huawei = new Enterprise();
         huawei.setEnterpriseName("华为技术有限公司");
         huawei.setUnifiedSocialCode("9144030071526726XG");
+        huawei.setCreditCode("9144030071526726XG");
         huawei.setLegalPerson("任正非");
         huawei.setContactPhone("0755-28780808");
         huawei.setAddress("深圳市龙岗区坂田华为基地");
         huawei.setCreditRating("AAA");
         huawei.setEnterpriseType("CORE");
-        huawei.setStatus(1);
+        huawei.setStatus("ACTIVE");
         enterpriseRepository.save(huawei);
 
         Enterprise zte = new Enterprise();
         zte.setEnterpriseName("中兴通讯股份有限公司");
         zte.setUnifiedSocialCode("9144030027939873XH");
+        zte.setCreditCode("9144030027939873XH");
         zte.setLegalPerson("李自学");
         zte.setContactPhone("0755-26770000");
         zte.setAddress("深圳市南山区高新技术产业园");
         zte.setCreditRating("AA");
         zte.setEnterpriseType("CORE");
-        zte.setStatus(1);
+        zte.setStatus("ACTIVE");
         enterpriseRepository.save(zte);
 
         Enterprise dist1 = new Enterprise();
         dist1.setEnterpriseName("深圳芯海科技有限公司");
         dist1.setUnifiedSocialCode("91440300693982127K");
+        dist1.setCreditCode("91440300693982127K");
         dist1.setLegalPerson("张伟");
         dist1.setContactPhone("0755-86001111");
         dist1.setAddress("深圳市南山区科技园");
         dist1.setCreditRating("A");
         dist1.setEnterpriseType("DISTRIBUTOR");
-        dist1.setStatus(1);
+        dist1.setStatus("ACTIVE");
         enterpriseRepository.save(dist1);
 
         Enterprise dist2 = new Enterprise();
         dist2.setEnterpriseName("上海微电子分销有限公司");
         dist2.setUnifiedSocialCode("91310000754321098M");
+        dist2.setCreditCode("91310000754321098M");
         dist2.setLegalPerson("李明");
         dist2.setContactPhone("021-54002222");
         dist2.setAddress("上海市浦东新区张江高科");
         dist2.setCreditRating("BBB");
         dist2.setEnterpriseType("DISTRIBUTOR");
-        dist2.setStatus(1);
+        dist2.setStatus("ACTIVE");
         enterpriseRepository.save(dist2);
 
         Enterprise logistics = new Enterprise();
         logistics.setEnterpriseName("顺丰供应链管理有限公司");
         logistics.setUnifiedSocialCode("91440300589234567P");
+        logistics.setCreditCode("91440300589234567P");
         logistics.setLegalPerson("王卫");
         logistics.setContactPhone("0755-36663333");
         logistics.setAddress("深圳市宝安区机场物流园");
         logistics.setCreditRating("A");
         logistics.setEnterpriseType("LOGISTICS");
-        logistics.setStatus(1);
+        logistics.setStatus("ACTIVE");
         enterpriseRepository.save(logistics);
 
         Receivable r1 = new Receivable();

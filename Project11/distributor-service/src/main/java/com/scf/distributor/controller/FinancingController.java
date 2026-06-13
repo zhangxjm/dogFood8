@@ -34,9 +34,24 @@ public class FinancingController {
         return Result.ok(financingService.findByDistributorId(distributorId));
     }
 
+    @GetMapping("/list")
+    public Result<List<FinancingApplication>> list() {
+        return Result.ok(financingService.findAll());
+    }
+
     @PutMapping("/approve/{id}")
-    public Result<FinancingApplication> approve(@PathVariable Long id, @RequestParam BigDecimal riskScore) {
+    public Result<FinancingApplication> approve(@PathVariable Long id, @RequestParam(required = false) BigDecimal riskScore) {
+        if (riskScore == null) riskScore = BigDecimal.ZERO;
         FinancingApplication app = financingService.approve(id, riskScore);
+        if (app != null) {
+            return Result.ok(app);
+        }
+        return Result.fail("融资申请不存在");
+    }
+
+    @PutMapping("/{id}/approve")
+    public Result<FinancingApplication> approveById(@PathVariable Long id) {
+        FinancingApplication app = financingService.approve(id, BigDecimal.ZERO);
         if (app != null) {
             return Result.ok(app);
         }
@@ -45,6 +60,15 @@ public class FinancingController {
 
     @PutMapping("/reject/{id}")
     public Result<FinancingApplication> reject(@PathVariable Long id) {
+        FinancingApplication app = financingService.reject(id);
+        if (app != null) {
+            return Result.ok(app);
+        }
+        return Result.fail("融资申请不存在");
+    }
+
+    @PutMapping("/{id}/reject")
+    public Result<FinancingApplication> rejectById(@PathVariable Long id) {
         FinancingApplication app = financingService.reject(id);
         if (app != null) {
             return Result.ok(app);

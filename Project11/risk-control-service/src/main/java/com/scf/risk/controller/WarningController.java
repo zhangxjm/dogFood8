@@ -23,13 +23,30 @@ public class WarningController {
     }
 
     @PutMapping("/resolve/{id}")
-    public Result<WarningRecord> resolveWarning(@PathVariable Long id, @RequestBody Map<String, Object> params) {
-        Long resolverId = Long.valueOf(params.get("resolverId").toString());
+    public Result<WarningRecord> resolveWarning(@PathVariable Long id, @RequestBody(required = false) Map<String, Object> params) {
+        Long resolverId = 1L;
+        if (params != null && params.get("resolverId") != null) {
+            resolverId = Long.valueOf(params.get("resolverId").toString());
+        }
         WarningRecord record = warningService.resolveWarning(id, resolverId);
         if (record != null) {
             return Result.ok(record);
         }
         return Result.fail("预警记录不存在");
+    }
+
+    @PutMapping("/{id}/resolve")
+    public Result<WarningRecord> resolveWarningById(@PathVariable Long id) {
+        WarningRecord record = warningService.resolveWarning(id, 1L);
+        if (record != null) {
+            return Result.ok(record);
+        }
+        return Result.fail("预警记录不存在");
+    }
+
+    @GetMapping("/list")
+    public Result<List<WarningRecord>> list() {
+        return Result.ok(warningService.findAll());
     }
 
     @GetMapping("/active")

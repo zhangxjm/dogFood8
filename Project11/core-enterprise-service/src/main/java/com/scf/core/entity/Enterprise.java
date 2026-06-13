@@ -27,6 +27,9 @@ public class Enterprise {
     @Column(name = "unified_social_code")
     private String unifiedSocialCode;
 
+    @Column(name = "credit_code")
+    private String creditCode;
+
     @Column(name = "legal_person")
     private String legalPerson;
 
@@ -41,7 +44,7 @@ public class Enterprise {
     @Column(name = "enterprise_type")
     private String enterpriseType;
 
-    private Integer status;
+    private String status;
 
     @Column(name = "create_time")
     private LocalDateTime createTime;

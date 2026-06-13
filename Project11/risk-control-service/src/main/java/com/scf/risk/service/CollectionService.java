@@ -28,6 +28,14 @@ public class CollectionService {
         return collectionRecordRepository.findByCollectionStatus(status);
     }
 
+    public List<CollectionRecord> findAll() {
+        return collectionRecordRepository.findAll();
+    }
+
+    public java.util.Optional<CollectionRecord> findById(Long id) {
+        return collectionRecordRepository.findById(id);
+    }
+
     public CollectionRecord executeCollection(Long id) {
         CollectionRecord record = collectionRecordRepository.findById(id).orElse(null);
         if (record != null) {

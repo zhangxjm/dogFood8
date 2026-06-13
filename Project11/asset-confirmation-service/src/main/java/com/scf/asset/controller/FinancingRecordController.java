@@ -36,6 +36,11 @@ public class FinancingRecordController {
         return Result.ok(financingRecordService.findByFinancingStatus(status));
     }
 
+    @GetMapping("/list")
+    public Result<List<FinancingRecord>> list() {
+        return Result.ok(financingRecordService.findAll());
+    }
+
     @PutMapping("/disburse/{id}")
     public Result<FinancingRecord> disburse(@PathVariable Long id) {
         FinancingRecord record = financingRecordService.disburse(id);

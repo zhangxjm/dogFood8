@@ -26,6 +26,10 @@ public class ReceivableService {
         return receivableRepository.findByEnterpriseId(enterpriseId);
     }
 
+    public List<Receivable> findAll() {
+        return receivableRepository.findAll();
+    }
+
     public Receivable confirmReceivable(Long id) {
         Optional<Receivable> optional = receivableRepository.findById(id);
         if (optional.isPresent()) {

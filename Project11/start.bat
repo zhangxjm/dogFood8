@@ -6,67 +6,71 @@ echo  Supply Chain Finance System - Startup
 echo ============================================
 echo.
 
-set JAVA_HOME_CHECK=0
 where java >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-    set JAVA_HOME_CHECK=1
-    echo [OK] Java found
-) else (
-    echo [ERROR] Java not found. Please install JDK 1.8+
+if %ERRORLEVEL% NEQ 0 (
+    echo [ERROR] Java not found. Please install JDK 17+
     goto :eof
 )
+echo [OK] Java found
 
 where mvn >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-    echo [OK] Maven found
-) else (
+if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Maven not found. Please install Maven 3.6+
     goto :eof
 )
+echo [OK] Maven found
 
 echo.
-echo [Step 1/6] Creating data directories...
+echo [Step 1/5] Creating data directories...
 if not exist "data" mkdir data
+if not exist "data\temp" mkdir data\temp
 echo [OK] Data directory ready
 
 echo.
-echo [Step 2/6] Building all modules...
+echo [Step 2/5] Building all modules...
 call mvn clean package -DskipTests -q
 if %ERRORLEVEL% NEQ 0 (
-    echo [ERROR] Maven build failed!
-    goto :eof
+    echo [WARN] Maven clean failed (jars may be locked), trying package only...
+    call mvn package -DskipTests -q
+    if %ERRORLEVEL% NEQ 0 (
+        echo [ERROR] Maven build failed!
+        goto :eof
+    )
 )
 echo [OK] Build successful
 
 echo.
-echo [Step 3/6] Starting Eureka Server (port 8761)...
-start "SCF-Eureka" java -jar eureka-server/target/eureka-server-1.0.0.jar
-echo [OK] Eureka starting...
-timeout /t 15 /nobreak >nul
+echo [Step 3/5] Killing existing Java processes (keeping IDE)...
+powershell -ExecutionPolicy Bypass -Command "Get-Process java -ErrorAction SilentlyContinue | Where-Object { $_.Id -ne $pid } | ForEach-Object { $w = Get-WmiObject Win32_Process -Filter ('ProcessId=' + $_.Id) -ErrorAction SilentlyContinue; if (-not ($w -and $w.CommandLine -like '*redhat.java*')) { Stop-Process -Id $_.Id -Force } }"
+timeout /t 3 /nobreak >nul
 
 echo.
-echo [Step 4/6] Starting Gateway Server (port 8080)...
-start "SCF-Gateway" java -jar gateway-server/target/gateway-server-1.0.0.jar
-echo [OK] Gateway starting...
-timeout /t 10 /nobreak >nul
+echo [Step 4/5] Starting all backend services via PowerShell...
+powershell -ExecutionPolicy Bypass -Command ^
+  "$dataDir = (Resolve-Path 'data').Path;" ^
+  "$tempDir = $dataDir + '\temp';" ^
+  "$services = @(" ^
+    "@{Jar='eureka-server\target\eureka-server-1.0.0.jar'; Port=8761; Name='Eureka'; Wait=18}," ^
+    "@{Jar='gateway-server\target\gateway-server-1.0.0.jar'; Port=8080; Name='Gateway'; Wait=12}," ^
+    "@{Jar='core-enterprise-service\target\core-enterprise-service-1.0.0.jar'; Port=8081; Name='Core'; Wait=12}," ^
+    "@{Jar='distributor-service\target\distributor-service-1.0.0.jar'; Port=8082; Name='Distributor'; Wait=12}," ^
+    "@{Jar='logistics-service\target\logistics-service-1.0.0.jar'; Port=8083; Name='Logistics'; Wait=12}," ^
+    "@{Jar='risk-control-service\target\risk-control-service-1.0.0.jar'; Port=8084; Name='Risk'; Wait=12}," ^
+    "@{Jar='asset-confirmation-service\target\asset-confirmation-service-1.0.0.jar'; Port=8085; Name='Asset'; Wait=12}," ^
+    "@{Jar='canal-sync-service\target\canal-sync-service-1.0.0.jar'; Port=8086; Name='Canal'; Wait=12}" ^
+  ");" ^
+  "foreach ($s in $services) {" ^
+    "$out = $dataDir + '\svc_' + $s.Name + '_' + $s.Port + '.log';" ^
+    "$err = $dataDir + '\svc_' + $s.Name + '_' + $s.Port + '_err.log';" ^
+    "Start-Process -FilePath 'java' -ArgumentList ('-Djava.io.tmpdir=' + $tempDir), '-jar', $s.Jar -RedirectStandardOutput $out -RedirectStandardError $err -WindowStyle Hidden;" ^
+    "Write-Host ('  Started ' + $s.Name + ' port=' + $s.Port);" ^
+    "Start-Sleep -Seconds $s.Wait" ^
+  "}" ^
+  "Write-Host 'All 8 backend services started'"
+echo [OK] Backend services started
 
 echo.
-echo [Step 5/6] Starting backend microservices...
-start "SCF-CoreEnterprise" java -jar core-enterprise-service/target/core-enterprise-service-1.0.0.jar
-timeout /t 5 /nobreak >nul
-start "SCF-Distributor" java -jar distributor-service/target/distributor-service-1.0.0.jar
-timeout /t 5 /nobreak >nul
-start "SCF-Logistics" java -jar logistics-service/target/logistics-service-1.0.0.jar
-timeout /t 5 /nobreak >nul
-start "SCF-RiskControl" java -jar risk-control-service/target/risk-control-service-1.0.0.jar
-timeout /t 5 /nobreak >nul
-start "SCF-AssetConfirmation" java -jar asset-confirmation-service/target/asset-confirmation-service-1.0.0.jar
-timeout /t 5 /nobreak >nul
-start "SCF-CanalSync" java -jar canal-sync-service/target/canal-sync-service-1.0.0.jar
-echo [OK] All microservices starting...
-
-echo.
-echo [Step 6/6] Starting Frontend (port 3000)...
+echo [Step 5/5] Starting Frontend (port 3000)...
 cd scf-frontend
 if not exist "node_modules" (
     echo [INFO] Installing npm dependencies...
@@ -91,18 +95,22 @@ echo  Risk Control:   http://localhost:8084
 echo  Asset Confirm:  http://localhost:8085
 echo  Canal Sync:     http://localhost:8086
 echo.
+echo  Backend logs:   data\svc_*.log
+echo.
 echo  Default Login: admin / admin123
 echo ============================================
 
-timeout /t 30 /nobreak >nul
 echo.
-echo [INFO] Checking service health...
-curl -s http://localhost:8761 >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-    echo [OK] Eureka is running
-) else (
-    echo [WARN] Eureka may still be starting...
-)
+echo [INFO] Waiting 30 seconds for services to initialize...
+timeout /t 30 /nobreak >nul
+
+echo.
+echo [INFO] Checking service ports...
+powershell -ExecutionPolicy Bypass -Command ^
+  "@(8761,8080,8081,8082,8083,8084,8085,8086) | ForEach-Object {" ^
+    "try { $t = New-Object System.Net.Sockets.TcpClient; $t.Connect('127.0.0.1', $_); $t.Close(); Write-Host ('  Port ' + $_ + ': OK') }" ^
+    "catch { Write-Host ('  Port ' + $_ + ': NOT READY (may need more time)') }" ^
+  "}"
 
 echo.
 echo [DONE] Startup process completed.

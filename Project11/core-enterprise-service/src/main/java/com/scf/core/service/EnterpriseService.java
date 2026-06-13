@@ -26,6 +26,13 @@ public class EnterpriseService {
         return enterpriseRepository.findAll();
     }
 
+    public List<Enterprise> findByName(String enterpriseName) {
+        if (enterpriseName == null || enterpriseName.trim().isEmpty()) {
+            return enterpriseRepository.findAll();
+        }
+        return enterpriseRepository.findByEnterpriseNameContaining(enterpriseName.trim());
+    }
+
     public Enterprise updateCreditRating(Long id, String rating) {
         Optional<Enterprise> optional = enterpriseRepository.findById(id);
         if (optional.isPresent()) {

@@ -40,6 +40,10 @@ public class FinancingService {
         return financingApplicationRepository.findByDistributorId(distributorId);
     }
 
+    public List<FinancingApplication> findAll() {
+        return financingApplicationRepository.findAll();
+    }
+
     public FinancingApplication approve(Long id, BigDecimal riskScore) {
         Optional<FinancingApplication> optional = financingApplicationRepository.findById(id);
         if (optional.isPresent()) {

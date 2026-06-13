@@ -57,8 +57,26 @@ public class AssetRightController {
         return Result.ok(assetRight);
     }
 
+    @PutMapping("/{id}/confirm")
+    public Result<AssetRight> confirmById(@PathVariable Long id) {
+        AssetRight assetRight = assetRightService.confirmRight(id);
+        if (assetRight == null) {
+            return Result.fail("资产确权不存在");
+        }
+        return Result.ok(assetRight);
+    }
+
     @PostMapping("/pledge/{id}")
     public Result<AssetRight> pledge(@PathVariable Long id, @RequestBody PledgeRecord pledge) {
+        AssetRight assetRight = assetRightService.pledge(id, pledge);
+        if (assetRight == null) {
+            return Result.fail("资产确权不存在");
+        }
+        return Result.ok(assetRight);
+    }
+
+    @PostMapping("/{id}/pledge")
+    public Result<AssetRight> pledgeById(@PathVariable Long id, @RequestBody PledgeRecord pledge) {
         AssetRight assetRight = assetRightService.pledge(id, pledge);
         if (assetRight == null) {
             return Result.fail("资产确权不存在");
@@ -75,8 +93,26 @@ public class AssetRightController {
         return Result.ok(assetRight);
     }
 
+    @PostMapping("/{id}/financing")
+    public Result<AssetRight> financingById(@PathVariable Long id, @RequestBody FinancingRecord record) {
+        AssetRight assetRight = assetRightService.financing(id, record);
+        if (assetRight == null) {
+            return Result.fail("资产确权不存在");
+        }
+        return Result.ok(assetRight);
+    }
+
     @PutMapping("/release/{id}")
     public Result<AssetRight> release(@PathVariable Long id) {
+        AssetRight assetRight = assetRightService.release(id);
+        if (assetRight == null) {
+            return Result.fail("资产确权不存在");
+        }
+        return Result.ok(assetRight);
+    }
+
+    @PutMapping("/{id}/release")
+    public Result<AssetRight> releaseById(@PathVariable Long id) {
         AssetRight assetRight = assetRightService.release(id);
         if (assetRight == null) {
             return Result.fail("资产确权不存在");

@@ -32,6 +32,10 @@ public class FinancingRecordService {
         return financingRecordRepository.findByFinancingStatus(financingStatus);
     }
 
+    public List<FinancingRecord> findAll() {
+        return financingRecordRepository.findAll();
+    }
+
     public FinancingRecord disburse(Long id) {
         Optional<FinancingRecord> optional = financingRecordRepository.findById(id);
         if (optional.isPresent()) {

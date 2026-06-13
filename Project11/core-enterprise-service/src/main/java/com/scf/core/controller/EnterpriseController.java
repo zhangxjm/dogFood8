@@ -33,8 +33,8 @@ public class EnterpriseController {
     }
 
     @GetMapping("/list")
-    public Result<List<Enterprise>> findAll() {
-        return Result.ok(enterpriseService.findAll());
+    public Result<List<Enterprise>> findAll(@RequestParam(required = false) String enterpriseName) {
+        return Result.ok(enterpriseService.findByName(enterpriseName));
     }
 
     @PutMapping("/credit-rating")

@@ -29,4 +29,9 @@ public class DataMonitorController {
     public Result<List<DataMonitor>> getAllMonitors() {
         return Result.ok(dataMonitorService.getAllMonitors());
     }
+
+    @GetMapping("/list")
+    public Result<List<DataMonitor>> list() {
+        return Result.ok(dataMonitorService.getAllMonitors());
+    }
 }

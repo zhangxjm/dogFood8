@@ -29,6 +29,10 @@ public class OrderService {
         return orderRepository.findByDistributorId(distributorId);
     }
 
+    public List<Order> findAll() {
+        return orderRepository.findAll();
+    }
+
     public Order updateStatus(Long id, String status) {
         Optional<Order> optional = orderRepository.findById(id);
         if (optional.isPresent()) {

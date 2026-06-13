@@ -32,8 +32,25 @@ public class OrderController {
         return Result.ok(orderService.findByDistributorId(distributorId));
     }
 
+    @GetMapping("/list")
+    public Result<List<Order>> list(@RequestParam(required = false) Long distributorId) {
+        if (distributorId != null) {
+            return Result.ok(orderService.findByDistributorId(distributorId));
+        }
+        return Result.ok(orderService.findAll());
+    }
+
     @PutMapping("/status")
     public Result<Order> updateStatus(@RequestParam Long id, @RequestParam String status) {
+        Order order = orderService.updateStatus(id, status);
+        if (order != null) {
+            return Result.ok(order);
+        }
+        return Result.fail("订单不存在");
+    }
+
+    @PutMapping("/{id}/status")
+    public Result<Order> updateOrderStatus(@PathVariable Long id, @RequestParam String status) {
         Order order = orderService.updateStatus(id, status);
         if (order != null) {
             return Result.ok(order);

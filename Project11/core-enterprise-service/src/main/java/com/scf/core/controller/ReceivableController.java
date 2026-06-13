@@ -36,6 +36,11 @@ public class ReceivableController {
         return Result.ok(receivableService.findByEnterpriseId(enterpriseId));
     }
 
+    @GetMapping("/list")
+    public Result<List<Receivable>> findAll() {
+        return Result.ok(receivableService.findAll());
+    }
+
     @PutMapping("/confirm/{id}")
     public Result<Receivable> confirmReceivable(@PathVariable Long id) {
         Receivable receivable = receivableService.confirmReceivable(id);

@@ -36,6 +36,20 @@ public class ShipmentController {
         return Result.ok(shipmentService.findByOrderId(orderId));
     }
 
+    @GetMapping("/list")
+    public Result<List<Shipment>> list() {
+        return Result.ok(shipmentService.findAll());
+    }
+
+    @GetMapping("/{id}/track")
+    public Result<List<com.scf.logistics.entity.LogisticsTrack>> getTrack(@PathVariable Long id) {
+        List<com.scf.logistics.entity.LogisticsTrack> tracks = trackService.findByShipmentId(id);
+        return Result.ok(tracks);
+    }
+
+    @Autowired
+    private com.scf.logistics.service.LogisticsTrackService trackService;
+
     @PutMapping("/status")
     public Result<Shipment> updateStatus(@RequestParam Long id, @RequestParam String status) {
         Shipment shipment = shipmentService.updateStatus(id, status);
