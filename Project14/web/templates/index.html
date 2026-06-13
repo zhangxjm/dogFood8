@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工业数字孪生机床运维系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">🏭</div>
+                <h2>数字孪生</h2>
+                <p>机床运维系统</p>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">系统总览</span>
+                </li>
+                <li class="nav-item" data-page="machines">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-text">机床管理</span>
+                </li>
+                <li class="nav-item" data-page="twin">
+                    <span class="nav-icon">🔄</span>
+                    <span class="nav-text">数字孪生</span>
+                </li>
+                <li class="nav-item" data-page="maintenance">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-text">预测性维护</span>
+                </li>
+                <li class="nav-item" data-page="optimization">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">工艺优化</span>
+                </li>
+                <li class="nav-item" data-page="diagnosis">
+                    <span class="nav-icon">🔍</span>
+                    <span class="nav-text">故障诊断</span>
+                </li>
+                <li class="nav-item" data-page="alerts">
+                    <span class="nav-icon">🔔</span>
+                    <span class="nav-text">告警中心</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <span>系统运行中</span>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">系统总览</h1>
+                <div class="top-bar-right">
+                    <span id="current-time" class="time-display"></span>
+                    <span id="ws-status" class="ws-status disconnected">未连接</span>
+                </div>
+            </header>
+
+            <div id="page-content">
+                <!-- Dashboard -->
+                <div id="page-dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e3f2fd;">🏭</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="machine-count">0</span>
+                                <span class="stat-label">机床总数</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e8f5e9;">✅</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="running-count">0</span>
+                                <span class="stat-label">运行中</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #fff3e0;">⚠️</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="warning-count">0</span>
+                                <span class="stat-label">告警中</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ffebee;">❌</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="error-count">0</span>
+                                <span class="stat-label">故障中</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>机床状态概览</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="machine-overview" class="machine-overview"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>未读告警</h3>
+                                <span class="badge" id="alert-badge">0</span>
+                            </div>
+                            <div class="card-body">
+                                <div id="recent-alerts" class="alert-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Machines -->
+                <div id="page-machines" class="page">
+                    <div id="machine-list" class="machine-grid"></div>
+                    <div id="machine-detail" class="machine-detail" style="display:none;">
+                        <button class="btn-back" onclick="showMachineList()">← 返回列表</button>
+                        <div class="detail-header">
+                            <h2 id="detail-name"></h2>
+                            <span id="detail-status" class="status-tag"></span>
+                        </div>
+                        <div class="detail-info" id="detail-info"></div>
+                        <div class="detail-tabs">
+                            <button class="tab-btn active" data-tab="params">运行参数</button>
+                            <button class="tab-btn" data-tab="tools">刀具损耗</button>
+                            <button class="tab-btn" data-tab="precision">加工精度</button>
+                        </div>
+                        <div id="tab-params" class="tab-content active">
+                            <div class="params-grid" id="realtime-params"></div>
+                            <div class="chart-container">
+                                <canvas id="params-chart"></canvas>
+                            </div>
+                        </div>
+                        <div id="tab-tools" class="tab-content">
+                            <div id="tool-wear-list" class="tool-list"></div>
+                        </div>
+                        <div id="tab-precision" class="tab-content">
+                            <div id="precision-list" class="precision-list"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Digital Twin -->
+                <div id="page-twin" class="page">
+                    <div class="twin-controls">
+                        <select id="twin-machine-select" class="select-input">
+                            <option value="">选择机床</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadTwinState()">加载孪生模型</button>
+                        <button class="btn btn-warning" onclick="simulateFault('overheat')">模拟过热</button>
+                        <button class="btn btn-warning" onclick="simulateFault('vibration')">模拟振动</button>
+                        <button class="btn btn-warning" onclick="simulateFault('overload')">模拟过载</button>
+                    </div>
+                    <div class="twin-grid">
+                        <div class="card">
+                            <div class="card-header"><h3>健康评分</h3></div>
+                            <div class="card-body twin-health">
+                                <div class="health-gauge">
+                                    <svg viewBox="0 0 200 200" class="gauge-svg">
+                                        <circle cx="100" cy="100" r="80" class="gauge-bg"/>
+                                        <circle cx="100" cy="100" r="80" class="gauge-fill" id="health-gauge-fill"/>
+                                        <text x="100" y="95" text-anchor="middle" class="gauge-value" id="health-value">--</text>
+                                        <text x="100" y="120" text-anchor="middle" class="gauge-label">健康评分</text>
+                                    </svg>
+                                </div>
+                                <div class="twin-status-row">
+                                    <span>模型状态：</span>
+                                    <span id="twin-status" class="status-tag">--</span>
+                                </div>
+                                <div class="twin-status-row">
+                                    <span>预测剩余寿命：</span>
+                                    <span id="twin-life">--</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3>模拟运行参数</h3></div>
+                            <div class="card-body">
+                                <div class="sim-params" id="sim-params">
+                                    <div class="sim-param-item">
+                                        <span class="sim-param-label">主轴转速</span>
+                                        <span class="sim-param-value" id="sim-spindle">--</span>
+                                    </div>
+                                    <div class="sim-param-item">
+                                        <span class="sim-param-label">温度</span>
+                                        <span class="sim-param-value" id="sim-temp">--</span>
+                                    </div>
+                                    <div class="sim-param-item">
+                                        <span class="sim-param-label">振动</span>
+                                        <span class="sim-param-value" id="sim-vib">--</span>
+                                    </div>
+                                    <div class="sim-param-item">
+                                        <span class="sim-param-label">功率</span>
+                                        <span class="sim-param-value" id="sim-power">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" style="margin-top:16px;">
+                        <div class="card-header"><h3>孪生模型历史</h3></div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <canvas id="twin-history-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Predictive Maintenance -->
+                <div id="page-maintenance" class="page">
+                    <div class="twin-controls">
+                        <select id="maint-machine-select" class="select-input">
+                            <option value="">选择机床</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadPredictions()">查询预测结果</button>
+                    </div>
+                    <div id="prediction-list" class="prediction-grid"></div>
+                </div>
+
+                <!-- Process Optimization -->
+                <div id="page-optimization" class="page">
+                    <div class="twin-controls">
+                        <select id="opt-machine-select" class="select-input">
+                            <option value="">选择机床</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadOptimizations()">查询优化建议</button>
+                    </div>
+                    <div id="optimization-list" class="optimization-grid"></div>
+                </div>
+
+                <!-- Fault Diagnosis -->
+                <div id="page-diagnosis" class="page">
+                    <div class="twin-controls">
+                        <select id="diag-machine-select" class="select-input">
+                            <option value="">选择机床</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="loadDiagnoses()">查询诊断记录</button>
+                        <button class="btn btn-danger" onclick="loadActiveFaults()">查看活跃故障</button>
+                    </div>
+                    <div id="diagnosis-list" class="diagnosis-grid"></div>
+                </div>
+
+                <!-- Alerts -->
+                <div id="page-alerts" class="page">
+                    <div class="alerts-header">
+                        <h3>系统告警</h3>
+                        <button class="btn btn-secondary" onclick="loadAlerts()">刷新</button>
+                    </div>
+                    <div id="alerts-list" class="alerts-full-list"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
