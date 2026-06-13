@@ -18,13 +18,25 @@ interface AppState {
   setToken: (token: string | null) => void;
   logout: () => void;
   initAuth: () => void;
+  updateUser: (patch: Partial<User>) => void;
 }
 
-export const useAuthStore = create<AppState>((set) => ({
+export const useAuthStore = create<AppState>((set, get) => ({
   user: null,
   token: null,
-  setUser: (user) => set({ user }),
-  setToken: (token) => set({ token }),
+  setUser: (user) => {
+    if (typeof localStorage !== "undefined" && user) {
+      localStorage.setItem("user", JSON.stringify(user));
+    }
+    set({ user });
+  },
+  setToken: (token) => {
+    if (typeof localStorage !== "undefined") {
+      if (token) localStorage.setItem("token", token);
+      else localStorage.removeItem("token");
+    }
+    set({ token });
+  },
   logout: () => {
     if (typeof document !== "undefined") {
       document.cookie = "token=;path=/;max-age=0";
@@ -42,6 +54,15 @@ export const useAuthStore = create<AppState>((set) => ({
         set({ token, user: JSON.parse(userStr) });
       } catch {}
     }
+  },
+  updateUser: (patch) => {
+    const current = get().user;
+    if (!current) return;
+    const updated = { ...current, ...patch };
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem("user", JSON.stringify(updated));
+    }
+    set({ user: updated });
   }
 }));
 

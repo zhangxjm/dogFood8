@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { User, Settings, LogOut, BookOpen, Clock, Award, TrendingUp, Download, Monitor, Mic, Video, Bell, Moon, Sun } from "lucide-react";
 
 export default function ProfilePage() {
-  const { user, logout } = useAuthStore();
+  const { user, logout, updateUser } = useAuthStore();
   const router = useRouter();
   const [records, setRecords] = useState<any[]>([]);
   const [overview, setOverview] = useState<any>(null);
@@ -16,6 +16,9 @@ export default function ProfilePage() {
   const [darkMode, setDarkMode] = useState(true);
   const [notifications, setNotifications] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [saveMsg, setSaveMsg] = useState("");
+  const [formName, setFormName] = useState("");
 
   useEffect(() => {
     loadData();
@@ -30,6 +33,33 @@ export default function ProfilePage() {
     setRecords(rRes.records || []);
     setOverview(oRes.overview);
     setLoading(false);
+  };
+
+  useEffect(() => {
+    if (user?.name) setFormName(user.name);
+  }, [user?.name]);
+
+  const handleSave = async () => {
+    if (!formName.trim()) {
+      setSaveMsg("姓名不能为空");
+      return;
+    }
+    setSaving(true);
+    setSaveMsg("");
+    try {
+      const res = await apiFetch("/api/user/profile", {
+        method: "PUT",
+        body: JSON.stringify({ name: formName.trim() })
+      });
+      if (res.error) throw new Error(res.error);
+      if (res.user) updateUser({ name: res.user.name });
+      setSaveMsg("保存成功");
+      setTimeout(() => setSaveMsg(""), 3000);
+    } catch (e: any) {
+      setSaveMsg(e.message || "保存失败");
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleLogout = () => {
@@ -129,7 +159,7 @@ export default function ProfilePage() {
             <div className="grid grid-cols-2 gap-6">
               <div>
                 <label className="text-sm text-slate-400 block mb-2">姓名</label>
-                <input defaultValue={user.name} className="input-field" />
+                <input value={formName} onChange={e => setFormName(e.target.value)} className="input-field" />
               </div>
               <div>
                 <label className="text-sm text-slate-400 block mb-2">邮箱</label>
@@ -148,9 +178,14 @@ export default function ProfilePage() {
                 <textarea rows={4} defaultValue={`${roleLabel}用户，热爱学习与探索元宇宙世界。`} className="input-field" />
               </div>
             </div>
-            <div className="flex justify-end gap-3 mt-8">
-              <button className="btn-secondary">取消</button>
-              <button className="btn-primary">保存更改</button>
+            <div className="flex items-center justify-end gap-3 mt-8">
+              {saveMsg && (
+                <span className={`text-sm ${saveMsg.includes("成功") ? "text-aurora" : "text-red-400"}`}>{saveMsg}</span>
+              )}
+              <button onClick={() => setFormName(user?.name || "")} className="btn-secondary">取消</button>
+              <button onClick={handleSave} disabled={saving} className="btn-primary disabled:opacity-50">
+                {saving ? "保存中..." : "保存更改"}
+              </button>
             </div>
           </motion.div>
         )}

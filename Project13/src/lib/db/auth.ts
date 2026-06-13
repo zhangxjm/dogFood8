@@ -47,6 +47,16 @@ export async function getUserByToken(token: string): Promise<User | null> {
   } catch { return null; }
 }
 
+export async function updateUser(userId: number, updates: Partial<{ name: string; avatar: string }>): Promise<User> {
+  const db = getDB();
+  const idx = db.users.findIndex((u: any) => u.id === userId);
+  if (idx === -1) throw new Error("用户不存在");
+  if (updates.name !== undefined) db.users[idx].name = updates.name;
+  if (updates.avatar !== undefined) db.users[idx].avatar = updates.avatar;
+  saveDB();
+  return sanitizeUser(db.users[idx]);
+}
+
 function sanitizeUser(row: any): User {
   const { password_hash, ...rest } = row;
   return rest as User;
