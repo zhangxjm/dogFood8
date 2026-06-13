@@ -479,7 +479,7 @@ func RegisterRoutes(mux *http.ServeMux, h *Handler) {
 					corsHandler(h.GetTwinHistory)
 					return
 				}
-				if len(parts) == 3 && parts[1] == "simulate-fault" && method == "POST" {
+				if len(parts) == 2 && parts[1] == "simulate-fault" && method == "POST" {
 					r.SetPathValue("id", machineID)
 					corsHandler(h.SimulateFault)
 					return
