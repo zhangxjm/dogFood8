@@ -10,7 +10,7 @@ COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN go build -a -installsuffix cgo -ldflags="-s -w -extldflags '-static'" -tags "netgo,osusergo" -o relic-server .
+RUN go build -a -installsuffix cgo -ldflags="-s -w" -o relic-server .
 
 FROM debian:bookworm-slim
 
@@ -23,6 +23,6 @@ COPY --from=builder /app/wasm ./wasm
 
 RUN mkdir -p /app/data /app/uploads /app/templates
 
-EXPOSE 8099
+EXPOSE 8080
 
 CMD ["./relic-server"]

@@ -126,7 +126,7 @@ func ListRelics(c *fiber.Ctx) error {
 
 func CreateRelic(c *fiber.Ctx) error {
 	var req models.Relic
-	if err := c.BodyParser(&req); err != nil {
+	if err := json.Unmarshal(c.Body(), &req); err != nil {
 		return c.Status(400).JSON(fiber.Map{"code": 400, "message": "请求格式错误: " + err.Error()})
 	}
 
@@ -312,7 +312,7 @@ func UpdateRelic(c *fiber.Ctx) error {
 	}
 
 	var req map[string]interface{}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	models.DB.Model(&relic).Updates(req)
 
@@ -352,7 +352,7 @@ func ScanRelic(c *fiber.Ctx) error {
 		Operator   string `json:"operator"`
 		PassCount  int    `json:"passCount"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.Resolution == "" {
 		req.Resolution = "0.05mm高精度"

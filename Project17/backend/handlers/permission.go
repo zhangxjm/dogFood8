@@ -88,7 +88,7 @@ func CreatePermission(c *fiber.Ctx) error {
 		ExpiresAt  string `json:"expiresAt"`
 		Template   string `json:"template"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.UserID == 0 {
 		return c.Status(400).JSON(fiber.Map{"code": 400, "message": "请选择用户"})
@@ -185,7 +185,7 @@ func UpdatePermission(c *fiber.Ctx) error {
 	}
 
 	var req map[string]interface{}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	models.DB.Model(&perm).Updates(req)
 
@@ -309,7 +309,7 @@ func SyncDevice(c *fiber.Ctx) error {
 		UserToken   string `json:"userToken"`
 		SyncContent []uint `json:"syncContent"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.DeviceID == "" {
 		return c.Status(400).JSON(fiber.Map{"code": 400, "message": "缺少设备ID"})

@@ -24,18 +24,25 @@ func main() {
 		AppName:      "Relic Digital Twin System",
 		ReadTimeout:  60 * time.Second,
 		WriteTimeout: 60 * time.Second,
-		BodyLimit:    500 * 1024 * 1024,
+		BodyLimit:    50 * 1024 * 1024,
+		DisableKeepalive: false,
 	})
 
 	app.Use(cors.New(cors.Config{
-		AllowOrigins:     "*",
+		AllowOrigins:     "http://localhost,http://localhost:80,http://localhost:8080,http://127.0.0.1,http://127.0.0.1:80",
 		AllowMethods:     "GET,POST,PUT,DELETE,PATCH,OPTIONS",
-		AllowHeaders:     "Origin,Content-Type,Accept,Authorization",
+		AllowHeaders:     "Origin,Content-Type,Accept,Authorization,X-Device-Mode",
 		ExposeHeaders:    "Content-Length,Content-Disposition",
 		AllowCredentials: true,
+		MaxAge:           86400,
 	}))
 
 	app.Use(logger.New())
+
+	app.Use(func(c *fiber.Ctx) error {
+		_ = c.Body()
+		return c.Next()
+	})
 
 	initServices()
 

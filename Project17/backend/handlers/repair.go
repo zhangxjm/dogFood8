@@ -113,7 +113,7 @@ func CreateRepair(c *fiber.Ctx) error {
 		DamagedAreas  string `json:"damagedAreas"`
 		Description   string `json:"description"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.VersionName == "" {
 		var count int64
@@ -241,7 +241,7 @@ func AIFixRepair(c *fiber.Ctx) error {
 		StyleRefs    []string `json:"styleRefs"`
 		QualityLevel string   `json:"qualityLevel"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.Mode == "" {
 		req.Mode = "full"
@@ -311,7 +311,7 @@ func UpdateRepair(c *fiber.Ctx) error {
 		ReviewNote    string `json:"reviewNote"`
 		IsCurrent     *bool  `json:"isCurrent"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.VersionName != "" {
 		repair.VersionName = req.VersionName

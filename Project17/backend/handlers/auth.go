@@ -1,6 +1,8 @@
 package handlers
 
 import (
+	"encoding/json"
+	"log"
 	"strconv"
 	"time"
 
@@ -36,7 +38,8 @@ func Login(c *fiber.Ctx) error {
 		Username string `json:"username"`
 		Password string `json:"password"`
 	}
-	if err := c.BodyParser(&req); err != nil {
+	if err := json.Unmarshal(c.Body(), &req); err != nil {
+		log.Printf("Login parse error: %v, body: [%s]", err, string(c.Body()))
 		return c.Status(400).JSON(fiber.Map{"code": 400, "message": "请求格式错误"})
 	}
 
@@ -99,7 +102,7 @@ func Register(c *fiber.Ctx) error {
 		Email      string `json:"email"`
 		Department string `json:"department"`
 	}
-	if err := c.BodyParser(&req); err != nil {
+	if err := json.Unmarshal(c.Body(), &req); err != nil {
 		return c.Status(400).JSON(fiber.Map{"code": 400, "message": "请求格式错误"})
 	}
 
@@ -140,7 +143,7 @@ func RefreshToken(c *fiber.Ctx) error {
 	var req struct {
 		RefreshToken string `json:"refreshToken"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	var user models.User
 	userID, _ := c.Locals("userID").(uint)
@@ -202,7 +205,7 @@ func UpdateProfile(c *fiber.Ctx) error {
 		Avatar   string `json:"avatar"`
 		Password string `json:"password"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	if req.Name != "" {
 		user.Name = req.Name
@@ -268,7 +271,7 @@ func UpdateUserRole(c *fiber.Ctx) error {
 		Role   string `json:"role"`
 		Status string `json:"status"`
 	}
-	c.BodyParser(&req)
+	json.Unmarshal(c.Body(), &req)
 
 	var user models.User
 	if err := models.DB.First(&user, id).Error; err != nil {

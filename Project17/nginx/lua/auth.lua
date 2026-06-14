@@ -54,9 +54,6 @@ local function rate_check(key, max)
     local wkey = key .. ":" .. (t0 - (t0 % RATE_LIMIT_WINDOW))
     local ok, err = rate_cache:incr(wkey, 1, 0, RATE_LIMIT_WINDOW + 5)
     local cur = ok or 0
-    ngx.var.http_x_rate_limit_remaining = tostring(math.max(0, max - cur))
-    ngx.var.http_x_rate_limit_reset = tostring(RATE_LIMIT_WINDOW - (t0 % RATE_LIMIT_WINDOW))
-    ngx.var.http_x_rate_limit_limit = tostring(max)
     if cur > max then
         resp_json(429, 429, "请求频率过高，请稍后再试。Rate limit exceeded after " .. max .. " requests.")
     end
