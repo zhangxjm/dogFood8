@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redislabs/rejson:latest
+    container_name: relic-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: ["redis-server", "--loadmodule", "/usr/lib/redis/modules/rejson.so", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  nginx:
+    image: openresty/openresty:alpine-fat
+    container_name: relic-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/usr/local/openresty/nginx/conf/nginx.conf:ro
+      - ./nginx/lua/auth.lua:/usr/local/openresty/nginx/conf/lua/auth.lua:ro
+      - ./frontend/dist:/usr/local/openresty/nginx/html:ro
+    depends_on:
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: relic-backend
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_PATH=/app/data/relic.db
+      - REDIS_ADDR=redis:6379
+      - JWT_SECRET=relic_digital_twin_jwt_secret_key_2024
+      - ENCRYPT_KEY=32bytesecretkeyforencryption12
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis_data:
