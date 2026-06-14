@@ -1,0 +1,52 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: oilfield-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origin-patterns: "*"
+            allowed-headers: "*"
+            allowed-methods: "*"
+            allow-credentials: true
+      routes:
+        - id: oilfield-user
+          uri: lb://oilfield-user
+          predicates:
+            - Path=/api/user/**
+        - id: oilfield-data-processing
+          uri: lb://oilfield-data-processing
+          predicates:
+            - Path=/api/data/**
+        - id: oilfield-device-control
+          uri: lb://oilfield-device-control
+          predicates:
+            - Path=/api/device/**
+        - id: oilfield-analysis
+          uri: lb://oilfield-analysis
+          predicates:
+            - Path=/api/analysis/**
+        - id: oilfield-data-collection
+          uri: lb://oilfield-data-collection
+          predicates:
+            - Path=/api/collection/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+sentinel:
+  transport:
+    dashboard: localhost:8858
+    port: 8719

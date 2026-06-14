@@ -1,0 +1,46 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: oilfield-data-collection
+  cloud:
+    stream:
+      bindings:
+        production-output:
+          destination: production-exchange
+          content-type: application/json
+          binder: rabbit
+      rabbit:
+        bindings:
+          production-output:
+            producer:
+              routing-key-expression: '''production.data'''
+      binders:
+        rabbit:
+          type: rabbit
+          environment:
+            spring:
+              rabbitmq:
+                host: localhost
+                port: 5672
+                username: admin
+                password: admin123
+                virtual-host: oilfield_vhost
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+sentinel:
+  transport:
+    dashboard: localhost:8858
+    port: 8720
+
+data:
+  collection:
+    interval: 5000
+    enabled: true

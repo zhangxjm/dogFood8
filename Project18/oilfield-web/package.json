@@ -1,0 +1,32 @@
+{
+  "name": "oilfield-web",
+  "version": "1.0.0",
+  "description": "油气田生产智能管控系统前端",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve --port 8088",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "dependencies": {
+    "vue": "^2.6.14",
+    "vue-router": "^3.5.1",
+    "vuex": "^3.6.2",
+    "axios": "^0.27.2",
+    "element-ui": "^2.15.12",
+    "echarts": "^5.3.3",
+    "moment": "^2.29.4"
+  },
+  "devDependencies": {
+    "@vue/cli-service": "^4.5.19",
+    "@vue/cli-plugin-babel": "^4.5.19",
+    "sass": "^1.54.0",
+    "sass-loader": "^10.3.1",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

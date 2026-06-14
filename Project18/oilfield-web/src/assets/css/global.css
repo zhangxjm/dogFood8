@@ -1,0 +1,121 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Microsoft YaHei", "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#app {
+  height: 100%;
+}
+
+.page-container {
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: 100%;
+}
+
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #303133;
+  margin-bottom: 10px;
+}
+
+.card-container {
+  background: #fff;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  padding: 20px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.stat-card .stat-card-blue {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.stat-card-green {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.stat-card-orange {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-card-red {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.stat-card .stat-label {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.stat-card .stat-value {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.stat-card .stat-icon {
+  float: right;
+  font-size: 48px;
+  opacity: 0.2;
+}
+
+.chart-container {
+  width: 100%;
+  height: 300px;
+}
+
+.table-container {
+  margin-top: 20px;
+}
+
+.pagination-container {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.alarm-item {
+  padding: 10px;
+  border-left: 4px solid #f56c6c;
+  margin-bottom: 10px;
+  background: #fef0f0;
+  border-radius: 4px;
+}
+
+.alarm-item.warning {
+  border-left-color: #e6a23c;
+  background: #fdf6ec;
+}
+
+.alarm-item.critical {
+  border-left-color: #f56c6c;
+  background: #fef0f0;
+}
+
+.well-status-running {
+  color: #67c23a;
+  font-weight: bold;
+}
+
+.well-status-stopped {
+  color: #f56c6c;
+  font-weight: bold;
+}
