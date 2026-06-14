@@ -5,6 +5,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.netflix.eureka.EnableEurekaClient;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import java.io.File;
 
 @EnableScheduling
 @EnableEurekaClient
@@ -12,6 +13,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @MapperScan("com.oilfield.analysis.mapper")
 public class AnalysisApplication {
     public static void main(String[] args) {
+        File dataDir = new File("data");
+        if (!dataDir.exists()) {
+            dataDir.mkdirs();
+        }
         SpringApplication.run(AnalysisApplication.class, args);
     }
 }
