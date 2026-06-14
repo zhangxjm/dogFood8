@@ -45,8 +45,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/compliance/**").hasAnyRole("ADMIN", "COMPLIANCE_OFFICER")
                 .requestMatchers("/api/aml/**").hasAnyRole("ADMIN", "COMPLIANCE_OFFICER", "RISK_ANALYST")
                 .requestMatchers("/api/audit/**").hasAnyRole("ADMIN", "COMPLIANCE_OFFICER")
-                .requestMatchers("/api/settlement/**").hasAnyRole("ADMIN", "OPERATOR")
-                .requestMatchers("/api/payment/**", "/api/transaction/**").hasAnyRole("ADMIN", "OPERATOR", "VIEWER")
+                .requestMatchers("/api/settlement/**").hasAnyRole("ADMIN", "OPERATOR", "VIEWER", "COMPLIANCE_OFFICER", "RISK_ANALYST")
+                .requestMatchers("/api/payment/**", "/api/transaction/**").hasAnyRole("ADMIN", "OPERATOR", "VIEWER", "COMPLIANCE_OFFICER", "RISK_ANALYST")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

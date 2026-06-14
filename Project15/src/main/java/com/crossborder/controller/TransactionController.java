@@ -19,14 +19,14 @@ public class TransactionController {
     private final TransactionService transactionService;
 
     @GetMapping("/list")
-    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER', 'COMPLIANCE_OFFICER', 'RISK_ANALYST')")
     public ResponseEntity<List<TransactionRecord>> listTransactions(
             @RequestParam(required = false) String status) {
         return ResponseEntity.ok(transactionService.listTransactions(status));
     }
 
     @GetMapping("/{transactionNo}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER', 'COMPLIANCE_OFFICER', 'RISK_ANALYST')")
     public ResponseEntity<TransactionRecord> getTransaction(@PathVariable String transactionNo) {
         return ResponseEntity.ok(transactionService.getTransaction(transactionNo));
     }

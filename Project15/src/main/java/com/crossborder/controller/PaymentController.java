@@ -28,7 +28,7 @@ public class PaymentController {
     }
 
     @GetMapping("/list")
-    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER', 'COMPLIANCE_OFFICER', 'RISK_ANALYST')")
     public ResponseEntity<List<PaymentOrder>> listPayments(
             @RequestParam(required = false) String status,
             @RequestParam(required = false) String currency) {
@@ -36,7 +36,7 @@ public class PaymentController {
     }
 
     @GetMapping("/{orderNo}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER', 'COMPLIANCE_OFFICER', 'RISK_ANALYST')")
     public ResponseEntity<PaymentOrder> getPayment(@PathVariable String orderNo) {
         return ResponseEntity.ok(paymentService.getPayment(orderNo));
     }

@@ -178,28 +178,28 @@ tr:hover{background:rgba(233,69,96,.05)}
       <span class="brand-text">支付合规监控</span>
     </div>
     <nav class="sidebar-nav">
-      <div class="nav-item active" data-view="dashboard">
+      <div class="nav-item active" data-view="dashboard" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST,OPERATOR,VIEWER">
         <span class="nav-icon">📊</span><span class="nav-label">监控仪表盘</span>
       </div>
-      <div class="nav-item" data-view="payment">
+      <div class="nav-item" data-view="payment" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST,OPERATOR,VIEWER">
         <span class="nav-icon">💸</span><span class="nav-label">支付管理</span>
       </div>
-      <div class="nav-item" data-view="transaction">
+      <div class="nav-item" data-view="transaction" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST,OPERATOR,VIEWER">
         <span class="nav-icon">📋</span><span class="nav-label">交易记录</span>
       </div>
-      <div class="nav-item" data-view="exchange">
+      <div class="nav-item" data-view="exchange" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST,OPERATOR,VIEWER">
         <span class="nav-icon">💱</span><span class="nav-label">汇率管理</span>
       </div>
-      <div class="nav-item" data-view="aml">
+      <div class="nav-item" data-view="aml" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST">
         <span class="nav-icon">🔍</span><span class="nav-label">反洗钱监控</span>
       </div>
-      <div class="nav-item" data-view="compliance">
+      <div class="nav-item" data-view="compliance" data-roles="ADMIN,COMPLIANCE_OFFICER">
         <span class="nav-icon">⚖️</span><span class="nav-label">合规检查</span>
       </div>
-      <div class="nav-item" data-view="settlement">
+      <div class="nav-item" data-view="settlement" data-roles="ADMIN,COMPLIANCE_OFFICER,RISK_ANALYST,OPERATOR,VIEWER">
         <span class="nav-icon">🏛️</span><span class="nav-label">资金清算</span>
       </div>
-      <div class="nav-item" data-view="audit">
+      <div class="nav-item" data-view="audit" data-roles="ADMIN,COMPLIANCE_OFFICER">
         <span class="nav-icon">📝</span><span class="nav-label">审计日志</span>
       </div>
     </nav>
@@ -245,7 +245,7 @@ tr:hover{background:rgba(233,69,96,.05)}
 
       <!-- Payment View -->
       <div id="view-payment" class="view">
-        <div class="card">
+        <div class="card" id="createPaymentCard">
           <div class="card-header">
             <div class="card-title">➕ 创建支付订单</div>
           </div>
@@ -480,6 +480,50 @@ function riskBadge(score) {
 function fmt(n, d = 2) { return n != null ? parseFloat(n).toFixed(d) : '-'; }
 function fmtTime(t) { return t ? t.replace('T', ' ').substring(0, 19) : '-'; }
 
+function hasRole(role) {
+  if (!currentUser || !currentUser.roles) return false;
+  return currentUser.roles.some(r => r === role || r.toUpperCase() === role);
+}
+function hasAnyRole(roles) {
+  return roles.some(r => hasRole(r));
+}
+
+const roleMenuMap = {
+  'dashboard': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST', 'OPERATOR', 'VIEWER'],
+  'payment': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST', 'OPERATOR', 'VIEWER'],
+  'transaction': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST', 'OPERATOR', 'VIEWER'],
+  'exchange': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST', 'OPERATOR', 'VIEWER'],
+  'aml': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST'],
+  'compliance': ['ADMIN', 'COMPLIANCE_OFFICER'],
+  'settlement': ['ADMIN', 'COMPLIANCE_OFFICER', 'RISK_ANALYST', 'OPERATOR', 'VIEWER'],
+  'audit': ['ADMIN', 'COMPLIANCE_OFFICER']
+};
+
+function applyRolePermissions() {
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const view = item.dataset.view;
+    const allowed = roleMenuMap[view] || [];
+    if (!hasAnyRole(allowed)) {
+      item.style.display = 'none';
+    } else {
+      item.style.display = '';
+    }
+  });
+
+  const createCard = document.getElementById('createPaymentCard');
+  if (createCard) {
+    createCard.style.display = hasAnyRole(['ADMIN', 'OPERATOR']) ? '' : 'none';
+  }
+}
+
+function getFirstAllowedView() {
+  const order = ['dashboard', 'payment', 'transaction', 'exchange', 'aml', 'compliance', 'settlement', 'audit'];
+  for (const v of order) {
+    if (hasAnyRole(roleMenuMap[v] || [])) return v;
+  }
+  return 'dashboard';
+}
+
 function showLogin() {
   document.getElementById('loginPage').style.display = 'flex';
   document.getElementById('app').style.display = 'none';
@@ -492,11 +536,16 @@ function showApp() {
 const viewTitles = { dashboard: '监控仪表盘', payment: '支付管理', transaction: '交易记录', exchange: '汇率管理', aml: '反洗钱监控', compliance: '合规检查', settlement: '资金清算', audit: '审计日志' };
 
 function switchView(view) {
+  if (!hasAnyRole(roleMenuMap[view] || [])) {
+    view = getFirstAllowedView();
+  }
   currentView = view;
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + view).classList.add('active');
+  const targetView = document.getElementById('view-' + view);
+  if (targetView) targetView.classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
   document.getElementById('headerTitle').textContent = viewTitles[view] || '';
+  applyRolePermissions();
   loadViewData(view);
 }
 
@@ -557,8 +606,8 @@ async function loadPayments() {
       <td>${fmt(p.exchangeRate, 4)}</td><td>${fmt(p.fee)}</td><td>${statusBadge(p.status)}</td><td>${riskBadge(p.riskScore)}</td>
       <td>${fmtTime(p.createdAt)}</td>
       <td class="actions-cell">
-        ${p.status === 'PROCESSING' || p.status === 'FLAGGED' ? `<button class="btn btn-success btn-sm" onclick="completePayment('${p.orderNo}')">完成</button><button class="btn btn-danger btn-sm" onclick="cancelPayment('${p.orderNo}')">取消</button>` : ''}
-        <button class="btn btn-secondary btn-sm" onclick="decryptPayment('${p.orderNo}')">🔓解密</button>
+        ${hasAnyRole(['ADMIN', 'OPERATOR']) && (p.status === 'PROCESSING' || p.status === 'FLAGGED') ? `<button class="btn btn-success btn-sm" onclick="completePayment('${p.orderNo}')">完成</button><button class="btn btn-danger btn-sm" onclick="cancelPayment('${p.orderNo}')">取消</button>` : ''}
+        ${hasRole('ADMIN') ? `<button class="btn btn-secondary btn-sm" onclick="decryptPayment('${p.orderNo}')">🔓解密</button>` : ''}
       </td>
     </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
   } catch (e) { showToast('加载支付列表失败: ' + e.message, 'error'); }
@@ -605,7 +654,7 @@ async function loadTransactions() {
       <td>${t.transactionNo}</td><td>${t.orderNo}</td><td>${t.transactionType}</td><td>${t.currency}</td>
       <td>${fmt(t.amount)}</td><td>${fmt(t.fee)}</td><td>${statusBadge(t.status)}</td><td>${t.counterparty || '-'}</td>
       <td>${t.isRolledBack ? '✅ 是' : '否'}</td><td>${t.rollbackReason || '-'}</td><td>${fmtTime(t.createdAt)}</td>
-      <td>${!t.isRolledBack && t.status === 'COMPLETED' ? `<button class="btn btn-danger btn-sm" onclick="rollbackTransaction('${t.transactionNo}')">回滚</button>` : ''}</td>
+      <td>${hasRole('ADMIN') && !t.isRolledBack && t.status === 'COMPLETED' ? `<button class="btn btn-danger btn-sm" onclick="rollbackTransaction('${t.transactionNo}')">回滚</button>` : ''}</td>
     </tr>`).join('') || '<tr><td colspan="12" class="empty-state">暂无数据</td></tr>';
   } catch (e) { showToast('加载交易记录失败: ' + e.message, 'error'); }
 }
@@ -659,7 +708,7 @@ async function loadAmlAlerts() {
       <td>${a.alertNo}</td><td>${a.transactionNo}</td><td>${a.orderNo || '-'}</td><td>${a.alertType}</td>
       <td>${a.ruleName || '-'}</td><td>${riskBadge(a.riskScore)}</td><td>${statusBadge(a.status)}</td>
       <td>${a.assignedTo || '-'}</td><td>${a.resolution || '-'}</td><td>${fmtTime(a.createdAt)}</td>
-      <td>${a.status !== 'RESOLVED' ? `<button class="btn btn-success btn-sm" onclick="resolveAlert('${a.alertNo}')">解决</button>` : ''}</td>
+      <td>${hasAnyRole(['ADMIN', 'COMPLIANCE_OFFICER']) && a.status !== 'RESOLVED' ? `<button class="btn btn-success btn-sm" onclick="resolveAlert('${a.alertNo}')">解决</button>` : ''}</td>
     </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
   } catch (e) { showToast('加载AML警报失败: ' + e.message, 'error'); }
 }
@@ -699,7 +748,7 @@ async function loadComplianceRules() {
       <td>${r.thresholdValue != null ? fmt(r.thresholdValue) : '-'}</td><td>${r.currency || '-'}</td>
       <td>${r.severity ? '<span class="badge badge-' + ({ HIGH: 'red', MEDIUM: 'orange', LOW: 'yellow' }[r.severity] || 'gray') + '">' + r.severity + '</span>' : '-'}</td>
       <td>${r.isEnabled ? '<span class="badge badge-green">已启用</span>' : '<span class="badge badge-gray">已禁用</span>'}</td>
-      <td><button class="btn btn-sm ${r.isEnabled ? 'btn-warning' : 'btn-success'}" onclick="toggleRule(${r.id},${!r.isEnabled})">${r.isEnabled ? '禁用' : '启用'}</button></td>
+      <td>${hasRole('ADMIN') ? `<button class="btn btn-sm ${r.isEnabled ? 'btn-warning' : 'btn-success'}" onclick="toggleRule(${r.id},${!r.isEnabled})">${r.isEnabled ? '禁用' : '启用'}</button>` : '-'}</td>
     </tr>`).join('') || '<tr><td colspan="9" class="empty-state">暂无数据</td></tr>';
   } catch (e) { showToast('加载合规规则失败: ' + e.message, 'error'); }
 }
@@ -722,8 +771,8 @@ async function loadSettlements() {
     tb.innerHTML = (list || []).map(s => `<tr>
       <td>${s.settlementNo}</td><td>${s.orderNo}</td><td>${s.settlementType}</td><td>${s.currency}</td>
       <td>${fmt(s.amount)}</td><td>${statusBadge(s.status)}</td><td>${s.channel || '-'}</td>
-      <td>${s.counterpartyBank || '-'}</td><td>${s.swiftCode || '-'}</td><td>${fmtTime(s.settlementTime)}</td>
-      <td>${s.status === 'PENDING' || s.status === 'PROCESSING' ? `<button class="btn btn-primary btn-sm" onclick="processSettlement('${s.orderNo}')">执行清算</button>` : ''}</td>
+      <td>${s.counterpartyBank || '-'}</td><td>${s.swiftCode || '-'}</td><td>${fmt(s.settlementTime)}</td>
+      <td>${hasAnyRole(['ADMIN', 'OPERATOR']) && (s.status === 'PENDING' || s.status === 'PROCESSING') ? `<button class="btn btn-primary btn-sm" onclick="processSettlement('${s.orderNo}')">执行清算</button>` : ''}</td>
     </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
   } catch (e) { showToast('加载清算记录失败: ' + e.message, 'error'); }
 }
@@ -769,7 +818,8 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
     document.getElementById('sidebarUsername').textContent = resp.username;
     document.getElementById('sidebarRoles').textContent = (resp.roles || []).join(', ');
     showApp();
-    switchView('dashboard');
+    applyRolePermissions();
+    switchView(getFirstAllowedView());
     showToast('登录成功，欢迎回来', 'success');
   } catch (e) { showToast('登录失败: ' + e.message, 'error'); }
 });
@@ -798,7 +848,8 @@ document.querySelectorAll('.nav-item').forEach(item => {
       document.getElementById('sidebarUsername').textContent = currentUser.username;
       document.getElementById('sidebarRoles').textContent = (currentUser.roles || []).join(', ');
       showApp();
-      switchView('dashboard');
+      applyRolePermissions();
+      switchView(getFirstAllowedView());
     } catch (e) { showLogin(); }
   } else {
     showLogin();

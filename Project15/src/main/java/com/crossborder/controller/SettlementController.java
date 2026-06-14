@@ -18,7 +18,7 @@ public class SettlementController {
     private final SettlementService settlementService;
 
     @GetMapping("/list")
-    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER', 'COMPLIANCE_OFFICER', 'RISK_ANALYST')")
     public ResponseEntity<List<SettlementRecord>> listSettlements(
             @RequestParam(required = false) String status) {
         return ResponseEntity.ok(settlementService.listSettlements(status));
