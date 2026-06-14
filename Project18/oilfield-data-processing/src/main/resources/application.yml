@@ -1,5 +1,10 @@
 server:
   port: 8082
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 
 spring:
   application:
@@ -18,6 +23,11 @@ spring:
       test-on-borrow: false
       test-on-return: false
       pool-prepared-statements: false
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
   cloud:
     stream:
       bindings:
@@ -46,6 +56,7 @@ spring:
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
   type-aliases-package: com.oilfield.common.entity
+  type-handlers-package: com.oilfield.common.handler
   configuration:
     map-underscore-to-camel-case: true
   global-config:
