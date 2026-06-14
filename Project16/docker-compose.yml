@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  superset:
+    image: apache/superset:3.0.0
+    container_name: emergency-superset
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      - SUPERSET_SECRET_KEY=emergency_command_center_secret_key_2024
+      - SQLALCHEMY_DATABASE_URI=sqlite:////app/superset_home/superset.db
+      - TALISMAN_ENABLED=False
+      - WTF_CSRF_ENABLED=False
+    volumes:
+      - superset_home:/app/superset_home
+      - ./backend/data_lake:/data_lake:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8088/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  redis:
+    image: redis:7-alpine
+    container_name: emergency-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  media-mtx:
+    image: bluenviron/mediamtx:latest
+    container_name: emergency-mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+    environment:
+      - MTX_API=yes
+      - MTX_APIADDRESS=:9997
+      - MTX_PATHS_ALL_READUSER=admin
+      - MTX_PATHS_ALL_READPASS=emergency123
+    volumes:
+      - mediamtx_data:/recordings
+
+volumes:
+  superset_home:
+  redis_data:
+  mediamtx_data:
