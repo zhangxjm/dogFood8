@@ -1,0 +1,47 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crossborder-payment
+  datasource:
+    url: jdbc:sqlite:${user.dir}/data/crossborder.db
+    driver-class-name: org.sqlite.JDBC
+  jpa:
+    database-platform: com.crossborder.config.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.security.oauth2.resource.servlet.OAuth2ResourceServerAutoConfiguration
+      - org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+
+springdoc:
+  api-docs:
+    path: /api-docs
+
+jwt:
+  secret: CrossBorderPaymentSystem2024SecretKeyForJWTTokenGenerationAndValidationMinimum256Bits!!
+  expiration: 86400000
+
+encryption:
+  key: CrossBorderPaymentEncryptionKey32Bytes!!
+
+exchange-rate:
+  api-url: https://api.exchangerate-api.com/v4/latest/
+  fallback-url: https://open.er-api.com/v6/latest/
+
+compliance:
+  transaction-threshold: 10000
+  daily-limit: 50000
+  monthly-limit: 200000
+  suspicious-score-threshold: 0.7
+
+logging:
+  level:
+    com.crossborder: INFO
+    org.springframework.security: INFO
+  file:
+    name: ${user.dir}/logs/crossborder.log

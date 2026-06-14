@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨境支付合规与反洗钱监控系统</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a1a2e;--sidebar:#16213e;--card:#0f3460;--accent:#e94560;--accent-hover:#c73652;--text:#e0e0e0;--text-muted:#8892a4;--border:#2a2a4a;--success:#2ecc71;--warning:#f39c12;--danger:#e74c3c;--info:#3498db;--card-hover:#1a4a7a;--input-bg:#0d1b36;--table-alt:#0d1b36;--radius:8px;--shadow:0 4px 12px rgba(0,0,0,0.3)}
+html,body{height:100%;font-family:'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--sidebar)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:220px;min-width:220px;background:var(--sidebar);display:flex;flex-direction:column;border-right:1px solid var(--border);transition:width .3s;overflow:hidden;z-index:100}
+.sidebar.collapsed{width:60px;min-width:60px}
+.sidebar-brand{padding:20px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.sidebar-brand .brand-icon{font-size:24px;flex-shrink:0}
+.sidebar-brand .brand-text{font-size:15px;font-weight:700;color:var(--accent)}
+.sidebar.collapsed .brand-text,.sidebar.collapsed .nav-label{display:none}
+.sidebar-nav{flex:1;padding:8px 0;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:12px;padding:12px 20px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;white-space:nowrap}
+.nav-item:hover{background:rgba(233,69,96,.1);border-left-color:var(--accent)}
+.nav-item.active{background:rgba(233,69,96,.15);border-left-color:var(--accent);color:var(--accent)}
+.nav-icon{font-size:18px;flex-shrink:0;width:24px;text-align:center}
+.nav-label{font-size:13px}
+.sidebar-footer{padding:12px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.sidebar-footer .user-info{overflow:hidden;white-space:nowrap}
+.sidebar.collapsed .user-info{display:none}
+.sidebar-footer .user-name{font-size:13px;font-weight:600}
+.sidebar-footer .user-role{font-size:11px;color:var(--text-muted)}
+.toggle-btn{position:absolute;top:16px;right:-14px;width:28px;height:28px;background:var(--card);border:1px solid var(--border);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:12px;z-index:101;transition:transform .3s}
+.sidebar.collapsed .toggle-btn{transform:rotate(180deg)}
+
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.header{height:56px;background:var(--sidebar);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.header-title{font-size:18px;font-weight:700}
+.header-actions{display:flex;align-items:center;gap:12px}
+.btn{padding:8px 16px;border:none;border-radius:var(--radius);cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--card-hover)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{opacity:.9}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{opacity:.9}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-danger:hover{opacity:.9}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-logout{background:transparent;color:var(--text-muted);border:1px solid var(--border)}
+.btn-logout:hover{color:var(--danger);border-color:var(--danger)}
+
+.content{flex:1;padding:24px;overflow-y:auto}
+.view{display:none}
+.view.active{display:block}
+
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border-radius:var(--radius);padding:20px;transition:transform .2s,box-shadow .2s;border:1px solid var(--border)}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.stat-card .stat-icon{font-size:28px;margin-bottom:8px}
+.stat-card .stat-value{font-size:28px;font-weight:700;margin-bottom:4px}
+.stat-card .stat-label{font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+
+.section-title{font-size:16px;font-weight:700;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.section-title .icon{font-size:18px}
+
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:20px;border:1px solid var(--border)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:600}
+
+.table-wrapper{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--sidebar);font-weight:600;color:var(--text-muted);text-transform:uppercase;font-size:11px;letter-spacing:.5px;position:sticky;top:0}
+tr:nth-child(even){background:var(--table-alt)}
+tr:hover{background:rgba(233,69,96,.05)}
+
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.badge-green{background:rgba(46,204,113,.2);color:#2ecc71}
+.badge-blue{background:rgba(52,152,219,.2);color:#3498db}
+.badge-orange{background:rgba(243,156,18,.2);color:#f39c12}
+.badge-red{background:rgba(231,76,60,.2);color:#e74c3c}
+.badge-gray{background:rgba(149,165,166,.2);color:#95a5a6}
+.badge-yellow{background:rgba(241,196,15,.2);color:#f1c40f}
+.badge-purple{background:rgba(155,89,182,.2);color:#9b59b6}
+
+.form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:12px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.form-group input,.form-group select,.form-group textarea{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;color:var(--text);font-size:13px;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent)}
+.form-group select{cursor:pointer}
+.form-group textarea{resize:vertical;min-height:60px}
+.form-actions{display:flex;gap:12px;margin-top:16px}
+
+.filter-bar{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.filter-bar select,.filter-bar input{background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;color:var(--text);font-size:13px;outline:none}
+.filter-bar select:focus,.filter-bar input:focus{border-color:var(--accent)}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:1000;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:var(--radius);padding:24px;max-width:480px;width:90%;border:1px solid var(--border);box-shadow:var(--shadow)}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:16px}
+.modal-body{margin-bottom:20px;color:var(--text-muted);line-height:1.6}
+.modal-actions{display:flex;justify-content:flex-end;gap:12px}
+
+.toast-container{position:fixed;top:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;animation:slideIn .3s ease;min-width:280px;box-shadow:var(--shadow)}
+.toast-success{background:rgba(46,204,113,.9);color:#fff}
+.toast-error{background:rgba(231,76,60,.9);color:#fff}
+.toast-info{background:rgba(52,152,219,.9);color:#fff}
+@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+
+.login-page{display:flex;align-items:center;justify-content:center;height:100vh;background:var(--bg)}
+.login-box{background:var(--card);border-radius:12px;padding:40px;width:400px;max-width:90%;border:1px solid var(--border);box-shadow:var(--shadow)}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo .logo-icon{font-size:48px;display:block;margin-bottom:12px}
+.login-logo h1{font-size:20px;color:var(--accent);font-weight:700}
+.login-logo p{font-size:13px;color:var(--text-muted);margin-top:4px}
+.login-form .form-group{margin-bottom:16px}
+.login-form .form-group input{width:100%;padding:12px}
+.login-form .btn-primary{width:100%;padding:12px;font-size:15px;justify-content:center}
+
+.converter-result{background:var(--input-bg);border-radius:var(--radius);padding:16px;margin-top:16px;border:1px solid var(--border);text-align:center}
+.converter-result .result-value{font-size:24px;font-weight:700;color:var(--accent)}
+.converter-result .result-rate{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+.ai-status{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--input-bg);border-radius:var(--radius);margin-bottom:16px;border:1px solid var(--border)}
+.ai-status .status-dot{width:10px;height:10px;border-radius:50%;background:var(--success);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-status .status-text{font-size:13px}
+.ai-status .model-info{font-size:11px;color:var(--text-muted)}
+
+.empty-state{text-align:center;padding:40px;color:var(--text-muted)}
+.empty-state .empty-icon{font-size:48px;margin-bottom:12px;opacity:.5}
+
+.actions-cell{display:flex;gap:6px;flex-wrap:nowrap}
+
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-220px;z-index:200;height:100vh;transition:left .3s}
+  .sidebar.mobile-open{left:0}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .content{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <span class="logo-icon">🏦</span>
+      <h1>跨境支付合规监控系统</h1>
+      <p>反洗钱与合规管理平台</p>
+    </div>
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <label>用户名</label>
+        <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" id="loginPassword" placeholder="请输入密码" required>
+      </div>
+      <button type="submit" class="btn btn-primary">登 录</button>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="app" style="display:none">
+  <aside id="sidebar" class="sidebar" style="position:relative">
+    <div class="sidebar-brand">
+      <span class="brand-icon">🏦</span>
+      <span class="brand-text">支付合规监控</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-view="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">监控仪表盘</span>
+      </div>
+      <div class="nav-item" data-view="payment">
+        <span class="nav-icon">💸</span><span class="nav-label">支付管理</span>
+      </div>
+      <div class="nav-item" data-view="transaction">
+        <span class="nav-icon">📋</span><span class="nav-label">交易记录</span>
+      </div>
+      <div class="nav-item" data-view="exchange">
+        <span class="nav-icon">💱</span><span class="nav-label">汇率管理</span>
+      </div>
+      <div class="nav-item" data-view="aml">
+        <span class="nav-icon">🔍</span><span class="nav-label">反洗钱监控</span>
+      </div>
+      <div class="nav-item" data-view="compliance">
+        <span class="nav-icon">⚖️</span><span class="nav-label">合规检查</span>
+      </div>
+      <div class="nav-item" data-view="settlement">
+        <span class="nav-icon">🏛️</span><span class="nav-label">资金清算</span>
+      </div>
+      <div class="nav-item" data-view="audit">
+        <span class="nav-icon">📝</span><span class="nav-label">审计日志</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <span style="font-size:20px">👤</span>
+      <div class="user-info">
+        <div class="user-name" id="sidebarUsername">-</div>
+        <div class="user-role" id="sidebarRoles">-</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <div class="header-title" id="headerTitle">监控仪表盘</div>
+      <div class="header-actions">
+        <button class="btn btn-logout btn-sm" id="logoutBtn">🚪 退出登录</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Dashboard View -->
+      <div id="view-dashboard" class="view active">
+        <div class="stats-grid" id="dashboardStats"></div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 最近支付订单</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadDashboard()">🔄 刷新</button>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>订单号</th><th>汇款人</th><th>收款人</th><th>源币种</th><th>源金额</th><th>目标币种</th><th>目标金额</th><th>状态</th><th>风险分</th><th>创建时间</th></tr></thead><tbody id="dashboardPayments"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚨 最近AML警报</div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>警报编号</th><th>订单号</th><th>类型</th><th>规则</th><th>风险分</th><th>状态</th><th>创建时间</th></tr></thead><tbody id="dashboardAlerts"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment View -->
+      <div id="view-payment" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">➕ 创建支付订单</div>
+          </div>
+          <form id="paymentForm">
+            <div class="form-grid">
+              <div class="form-group"><label>汇款人账号 *</label><input type="text" name="senderAccount" required></div>
+              <div class="form-group"><label>收款人账号 *</label><input type="text" name="receiverAccount" required></div>
+              <div class="form-group"><label>汇款人姓名</label><input type="text" name="senderName"></div>
+              <div class="form-group"><label>收款人姓名</label><input type="text" name="receiverName"></div>
+              <div class="form-group"><label>汇款人国家</label><input type="text" name="senderCountry" placeholder="如 CN"></div>
+              <div class="form-group"><label>收款人国家</label><input type="text" name="receiverCountry" placeholder="如 US"></div>
+              <div class="form-group"><label>源币种 *</label><select name="sourceCurrency"><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>JPY</option><option>HKD</option><option>SGD</option><option>AUD</option><option>CAD</option><option>CHF</option><option>KRW</option></select></div>
+              <div class="form-group"><label>目标币种 *</label><select name="targetCurrency"><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>JPY</option><option>HKD</option><option>SGD</option><option>AUD</option><option>CAD</option><option>CHF</option><option>KRW</option></select></div>
+              <div class="form-group"><label>源金额 *</label><input type="number" name="sourceAmount" step="0.01" min="0.01" required></div>
+              <div class="form-group"><label>支付通道</label><select name="paymentChannel"><option>SWIFT</option><option>SEPA</option></select></div>
+              <div class="form-group" style="grid-column:1/-1"><label>描述</label><textarea name="description"></textarea></div>
+            </div>
+            <div class="form-actions"><button type="submit" class="btn btn-primary">提交订单</button><button type="reset" class="btn btn-secondary">重置</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 支付订单列表</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="paymentStatusFilter" onchange="loadPayments()"><option value="">全部状态</option><option>PROCESSING</option><option>COMPLETED</option><option>FLAGGED</option><option>ROLLED_BACK</option><option>CANCELLED</option></select>
+              <button class="btn btn-secondary btn-sm" onclick="loadPayments()">🔄</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>订单号</th><th>汇款人</th><th>收款人</th><th>源币种/金额</th><th>目标币种/金额</th><th>汇率</th><th>手续费</th><th>状态</th><th>风险分</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="paymentList"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transaction View -->
+      <div id="view-transaction" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 交易记录</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="transactionStatusFilter" onchange="loadTransactions()"><option value="">全部状态</option><option>COMPLETED</option><option>PROCESSING</option><option>FLAGGED</option><option>ROLLED_BACK</option></select>
+              <button class="btn btn-secondary btn-sm" onclick="loadTransactions()">🔄</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>交易编号</th><th>订单号</th><th>类型</th><th>币种</th><th>金额</th><th>手续费</th><th>状态</th><th>对手方</th><th>已回滚</th><th>回滚原因</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="transactionList"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exchange Rate View -->
+      <div id="view-exchange" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💱 汇率列表</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="refreshBase"><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>JPY</option></select>
+              <button class="btn btn-primary btn-sm" onclick="refreshRates()">🔄 刷新汇率</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>基础货币</th><th>目标货币</th><th>汇率</th><th>来源</th><th>生效时间</th></tr></thead><tbody id="rateList"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">🧮 货币兑换计算器</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label>基础货币</label><select id="convertBase"><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option><option>JPY</option><option>HKD</option><option>SGD</option><option>AUD</option><option>CAD</option><option>CHF</option><option>KRW</option></select></div>
+            <div class="form-group"><label>目标货币</label><select id="convertTarget"><option>CNY</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option><option>HKD</option><option>SGD</option><option>AUD</option><option>CAD</option><option>CHF</option><option>KRW</option></select></div>
+            <div class="form-group"><label>金额</label><input type="number" id="convertAmount" step="0.01" min="0.01" value="1000"></div>
+          </div>
+          <div class="form-actions"><button class="btn btn-primary" onclick="convertCurrency()">计算兑换</button></div>
+          <div id="convertResult" class="converter-result" style="display:none">
+            <div class="result-value" id="convertResultValue"></div>
+            <div class="result-rate" id="convertResultRate"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AML View -->
+      <div id="view-aml" class="view">
+        <div class="ai-status">
+          <span class="status-dot"></span>
+          <div>
+            <div class="status-text">AML AI 检测模型运行中</div>
+            <div class="model-info" id="amlModelInfo">模型版本: v2.1.0 | 最后更新: 运行中</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚨 AML 警报列表</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="amlStatusFilter" onchange="loadAmlAlerts()"><option value="">全部状态</option><option>PENDING_REVIEW</option><option>AUTO_FLAGGED</option><option>RESOLVED</option><option>ESCALATED</option></select>
+              <button class="btn btn-secondary btn-sm" onclick="loadAmlAlerts()">🔄</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>警报编号</th><th>交易编号</th><th>订单号</th><th>类型</th><th>规则</th><th>风险分</th><th>状态</th><th>分配</th><th>解决方案</th><th>创建时间</th><th>操作</th></tr></thead><tbody id="amlList"></tbody></table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚠️ 高风险警报</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input type="number" id="highRiskMinScore" value="0.7" step="0.1" min="0" max="1" style="width:80px;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius);padding:6px 8px;color:var(--text);font-size:13px">
+              <button class="btn btn-warning btn-sm" onclick="loadHighRiskAlerts()">筛选</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>警报编号</th><th>交易编号</th><th>类型</th><th>风险分</th><th>状态</th><th>描述</th></tr></thead><tbody id="highRiskList"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compliance View -->
+      <div id="view-compliance" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚖️ 合规规则列表</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadComplianceRules()">🔄 刷新</button>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>规则编码</th><th>规则名称</th><th>规则类型</th><th>描述</th><th>阈值</th><th>币种</th><th>严重级别</th><th>状态</th><th>操作</th></tr></thead><tbody id="complianceList"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settlement View -->
+      <div id="view-settlement" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏛️ 清算记录</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="settlementStatusFilter" onchange="loadSettlements()"><option value="">全部状态</option><option>SETTLED</option><option>PENDING</option><option>FAILED</option><option>PROCESSING</option></select>
+              <button class="btn btn-secondary btn-sm" onclick="loadSettlements()">🔄</button>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>清算编号</th><th>订单号</th><th>清算类型</th><th>币种</th><th>金额</th><th>状态</th><th>通道</th><th>对手银行</th><th>SWIFT</th><th>清算时间</th><th>操作</th></tr></thead><tbody id="settlementList"></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audit View -->
+      <div id="view-audit" class="view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 审计日志</div>
+            <button class="btn btn-secondary btn-sm" onclick="loadAuditLogs()">🔄 刷新</button>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="auditOperator" placeholder="操作人" style="width:120px">
+            <input type="text" id="auditAction" placeholder="操作类型" style="width:120px">
+            <input type="text" id="auditResourceType" placeholder="资源类型" style="width:120px">
+            <button class="btn btn-primary btn-sm" onclick="loadAuditLogs()">筛选</button>
+          </div>
+          <div class="table-wrapper">
+            <table><thead><tr><th>操作人</th><th>操作类型</th><th>资源类型</th><th>资源ID</th><th>详情</th><th>IP地址</th><th>结果</th><th>时间</th></tr></thead><tbody id="auditList"></tbody></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" id="modalConfirmBtn">确认</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+const API_BASE = '';
+let currentView = 'dashboard';
+let currentUser = null;
+
+function getToken() { return localStorage.getItem('jwt_token'); }
+function setToken(t) { localStorage.setItem('jwt_token', t); }
+function clearToken() { localStorage.removeItem('jwt_token'); localStorage.removeItem('user_info'); }
+
+async function api(url, options = {}) {
+  const token = getToken();
+  const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const resp = await fetch(API_BASE + url, { ...options, headers });
+  if (resp.status === 401) { clearToken(); showLogin(); throw new Error('未授权'); }
+  if (!resp.ok) { const err = await resp.json().catch(() => ({ message: '请求失败' })); throw new Error(err.message || resp.statusText); }
+  const text = await resp.text();
+  return text ? JSON.parse(text) : null;
+}
+
+function showToast(msg, type = 'info') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = 'toast toast-' + type;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+function showModal(title, body, onConfirm) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = body;
+  const btn = document.getElementById('modalConfirmBtn');
+  btn.onclick = () => { closeModal(); onConfirm(); };
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('active'); }
+
+function statusBadge(s) {
+  const m = { COMPLETED: 'green', PROCESSING: 'blue', FLAGGED: 'orange', ROLLED_BACK: 'red', CANCELLED: 'gray', PENDING: 'yellow', PENDING_REVIEW: 'yellow', AUTO_FLAGGED: 'orange', RESOLVED: 'green', ESCALATED: 'red', SETTLED: 'green', FAILED: 'red' };
+  return '<span class="badge badge-' + (m[s] || 'gray') + '">' + s + '</span>';
+}
+
+function riskBadge(score) {
+  if (score == null) return '-';
+  const s = parseFloat(score);
+  let c = 'green';
+  if (s >= 0.8) c = 'red'; else if (s >= 0.6) c = 'orange'; else if (s >= 0.3) c = 'yellow';
+  return '<span class="badge badge-' + c + '">' + s.toFixed(2) + '</span>';
+}
+
+function fmt(n, d = 2) { return n != null ? parseFloat(n).toFixed(d) : '-'; }
+function fmtTime(t) { return t ? t.replace('T', ' ').substring(0, 19) : '-'; }
+
+function showLogin() {
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+function showApp() {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+}
+
+const viewTitles = { dashboard: '监控仪表盘', payment: '支付管理', transaction: '交易记录', exchange: '汇率管理', aml: '反洗钱监控', compliance: '合规检查', settlement: '资金清算', audit: '审计日志' };
+
+function switchView(view) {
+  currentView = view;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + view).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
+  document.getElementById('headerTitle').textContent = viewTitles[view] || '';
+  loadViewData(view);
+}
+
+function loadViewData(view) {
+  switch (view) {
+    case 'dashboard': loadDashboard(); break;
+    case 'payment': loadPayments(); break;
+    case 'transaction': loadTransactions(); break;
+    case 'exchange': loadRates(); break;
+    case 'aml': loadAmlAlerts(); loadHighRiskAlerts(); break;
+    case 'compliance': loadComplianceRules(); break;
+    case 'settlement': loadSettlements(); break;
+    case 'audit': loadAuditLogs(); break;
+  }
+}
+
+// Dashboard
+async function loadDashboard() {
+  try {
+    const [stats, payments, alerts] = await Promise.all([
+      api('/api/dashboard/stats'),
+      api('/api/payment/list'),
+      api('/api/aml/alerts')
+    ]);
+    const sg = document.getElementById('dashboardStats');
+    sg.innerHTML = `
+      <div class="stat-card"><div class="stat-icon">💳</div><div class="stat-value">${stats.totalPayments}</div><div class="stat-label">总支付订单</div></div>
+      <div class="stat-card"><div class="stat-icon">✅</div><div class="stat-value">${stats.completedPayments}</div><div class="stat-label">已完成</div></div>
+      <div class="stat-card"><div class="stat-icon">⚠️</div><div class="stat-value">${stats.flaggedPayments}</div><div class="stat-label">已标记</div></div>
+      <div class="stat-card"><div class="stat-icon">🚨</div><div class="stat-value">${stats.pendingAlerts}</div><div class="stat-label">待处理警报</div></div>
+      <div class="stat-card"><div class="stat-icon">🔄</div><div class="stat-value">${stats.rolledBackPayments}</div><div class="stat-label">已回滚</div></div>
+      <div class="stat-card"><div class="stat-icon">📋</div><div class="stat-value">${stats.totalTransactions}</div><div class="stat-label">总交易记录</div></div>
+    `;
+    const ptb = document.getElementById('dashboardPayments');
+    ptb.innerHTML = (payments || []).slice(0, 10).map(p => `<tr>
+      <td>${p.orderNo}</td><td>${p.senderName || p.senderAccount}</td><td>${p.receiverName || p.receiverAccount}</td>
+      <td>${p.sourceCurrency}</td><td>${fmt(p.sourceAmount)}</td><td>${p.targetCurrency}</td><td>${fmt(p.targetAmount)}</td>
+      <td>${statusBadge(p.status)}</td><td>${riskBadge(p.riskScore)}</td><td>${fmtTime(p.createdAt)}</td>
+    </tr>`).join('') || '<tr><td colspan="10" class="empty-state">暂无数据</td></tr>';
+    const atb = document.getElementById('dashboardAlerts');
+    atb.innerHTML = (alerts || []).slice(0, 10).map(a => `<tr>
+      <td>${a.alertNo}</td><td>${a.orderNo || '-'}</td><td>${a.alertType}</td><td>${a.ruleName || '-'}</td>
+      <td>${riskBadge(a.riskScore)}</td><td>${statusBadge(a.status)}</td><td>${fmtTime(a.createdAt)}</td>
+    </tr>`).join('') || '<tr><td colspan="7" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载仪表盘失败: ' + e.message, 'error'); }
+}
+
+// Payments
+async function loadPayments() {
+  try {
+    const status = document.getElementById('paymentStatusFilter').value;
+    const params = status ? '?status=' + status : '';
+    const list = await api('/api/payment/list' + params);
+    const tb = document.getElementById('paymentList');
+    tb.innerHTML = (list || []).map(p => `<tr>
+      <td>${p.orderNo}</td><td>${p.senderName || p.senderAccount}</td><td>${p.receiverName || p.receiverAccount}</td>
+      <td>${p.sourceCurrency} ${fmt(p.sourceAmount)}</td><td>${p.targetCurrency} ${fmt(p.targetAmount)}</td>
+      <td>${fmt(p.exchangeRate, 4)}</td><td>${fmt(p.fee)}</td><td>${statusBadge(p.status)}</td><td>${riskBadge(p.riskScore)}</td>
+      <td>${fmtTime(p.createdAt)}</td>
+      <td class="actions-cell">
+        ${p.status === 'PROCESSING' || p.status === 'FLAGGED' ? `<button class="btn btn-success btn-sm" onclick="completePayment('${p.orderNo}')">完成</button><button class="btn btn-danger btn-sm" onclick="cancelPayment('${p.orderNo}')">取消</button>` : ''}
+        <button class="btn btn-secondary btn-sm" onclick="decryptPayment('${p.orderNo}')">🔓解密</button>
+      </td>
+    </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载支付列表失败: ' + e.message, 'error'); }
+}
+
+document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const fd = new FormData(this);
+  const body = {};
+  fd.forEach((v, k) => { if (v) body[k] = k === 'sourceAmount' ? parseFloat(v) : v; });
+  try {
+    await api('/api/payment/create', { method: 'POST', body: JSON.stringify(body) });
+    showToast('支付订单创建成功', 'success');
+    this.reset();
+    loadPayments();
+  } catch (e) { showToast('创建失败: ' + e.message, 'error'); }
+});
+
+async function completePayment(orderNo) {
+  showModal('确认完成', `确定要将订单 <strong>${orderNo}</strong> 标记为已完成吗？`, async () => {
+    try { await api('/api/payment/' + orderNo + '/complete', { method: 'POST' }); showToast('订单已完成', 'success'); loadPayments(); } catch (e) { showToast('操作失败: ' + e.message, 'error'); }
+  });
+}
+async function cancelPayment(orderNo) {
+  showModal('确认取消', `确定要取消订单 <strong>${orderNo}</strong> 吗？`, async () => {
+    try { await api('/api/payment/' + orderNo + '/cancel', { method: 'POST' }); showToast('订单已取消', 'success'); loadPayments(); } catch (e) { showToast('操作失败: ' + e.message, 'error'); }
+  });
+}
+async function decryptPayment(orderNo) {
+  try {
+    const r = await api('/api/payment/' + orderNo + '/decrypt');
+    showModal('解密结果', `<pre style="white-space:pre-wrap;word-break:break-all;color:var(--text);background:var(--input-bg);padding:12px;border-radius:6px;font-size:12px">${r.payload}</pre>`, () => {});
+  } catch (e) { showToast('解密失败: ' + e.message, 'error'); }
+}
+
+// Transactions
+async function loadTransactions() {
+  try {
+    const status = document.getElementById('transactionStatusFilter').value;
+    const params = status ? '?status=' + status : '';
+    const list = await api('/api/transaction/list' + params);
+    const tb = document.getElementById('transactionList');
+    tb.innerHTML = (list || []).map(t => `<tr>
+      <td>${t.transactionNo}</td><td>${t.orderNo}</td><td>${t.transactionType}</td><td>${t.currency}</td>
+      <td>${fmt(t.amount)}</td><td>${fmt(t.fee)}</td><td>${statusBadge(t.status)}</td><td>${t.counterparty || '-'}</td>
+      <td>${t.isRolledBack ? '✅ 是' : '否'}</td><td>${t.rollbackReason || '-'}</td><td>${fmtTime(t.createdAt)}</td>
+      <td>${!t.isRolledBack && t.status === 'COMPLETED' ? `<button class="btn btn-danger btn-sm" onclick="rollbackTransaction('${t.transactionNo}')">回滚</button>` : ''}</td>
+    </tr>`).join('') || '<tr><td colspan="12" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载交易记录失败: ' + e.message, 'error'); }
+}
+
+async function rollbackTransaction(transactionNo) {
+  showModal('确认回滚', `确定要回滚交易 <strong>${transactionNo}</strong> 吗？此操作不可逆。`, async () => {
+    try { await api('/api/transaction/' + transactionNo + '/rollback', { method: 'POST', body: JSON.stringify({ reason: '管理员手动回滚' }) }); showToast('交易已回滚', 'success'); loadTransactions(); } catch (e) { showToast('回滚失败: ' + e.message, 'error'); }
+  });
+}
+
+// Exchange Rates
+async function loadRates() {
+  try {
+    const list = await api('/api/exchange-rate/list');
+    const tb = document.getElementById('rateList');
+    tb.innerHTML = (list || []).map(r => `<tr>
+      <td>${r.baseCurrency}</td><td>${r.targetCurrency}</td><td>${fmt(r.rate, 6)}</td><td>${r.source || '-'}</td><td>${fmtTime(r.effectiveTime)}</td>
+    </tr>`).join('') || '<tr><td colspan="5" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载汇率失败: ' + e.message, 'error'); }
+}
+
+async function refreshRates() {
+  try {
+    const base = document.getElementById('refreshBase').value;
+    await api('/api/exchange-rate/refresh?base=' + base, { method: 'POST' });
+    showToast('汇率刷新成功', 'success');
+    loadRates();
+  } catch (e) { showToast('刷新失败: ' + e.message, 'error'); }
+}
+
+async function convertCurrency() {
+  try {
+    const base = document.getElementById('convertBase').value;
+    const target = document.getElementById('convertTarget').value;
+    const amount = document.getElementById('convertAmount').value;
+    const r = await api('/api/exchange-rate/convert?base=' + base + '&target=' + target + '&amount=' + amount);
+    document.getElementById('convertResult').style.display = 'block';
+    document.getElementById('convertResultValue').textContent = fmt(r.convertedAmount) + ' ' + r.targetCurrency;
+    document.getElementById('convertResultRate').textContent = '汇率: 1 ' + r.baseCurrency + ' = ' + fmt(r.rate, 6) + ' ' + r.targetCurrency + ' | 生效时间: ' + fmtTime(r.effectiveTime);
+  } catch (e) { showToast('兑换计算失败: ' + e.message, 'error'); }
+}
+
+// AML
+async function loadAmlAlerts() {
+  try {
+    const status = document.getElementById('amlStatusFilter').value;
+    const params = status ? '?status=' + status : '';
+    const list = await api('/api/aml/alerts' + params);
+    const tb = document.getElementById('amlList');
+    tb.innerHTML = (list || []).map(a => `<tr>
+      <td>${a.alertNo}</td><td>${a.transactionNo}</td><td>${a.orderNo || '-'}</td><td>${a.alertType}</td>
+      <td>${a.ruleName || '-'}</td><td>${riskBadge(a.riskScore)}</td><td>${statusBadge(a.status)}</td>
+      <td>${a.assignedTo || '-'}</td><td>${a.resolution || '-'}</td><td>${fmtTime(a.createdAt)}</td>
+      <td>${a.status !== 'RESOLVED' ? `<button class="btn btn-success btn-sm" onclick="resolveAlert('${a.alertNo}')">解决</button>` : ''}</td>
+    </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载AML警报失败: ' + e.message, 'error'); }
+}
+
+async function loadHighRiskAlerts() {
+  try {
+    const minScore = document.getElementById('highRiskMinScore').value || '0.7';
+    const list = await api('/api/aml/alerts/high-risk?minScore=' + minScore);
+    const tb = document.getElementById('highRiskList');
+    tb.innerHTML = (list || []).map(a => `<tr>
+      <td>${a.alertNo}</td><td>${a.transactionNo}</td><td>${a.alertType}</td><td>${riskBadge(a.riskScore)}</td>
+      <td>${statusBadge(a.status)}</td><td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.description || '-'}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="empty-state">暂无高风险警报</td></tr>';
+  } catch (e) { showToast('加载高风险警报失败: ' + e.message, 'error'); }
+}
+
+async function resolveAlert(alertNo) {
+  showModal('解决警报', `<p>确定要解决警报 <strong>${alertNo}</strong> 吗？</p><div class="form-group" style="margin-top:12px"><label>解决方案</label><input type="text" id="resolutionInput" style="width:100%;background:var(--input-bg);border:1px solid var(--border);border-radius:var(--radius);padding:8px;color:var(--text)" placeholder="请输入解决方案" value="经审核确认无风险"></div>`, async () => {
+    try {
+      const resolution = document.getElementById('resolutionInput').value;
+      await api('/api/aml/alerts/' + alertNo + '/resolve', { method: 'POST', body: JSON.stringify({ resolution }) });
+      showToast('警报已解决', 'success');
+      loadAmlAlerts();
+      loadHighRiskAlerts();
+    } catch (e) { showToast('操作失败: ' + e.message, 'error'); }
+  });
+}
+
+// Compliance
+async function loadComplianceRules() {
+  try {
+    const list = await api('/api/compliance/rules');
+    const tb = document.getElementById('complianceList');
+    tb.innerHTML = (list || []).map(r => `<tr>
+      <td>${r.ruleCode}</td><td>${r.ruleName}</td><td>${r.ruleType}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.description || '-'}</td>
+      <td>${r.thresholdValue != null ? fmt(r.thresholdValue) : '-'}</td><td>${r.currency || '-'}</td>
+      <td>${r.severity ? '<span class="badge badge-' + ({ HIGH: 'red', MEDIUM: 'orange', LOW: 'yellow' }[r.severity] || 'gray') + '">' + r.severity + '</span>' : '-'}</td>
+      <td>${r.isEnabled ? '<span class="badge badge-green">已启用</span>' : '<span class="badge badge-gray">已禁用</span>'}</td>
+      <td><button class="btn btn-sm ${r.isEnabled ? 'btn-warning' : 'btn-success'}" onclick="toggleRule(${r.id},${!r.isEnabled})">${r.isEnabled ? '禁用' : '启用'}</button></td>
+    </tr>`).join('') || '<tr><td colspan="9" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载合规规则失败: ' + e.message, 'error'); }
+}
+
+async function toggleRule(id, enabled) {
+  try {
+    await api('/api/compliance/rules/' + id, { method: 'PUT', body: JSON.stringify({ enabled }) });
+    showToast(enabled ? '规则已启用' : '规则已禁用', 'success');
+    loadComplianceRules();
+  } catch (e) { showToast('操作失败: ' + e.message, 'error'); }
+}
+
+// Settlement
+async function loadSettlements() {
+  try {
+    const status = document.getElementById('settlementStatusFilter').value;
+    const params = status ? '?status=' + status : '';
+    const list = await api('/api/settlement/list' + params);
+    const tb = document.getElementById('settlementList');
+    tb.innerHTML = (list || []).map(s => `<tr>
+      <td>${s.settlementNo}</td><td>${s.orderNo}</td><td>${s.settlementType}</td><td>${s.currency}</td>
+      <td>${fmt(s.amount)}</td><td>${statusBadge(s.status)}</td><td>${s.channel || '-'}</td>
+      <td>${s.counterpartyBank || '-'}</td><td>${s.swiftCode || '-'}</td><td>${fmtTime(s.settlementTime)}</td>
+      <td>${s.status === 'PENDING' || s.status === 'PROCESSING' ? `<button class="btn btn-primary btn-sm" onclick="processSettlement('${s.orderNo}')">执行清算</button>` : ''}</td>
+    </tr>`).join('') || '<tr><td colspan="11" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载清算记录失败: ' + e.message, 'error'); }
+}
+
+async function processSettlement(orderNo) {
+  showModal('确认清算', `确定要对订单 <strong>${orderNo}</strong> 执行资金清算吗？`, async () => {
+    try { await api('/api/settlement/process/' + orderNo, { method: 'POST' }); showToast('清算执行成功', 'success'); loadSettlements(); } catch (e) { showToast('清算失败: ' + e.message, 'error'); }
+  });
+}
+
+// Audit
+async function loadAuditLogs() {
+  try {
+    const operator = document.getElementById('auditOperator').value;
+    const action = document.getElementById('auditAction').value;
+    const resourceType = document.getElementById('auditResourceType').value;
+    let params = [];
+    if (operator) params.push('operator=' + encodeURIComponent(operator));
+    if (action) params.push('action=' + encodeURIComponent(action));
+    if (resourceType) params.push('resourceType=' + encodeURIComponent(resourceType));
+    const qs = params.length ? '?' + params.join('&') : '';
+    const list = await api('/api/audit/logs' + qs);
+    const tb = document.getElementById('auditList');
+    tb.innerHTML = (list || []).map(l => `<tr>
+      <td>${l.operator}</td><td>${l.action}</td><td>${l.resourceType}</td><td>${l.resourceId || '-'}</td>
+      <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.detail || '-'}</td>
+      <td>${l.ipAddress || '-'}</td><td>${l.result ? '<span class="badge badge-' + (l.result === 'SUCCESS' ? 'green' : 'red') + '">' + l.result + '</span>' : '-'}</td>
+      <td>${fmtTime(l.createdAt)}</td>
+    </tr>`).join('') || '<tr><td colspan="8" class="empty-state">暂无数据</td></tr>';
+  } catch (e) { showToast('加载审计日志失败: ' + e.message, 'error'); }
+}
+
+// Login
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const username = document.getElementById('loginUsername').value;
+  const password = document.getElementById('loginPassword').value;
+  try {
+    const resp = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+    setToken(resp.token);
+    currentUser = { username: resp.username, roles: resp.roles };
+    localStorage.setItem('user_info', JSON.stringify(currentUser));
+    document.getElementById('sidebarUsername').textContent = resp.username;
+    document.getElementById('sidebarRoles').textContent = (resp.roles || []).join(', ');
+    showApp();
+    switchView('dashboard');
+    showToast('登录成功，欢迎回来', 'success');
+  } catch (e) { showToast('登录失败: ' + e.message, 'error'); }
+});
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  showModal('退出登录', '确定要退出登录吗？', () => {
+    clearToken();
+    currentUser = null;
+    showLogin();
+    showToast('已退出登录', 'info');
+  });
+});
+
+// Navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => switchView(item.dataset.view));
+});
+
+// Init
+(function init() {
+  const token = getToken();
+  const info = localStorage.getItem('user_info');
+  if (token && info) {
+    try {
+      currentUser = JSON.parse(info);
+      document.getElementById('sidebarUsername').textContent = currentUser.username;
+      document.getElementById('sidebarRoles').textContent = (currentUser.roles || []).join(', ');
+      showApp();
+      switchView('dashboard');
+    } catch (e) { showLogin(); }
+  } else {
+    showLogin();
+  }
+})();
+</script>
+</body>
+</html>

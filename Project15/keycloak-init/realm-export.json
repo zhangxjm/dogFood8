@@ -1,0 +1,85 @@
+{
+  "realm": "crossborder-payment",
+  "enabled": true,
+  "sslRequired": "none",
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrator role"
+      },
+      {
+        "name": "COMPLIANCE_OFFICER",
+        "description": "Compliance officer role"
+      },
+      {
+        "name": "RISK_ANALYST",
+        "description": "Risk analyst role"
+      },
+      {
+        "name": "OPERATOR",
+        "description": "Operator role"
+      },
+      {
+        "name": "VIEWER",
+        "description": "Viewer role"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "crossborder-app",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@crossborder-payment.com",
+      "firstName": "System",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "username": "compliance",
+      "enabled": true,
+      "email": "compliance@crossborder-payment.com",
+      "firstName": "Compliance",
+      "lastName": "Officer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "COMPLIANCE_OFFICER",
+        "RISK_ANALYST"
+      ]
+    }
+  ]
+}
