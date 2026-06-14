@@ -1,26 +1,28 @@
-FROM golang:1.21-alpine AS builder
+FROM golang:1.22-bookworm AS builder
 
 WORKDIR /app
 
-RUN apk add --no-cache git gcc musl-dev
+ENV CGO_ENABLED=0
+ENV GOOS=linux
+ENV GOARCH=amd64
 
 COPY go.mod go.sum ./
 RUN go mod download
 
 COPY . .
-RUN CGO_ENABLED=1 GOOS=linux go build -o relic-server .
+RUN go build -a -installsuffix cgo -ldflags="-s -w -extldflags '-static'" -tags "netgo,osusergo" -o relic-server .
 
-FROM alpine:latest
+FROM debian:bookworm-slim
 
-RUN apk add --no-cache ca-certificates tzdata wget
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates tzdata wget curl && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY --from=builder /app/relic-server .
-COPY --from=builder /app/templates ./templates
 COPY --from=builder /app/wasm ./wasm
 
-RUN mkdir -p /app/data /app/uploads
+RUN mkdir -p /app/data /app/uploads /app/templates
 
-EXPOSE 8080
+EXPOSE 8099
 
 CMD ["./relic-server"]

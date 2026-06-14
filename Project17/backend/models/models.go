@@ -1,9 +1,11 @@
 package models
 
 import (
+	"database/sql"
 	"log"
 	"time"
 
+	_ "modernc.org/sqlite"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
@@ -134,7 +136,18 @@ type OperationLog struct {
 
 func InitDB(dbPath string) {
 	var err error
-	DB, err = gorm.Open(sqlite.Open(dbPath), &gorm.Config{
+	dsn := dbPath + "?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(ON)"
+	sqlDB, err := sql.Open("sqlite", dsn)
+	if err != nil {
+		log.Fatalf("Failed to open sqlite: %v", err)
+	}
+	sqlDB.SetMaxOpenConns(1)
+	sqlDB.SetMaxIdleConns(1)
+	DB, err = gorm.Open(sqlite.Dialector{
+		DriverName: "sqlite",
+		DSN:        dsn,
+		Conn:       sqlDB,
+	}, &gorm.Config{
 		Logger: logger.Default.LogMode(logger.Warn),
 	})
 	if err != nil {
