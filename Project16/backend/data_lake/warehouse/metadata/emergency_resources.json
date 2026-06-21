@@ -1,0 +1,34 @@
+{
+  "name": "emergency_resources",
+  "schema": {
+    "id": "int64",
+    "name": "str",
+    "type": "str",
+    "status": "str",
+    "department_id": "int64",
+    "capacity": "int64"
+  },
+  "partition_by": [],
+  "location": "D:\\TraeProject\\dogFood8\\Project16\\backend\\data_lake\\warehouse\\emergency_resources",
+  "snapshots": [
+    {
+      "snapshot_id": "20260614_143434_889109",
+      "timestamp": "2026-06-14T14:34:34.891931",
+      "records": 23,
+      "file": "emergency_resources_20260614_143434_889109.parquet",
+      "file_size_bytes": 4943,
+      "partition": {},
+      "storage_engine": "pyarrow_parquet"
+    },
+    {
+      "snapshot_id": "20260614_143552_016305",
+      "timestamp": "2026-06-14T14:35:52.066665",
+      "records": 23,
+      "file": "emergency_resources_20260614_143552_016305.parquet",
+      "file_size_bytes": 8998,
+      "partition": {},
+      "storage_engine": "pyarrow_parquet"
+    }
+  ],
+  "created_at": "2026-06-14T14:34:34.887347"
+}

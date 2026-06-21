@@ -1,0 +1,32 @@
+{
+  "name": "dispatch_records",
+  "schema": {
+    "id": "int64",
+    "incident_id": "int64",
+    "resource_id": "int64",
+    "status": "str",
+    "route_info": "str",
+    "estimated_arrival": "str",
+    "actual_arrival": "str",
+    "completed_at": "str",
+    "notes": "str",
+    "created_at": "str"
+  },
+  "partition_by": [],
+  "location": "D:\\TraeProject\\dogFood8\\Project16\\backend\\data_lake\\warehouse\\dispatch_records",
+  "snapshots": [
+    {
+      "snapshot_id": "20260614_143552_074411",
+      "timestamp": "2026-06-14T14:35:52.092430",
+      "records": 321,
+      "file": "dispatch_records_20260614_143552_074411.parquet",
+      "file_size_bytes": 29081,
+      "partition": {
+        "year": 2026,
+        "month": "06"
+      },
+      "storage_engine": "pyarrow_parquet"
+    }
+  ],
+  "created_at": "2026-06-14T14:35:52.068931"
+}
