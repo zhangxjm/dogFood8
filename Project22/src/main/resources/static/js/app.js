@@ -564,7 +564,7 @@ const App = (function () {
      * 初始化退出按钮
      */
     function initLogout() {
-        const logoutBtn = document.querySelector('.btn-logout');
+        const logoutBtn = document.querySelector('#logoutBtn, .logout-btn, .btn-logout');
         if (logoutBtn) {
             logoutBtn.addEventListener('click', async () => {
                 const confirmed = await showConfirm('退出确认', '确定要退出登录吗？');
