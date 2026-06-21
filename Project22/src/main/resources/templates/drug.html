@@ -45,194 +45,84 @@
                 <div class="card">
                     <div class="toolbar">
                         <div class="toolbar-left">
-                            <input type="text" class="search-input" placeholder="请输入药品名称或编码搜索">
-                            <select>
-                                <option value="">全部类型</option>
-                                <option value="化学药">化学药</option>
-                                <option value="生物药">生物药</option>
-                                <option value="中药">中药</option>
-                            </select>
-                            <select>
-                                <option value="">全部研发阶段</option>
-                                <option value="靶点发现">靶点发现</option>
-                                <option value="临床前研究">临床前研究</option>
-                                <option value="I期临床">I期临床</option>
-                                <option value="II期临床">II期临床</option>
-                                <option value="III期临床">III期临床</option>
-                                <option value="已上市">已上市</option>
-                            </select>
-                            <button class="btn btn-primary">搜索</button>
-                            <button class="btn btn-default">重置</button>
+                            <input type="text" id="drug-search-keyword" class="search-input" placeholder="请输入药品名称或编码搜索">
+                            <select id="drug-search-type"></select>
+                            <select id="drug-search-stage"></select>
+                            <button class="btn btn-primary" id="drug-btn-search">搜索</button>
+                            <button class="btn btn-default" id="drug-btn-reset">重置</button>
                         </div>
                         <div class="toolbar-right">
-                            <button class="btn btn-success" data-open-modal="drugModal">+ 新增药品</button>
+                            <button class="btn btn-success" id="drug-btn-add">+ 新增药品</button>
                         </div>
                     </div>
-                    <div class="table-wrapper">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>药品编码</th>
-                                    <th>药品名称</th>
-                                    <th>类型</th>
-                                    <th>研发阶段</th>
-                                    <th>所属团队</th>
-                                    <th>创建时间</th>
-                                    <th>操作</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>BP-2024-001</td>
-                                    <td>新型抗肿瘤药物</td>
-                                    <td><span class="badge badge-info">化学药</span></td>
-                                    <td><span class="badge badge-warning">临床前研究</span></td>
-                                    <td>肿瘤研发团队</td>
-                                    <td>2024-01-10 09:00</td>
-                                    <td>
-                                        <div class="table-actions">
-                                            <button class="btn btn-sm btn-primary">编辑</button>
-                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>BP-2024-002</td>
-                                    <td>糖尿病治疗新药</td>
-                                    <td><span class="badge badge-info">生物药</span></td>
-                                    <td><span class="badge badge-info">I期临床</span></td>
-                                    <td>代谢疾病团队</td>
-                                    <td>2024-01-08 14:30</td>
-                                    <td>
-                                        <div class="table-actions">
-                                            <button class="btn btn-sm btn-primary">编辑</button>
-                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>BP-2023-015</td>
-                                    <td>心脑血管药物</td>
-                                    <td><span class="badge badge-info">化学药</span></td>
-                                    <td><span class="badge badge-success">III期临床</span></td>
-                                    <td>心血管团队</td>
-                                    <td>2023-12-20 10:15</td>
-                                    <td>
-                                        <div class="table-actions">
-                                            <button class="btn btn-sm btn-primary">编辑</button>
-                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>BP-2023-008</td>
-                                    <td>抗感染药物</td>
-                                    <td><span class="badge badge-info">化学药</span></td>
-                                    <td><span class="badge badge-success">已上市</span></td>
-                                    <td>抗感染团队</td>
-                                    <td>2023-11-05 16:00</td>
-                                    <td>
-                                        <div class="table-actions">
-                                            <button class="btn btn-sm btn-primary">编辑</button>
-                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>BP-2023-003</td>
-                                    <td>自身免疫疾病药物</td>
-                                    <td><span class="badge badge-info">生物药</span></td>
-                                    <td><span class="badge badge-warning">II期临床</span></td>
-                                    <td>免疫疾病团队</td>
-                                    <td>2023-10-12 11:20</td>
-                                    <td>
-                                        <div class="table-actions">
-                                            <button class="btn btn-sm btn-primary">编辑</button>
-                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
-                                        </div>
-                                    </td>
-                                </tr>
-                            </tbody>
+                    <div class="table-wrapper" id="drug-table-container">
+                        <table id="drug-table">
+                            <thead></thead>
+                            <tbody></tbody>
                         </table>
-                    </div>
-                    <div class="pagination">
-                        <span class="pagination-info">共 128 条记录</span>
-                        <button>&lt;</button>
-                        <button class="active">1</button>
-                        <button>2</button>
-                        <button>3</button>
-                        <button>...</button>
-                        <button>26</button>
-                        <button>&gt;</button>
                     </div>
                 </div>
             </main>
         </div>
     </div>
 
-    <div class="modal-overlay" id="drugModal">
+    <div class="modal-overlay" id="drug-modal">
         <div class="modal">
             <div class="modal-header">
-                <div class="modal-title">新增药品</div>
-                <span class="modal-close" data-close-modal="drugModal">&times;</span>
+                <span class="modal-title" id="drug-modal-title">新增药品</span>
+                <span class="modal-close" onclick="App.closeModal('drug-modal')">&times;</span>
             </div>
             <div class="modal-body">
-                <form>
+                <form id="drug-form">
+                    <input type="hidden" id="drug-form-id" name="id">
                     <div class="form-row">
                         <div class="form-group">
                             <label>药品名称</label>
-                            <input type="text" placeholder="请输入药品名称">
+                            <input type="text" name="name" placeholder="请输入药品名称">
                         </div>
                         <div class="form-group">
                             <label>药品编码</label>
-                            <input type="text" placeholder="请输入药品编码">
+                            <input type="text" name="code" placeholder="请输入药品编码">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label>药品类型</label>
-                            <select>
+                            <select id="drug-form-type" name="type">
                                 <option value="">请选择</option>
-                                <option value="化学药">化学药</option>
-                                <option value="生物药">生物药</option>
-                                <option value="中药">中药</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label>研发阶段</label>
-                            <select>
+                            <select id="drug-form-stage" name="stage">
                                 <option value="">请选择</option>
-                                <option value="靶点发现">靶点发现</option>
-                                <option value="临床前研究">临床前研究</option>
-                                <option value="I期临床">I期临床</option>
-                                <option value="II期临床">II期临床</option>
-                                <option value="III期临床">III期临床</option>
-                                <option value="已上市">已上市</option>
                             </select>
                         </div>
                     </div>
                     <div class="form-group">
                         <label>所属团队</label>
-                        <select>
+                        <select id="drug-form-teamId" name="teamId">
                             <option value="">请选择</option>
-                            <option value="1">肿瘤研发团队</option>
-                            <option value="2">代谢疾病团队</option>
-                            <option value="3">心血管团队</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>药品描述</label>
-                        <textarea rows="4" placeholder="请输入药品描述"></textarea>
+                        <textarea name="description" rows="4" placeholder="请输入药品描述"></textarea>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-default" data-close-modal="drugModal">取消</button>
-                <button class="btn btn-primary">保存</button>
+                <button class="btn btn-default" id="drug-btn-cancel">取消</button>
+                <button class="btn btn-primary" id="drug-btn-save">保存</button>
             </div>
         </div>
     </div>
 
     <script src="/static/js/app.js"></script>
+    <script src="/static/js/drug.js"></script>
+    <script>
+        App.init();
+        Drug.init();
+    </script>
 </body>
 </html>
