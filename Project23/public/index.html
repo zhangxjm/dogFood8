@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>轨道交通信号设备监控与故障追溯系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 17l6-6 4 4 8-8"/>
+                        <path d="M14 7h7v7"/>
+                    </svg>
+                </div>
+                <div class="title-section">
+                    <h1>轨道交通信号设备监控与故障追溯系统</h1>
+                    <p class="subtitle">Railway Signal Equipment Monitoring &amp; Fault Traceability System</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="connectionText">连接中...</span>
+                </div>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </header>
+
+        <nav class="app-nav">
+            <ul>
+                <li class="nav-item active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    监控面板
+                </li>
+                <li class="nav-item" data-tab="alarms">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    报警中心
+                    <span class="badge" id="alarmBadge">0</span>
+                </li>
+                <li class="nav-item" data-tab="waveform">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                    </svg>
+                    波形回溯
+                </li>
+                <li class="nav-item" data-tab="map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                        <line x1="8" y1="2" x2="8" y2="18"/>
+                        <line x1="16" y1="6" x2="16" y2="22"/>
+                    </svg>
+                    GIS地图
+                </li>
+                <li class="nav-item" data-tab="devices">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                        <line x1="8" y1="21" x2="16" y2="21"/>
+                        <line x1="12" y1="17" x2="12" y2="21"/>
+                    </svg>
+                    设备管理
+                </li>
+            </ul>
+        </nav>
+
+        <main class="app-main">
+            <section id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon normal">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>总设备数</h3>
+                            <p class="stat-value" id="totalDevices">0</p>
+                            <p class="stat-label">信号设备总量</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>正常运行</h3>
+                            <p class="stat-value text-success" id="normalDevices">0</p>
+                            <p class="stat-label">设备状态正常</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>预警设备</h3>
+                            <p class="stat-value text-warning" id="warningDevices">0</p>
+                            <p class="stat-label">需要关注</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon danger">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="15" y1="9" x2="9" y2="15"/>
+                                <line x1="9" y1="9" x2="15" y2="15"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>故障设备</h3>
+                            <p class="stat-value text-danger" id="faultDevices">0</p>
+                            <p class="stat-label">需立即处理</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card alarm-stat">
+                            <div class="stat-icon alarm">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>活动报警</h3>
+                                <p class="stat-value text-alarm" id="activeAlarms">0</p>
+                                <p class="stat-label">未处理报警数</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon track">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>占用区段</h3>
+                            <p class="stat-value text-track" id="occupiedTracks">0</p>
+                            <p class="stat-label">轨道电路占用</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>实时监控概览</h2>
+                            <span class="badge live-badge">实时</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="device-tabs">
+                                <button class="device-tab active" data-device-type="signal">信号机</button>
+                                <button class="device-tab" data-device-type="switch">转辙机</button>
+                                <button class="device-tab" data-device-type="track">轨道电路</button>
+                            </div>
+                            <div class="device-list" id="deviceList">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>最新报警</h2>
+                            <a href="#" class="link-more" onclick="switchTab('alarms'); return false;">查看全部</a>
+                        </div>
+                        <div class="panel-body">
+                            <div class="alarm-list" id="recentAlarms">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel panel-wide">
+                        <div class="panel-header">
+                            <h2>系统趋势</h2>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="legend-dot bg-success"></span>正常设备</span>
+                                <span class="legend-item"><span class="legend-dot bg-warning"></span>预警设备</span>
+                                <span class="legend-item"><span class="legend-dot bg-danger"></span>故障设备</span>
+                            </div>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="trendChart" height="100"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>线路状态</h2>
+                        </div>
+                        <div class="panel-body">
+                            <div class="line-status-list" id="lineStatusList">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="alarms" class="tab-content">
+                <div class="alarms-header">
+                    <div class="alarms-filters">
+                        <button class="filter-btn active" data-filter="all">全部报警</button>
+                        <button class="filter-btn" data-filter="active">活动报警</button>
+                        <button class="filter-btn" data-filter="critical">严重</button>
+                        <button class="filter-btn" data-filter="warning">警告</button>
+                    </div>
+                    <div class="alarms-actions">
+                        <button class="btn btn-primary" onclick="acknowledgeAllAlarms()">批量确认</button>
+                    </div>
+                </div>
+                <div class="alarm-table-container">
+                    <table class="alarm-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>设备编号</th>
+                                <th>报警类型</th>
+                                <th>严重程度</th>
+                                <th>描述</th>
+                                <th>时间</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alarmTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="waveform" class="tab-content">
+                <div class="waveform-header">
+                    <div class="device-selector">
+                        <label>选择设备：</label>
+                        <select id="waveformDeviceSelect">
+                        </select>
+                    </div>
+                    <div class="time-range">
+                        <label>时间范围：</label>
+                        <select id="timeRangeSelect">
+                            <option value="10">最近10条</option>
+                            <option value="50">最近50条</option>
+                            <option value="100">最近100条</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="loadWaveformData()">查询</button>
+                </div>
+                <div class="waveform-container">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>电压波形</h2>
+                            <span class="unit">V</span>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="voltageChart" height="120"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>电流波形</h2>
+                            <span class="unit">A</span>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="currentChart" height="120"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>温度趋势</h2>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="tempChart" height="120"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h2>信号强度</h2>
+                            <span class="unit">%</span>
+                        </div>
+                        <div class="panel-body">
+                            <canvas id="signalChart" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>详细数据记录</h2>
+                    </div>
+                    <div class="panel-body">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>序号</th>
+                                    <th>时间</th>
+                                    <th>电压(V)</th>
+                                    <th>电流(A)</th>
+                                    <th>温度(°C)</th>
+                                    <th>信号强度(%)</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody id="waveformDataTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="map" class="tab-content">
+                <div class="map-container">
+                    <div id="map" class="leaflet-map"></div>
+                    <div class="map-legend">
+                        <h3>图例</h3>
+                        <div class="legend-item">
+                            <span class="map-marker-dot normal"></span>
+                            <span>正常设备</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="map-marker-dot warning"></span>
+                            <span>预警设备</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="map-marker-dot fault"></span>
+                            <span>故障设备</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="map-line metro"></span>
+                            <span>地铁线路</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="map-line highspeed"></span>
+                            <span>高铁线路</span>
+                        </div>
+                    </div>
+                    <div class="map-info-panel" id="mapInfoPanel">
+                        <h3 id="mapInfoTitle">设备信息</h3>
+                        <div id="mapInfoContent">
+                            <p class="hint">点击地图上的设备查看详细信息</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="devices" class="tab-content">
+                <div class="devices-header">
+                    <h2>设备管理</h2>
+                    <div class="device-type-tabs">
+                        <button class="type-tab active" data-type="signal">信号机</button>
+                        <button class="type-tab" data-type="switch">转辙机</button>
+                        <button class="type-tab" data-type="track">轨道电路</button>
+                    </div>
+                </div>
+                <div class="device-grid" id="deviceGrid">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="alarmToast" class="alarm-toast hidden">
+        <div class="toast-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+        </div>
+        <div class="toast-content">
+            <h4 id="toastTitle">新报警</h4>
+            <p id="toastMessage">报警信息</p>
+        </div>
+        <button class="toast-close" onclick="closeToast()">&times;</button>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

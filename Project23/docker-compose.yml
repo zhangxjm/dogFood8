@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  rqlite:
+    image: rqlite/rqlite:latest
+    container_name: signal-monitor-rqlite
+    ports:
+      - "4001:4001"
+      - "4002:4002"
+    volumes:
+      - rqlite-data:/rqlite/file
+    command: rqlited -node-id 1 -http-addr 0.0.0.0:4001 -raft-addr 0.0.0.0:4002 /rqlite/file/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4001/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  geoserver:
+    image: docker.osgeo.org/geoserver:2.25.x
+    container_name: signal-monitor-geoserver
+    ports:
+      - "8080:8080"
+    environment:
+      - INSTALL_EXTENSIONS=true
+      - STABLE_EXTENSIONS=ysld,css,feature-pregeneralized
+      - GEOSERVER_ADMIN_USER=admin
+      - GEOSERVER_ADMIN_PASSWORD=geoserver123
+    volumes:
+      - geoserver-data:/opt/geoserver_data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/geoserver/web/"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  rqlite-data:
+  geoserver-data:
