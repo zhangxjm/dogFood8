@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户管理 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user" class="active">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">用户管理</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">用户管理</h2>
+                    <div class="page-breadcrumb">首页 / 用户管理</div>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" class="search-input" placeholder="请输入用户名或姓名搜索">
+                            <select>
+                                <option value="">全部角色</option>
+                                <option value="ADMIN">系统管理员</option>
+                                <option value="MANAGER">团队负责人</option>
+                                <option value="RESEARCHER">研究员</option>
+                                <option value="VIEWER">访客</option>
+                            </select>
+                            <select>
+                                <option value="">全部团队</option>
+                                <option value="1">肿瘤研发团队</option>
+                                <option value="2">代谢疾病团队</option>
+                                <option value="3">心血管团队</option>
+                            </select>
+                            <button class="btn btn-primary">搜索</button>
+                            <button class="btn btn-default">重置</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-success" data-open-modal="userModal">+ 新增用户</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>用户名</th>
+                                    <th>真实姓名</th>
+                                    <th>邮箱</th>
+                                    <th>电话</th>
+                                    <th>角色</th>
+                                    <th>所属团队</th>
+                                    <th>创建时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>admin</td>
+                                    <td>系统管理员</td>
+                                    <td>admin@biopharma.com</td>
+                                    <td>13800138000</td>
+                                    <td><span class="badge badge-danger">系统管理员</span></td>
+                                    <td>-</td>
+                                    <td>2023-01-01 00:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>zhangboshi</td>
+                                    <td>张博士</td>
+                                    <td>zhangbs@biopharma.com</td>
+                                    <td>13800138001</td>
+                                    <td><span class="badge badge-info">团队负责人</span></td>
+                                    <td>肿瘤研发团队</td>
+                                    <td>2023-06-01 09:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>liboshi</td>
+                                    <td>李博士</td>
+                                    <td>libsh@biopharma.com</td>
+                                    <td>13800138002</td>
+                                    <td><span class="badge badge-info">团队负责人</span></td>
+                                    <td>代谢疾病团队</td>
+                                    <td>2023-06-15 10:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>wangboshi</td>
+                                    <td>王博士</td>
+                                    <td>wangbs@biopharma.com</td>
+                                    <td>13800138003</td>
+                                    <td><span class="badge badge-info">团队负责人</span></td>
+                                    <td>心血管团队</td>
+                                    <td>2023-07-01 14:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>zhangsan</td>
+                                    <td>张三</td>
+                                    <td>zhangsan@biopharma.com</td>
+                                    <td>13800138010</td>
+                                    <td><span class="badge badge-success">研究员</span></td>
+                                    <td>肿瘤研发团队</td>
+                                    <td>2023-07-10 09:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>lisi</td>
+                                    <td>李四</td>
+                                    <td>lisi@biopharma.com</td>
+                                    <td>13800138011</td>
+                                    <td><span class="badge badge-success">研究员</span></td>
+                                    <td>安全评价团队</td>
+                                    <td>2023-08-05 10:15</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>wangwu</td>
+                                    <td>王五</td>
+                                    <td>wangwu@biopharma.com</td>
+                                    <td>13800138012</td>
+                                    <td><span class="badge badge-success">研究员</span></td>
+                                    <td>临床研究团队</td>
+                                    <td>2023-09-01 11:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-warning">重置密码</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 68 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>4</button>
+                        <button>...</button>
+                        <button>14</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="userModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">新增用户</div>
+                <span class="modal-close" data-close-modal="userModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>用户名</label>
+                            <input type="text" placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label>真实姓名</label>
+                            <input type="text" placeholder="请输入真实姓名">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>初始密码</label>
+                            <input type="password" placeholder="请输入初始密码">
+                        </div>
+                        <div class="form-group">
+                            <label>确认密码</label>
+                            <input type="password" placeholder="请再次输入密码">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <input type="email" placeholder="请输入邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label>电话</label>
+                            <input type="text" placeholder="请输入电话">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>角色</label>
+                            <select>
+                                <option value="">请选择角色</option>
+                                <option value="ADMIN">系统管理员</option>
+                                <option value="MANAGER">团队负责人</option>
+                                <option value="RESEARCHER">研究员</option>
+                                <option value="VIEWER">访客</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>所属团队</label>
+                            <select>
+                                <option value="">请选择团队</option>
+                                <option value="1">肿瘤研发团队</option>
+                                <option value="2">代谢疾病团队</option>
+                                <option value="3">心血管团队</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-close-modal="userModal">取消</button>
+                <button class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

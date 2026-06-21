@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据溯源 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace" class="active">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">数据溯源</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">数据溯源</h2>
+                    <div class="page-breadcrumb">首页 / 数据溯源</div>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <select>
+                                <option value="">全部数据表</option>
+                                <option value="drug">药品表</option>
+                                <option value="experiment">实验表</option>
+                                <option value="experiment_data">实验数据表</option>
+                                <option value="reagent">试剂耗材表</option>
+                                <option value="clinical_data">临床数据表</option>
+                                <option value="sys_user">用户表</option>
+                            </select>
+                            <select>
+                                <option value="">全部操作类型</option>
+                                <option value="INSERT">新增</option>
+                                <option value="UPDATE">修改</option>
+                                <option value="DELETE">删除</option>
+                            </select>
+                            <input type="text" class="search-input" placeholder="操作人ID或记录ID搜索">
+                            <input type="date" placeholder="开始日期">
+                            <span>至</span>
+                            <input type="date" placeholder="结束日期">
+                            <button class="btn btn-primary">查询</button>
+                            <button class="btn btn-default">重置</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-success">导出日志</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>操作时间</th>
+                                    <th>数据表</th>
+                                    <th>记录ID</th>
+                                    <th>操作类型</th>
+                                    <th>操作人ID</th>
+                                    <th>变更前数据</th>
+                                    <th>变更后数据</th>
+                                    <th>备注</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15 14:30:25</td>
+                                    <td>drug</td>
+                                    <td>15</td>
+                                    <td><span class="badge badge-info">新增</span></td>
+                                    <td>1</td>
+                                    <td>-</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>新增药品</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 13:15:42</td>
+                                    <td>experiment</td>
+                                    <td>3</td>
+                                    <td><span class="badge badge-warning">修改</span></td>
+                                    <td>2</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>更新实验进度</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 11:20:18</td>
+                                    <td>clinical_data</td>
+                                    <td>125</td>
+                                    <td><span class="badge badge-info">新增</span></td>
+                                    <td>5</td>
+                                    <td>-</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>临床数据录入</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 10:05:33</td>
+                                    <td>reagent</td>
+                                    <td>98</td>
+                                    <td><span class="badge badge-danger">删除</span></td>
+                                    <td>4</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>-</td>
+                                    <td>过期试剂清理</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-14 17:45:09</td>
+                                    <td>experiment_workflow</td>
+                                    <td>6</td>
+                                    <td><span class="badge badge-info">新增</span></td>
+                                    <td>1</td>
+                                    <td>-</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>新增实验流程模板</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-14 16:30:55</td>
+                                    <td>experiment_data</td>
+                                    <td>89</td>
+                                    <td><span class="badge badge-warning">修改</span></td>
+                                    <td>3</td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td><button class="btn btn-sm btn-default">查看</button></td>
+                                    <td>修正数据录入错误</td>
+                                    <td><button class="btn btn-sm btn-primary">详情</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 1,258 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>...</button>
+                        <button>252</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="traceDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">操作日志详情</div>
+                <span class="modal-close" data-close-modal="traceDetailModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>操作时间</label>
+                    <input type="text" value="2024-01-15 13:15:42" readonly>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>数据表</label>
+                        <input type="text" value="experiment" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>记录ID</label>
+                        <input type="text" value="3" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>操作类型</label>
+                        <input type="text" value="修改" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>操作人ID</label>
+                        <input type="text" value="2 (李四)" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>变更前数据</label>
+                    <textarea rows="5" readonly>{
+  "id": 3,
+  "name": "抗肿瘤药物药效学研究",
+  "progress": 50,
+  "status": "进行中"
+}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>变更后数据</label>
+                    <textarea rows="5" readonly>{
+  "id": 3,
+  "name": "抗肿瘤药物药效学研究",
+  "progress": 65,
+  "status": "进行中"
+}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea rows="2" readonly>更新实验进度</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-close-modal="traceDetailModal">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

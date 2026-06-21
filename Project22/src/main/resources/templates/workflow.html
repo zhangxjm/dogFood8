@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验流程 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow" class="active">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">实验流程</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">实验流程</h2>
+                    <div class="page-breadcrumb">首页 / 实验流程</div>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" class="search-input" placeholder="请输入流程名称搜索">
+                            <button class="btn btn-primary">搜索</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-success" data-open-modal="workflowModal">+ 新增流程</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>流程名称</th>
+                                    <th>描述</th>
+                                    <th>步骤数</th>
+                                    <th>创建人</th>
+                                    <th>所属团队</th>
+                                    <th>创建时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>抗肿瘤药物药效学评价流程</td>
+                                    <td>用于评价抗肿瘤候选化合物在动物模型中的疗效</td>
+                                    <td>6</td>
+                                    <td>张三</td>
+                                    <td>肿瘤研发团队</td>
+                                    <td>2024-01-05 10:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary" data-open-modal="stepModal">配置步骤</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>药物安全性评价流程</td>
+                                    <td>新药临床前毒理学研究标准流程</td>
+                                    <td>8</td>
+                                    <td>李四</td>
+                                    <td>安全评价团队</td>
+                                    <td>2024-01-03 14:20</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary" data-open-modal="stepModal">配置步骤</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>细胞培养标准操作流程</td>
+                                    <td>哺乳动物细胞培养及传代标准操作规程</td>
+                                    <td>5</td>
+                                    <td>王五</td>
+                                    <td>细胞生物学团队</td>
+                                    <td>2023-12-28 09:15</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary" data-open-modal="stepModal">配置步骤</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>临床样本处理流程</td>
+                                    <td>临床试验生物样本接收、处理、存储流程</td>
+                                    <td>7</td>
+                                    <td>赵六</td>
+                                    <td>临床研究团队</td>
+                                    <td>2023-12-20 16:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary" data-open-modal="stepModal">配置步骤</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 24 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="workflowModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">新增实验流程</div>
+                <span class="modal-close" data-close-modal="workflowModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>流程名称</label>
+                        <input type="text" placeholder="请输入流程名称">
+                    </div>
+                    <div class="form-group">
+                        <label>所属团队</label>
+                        <select>
+                            <option value="">请选择</option>
+                            <option value="1">肿瘤研发团队</option>
+                            <option value="2">安全评价团队</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>流程描述</label>
+                        <textarea rows="4" placeholder="请输入流程描述"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-close-modal="workflowModal">取消</button>
+                <button class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="stepModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">流程步骤配置 - 抗肿瘤药物药效学评价流程</div>
+                <span class="modal-close" data-close-modal="stepModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-name">细胞培养准备</div>
+                            <div class="step-desc">复苏肿瘤细胞株，传代培养至所需数量</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-name">动物模型建立</div>
+                            <div class="step-desc">裸鼠皮下接种肿瘤细胞，建立异种移植瘤模型</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-name">分组给药</div>
+                            <div class="step-desc">随机分组，设置对照组和给药组，按方案给药</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-name">指标监测</div>
+                            <div class="step-desc">定期测量肿瘤体积、小鼠体重等指标</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-name">样本采集</div>
+                            <div class="step-desc">实验终点处死动物，采集肿瘤组织及血液样本</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                    <div class="workflow-step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <div class="step-name">数据分析</div>
+                            <div class="step-desc">统计分析实验数据，计算肿瘤抑制率等指标</div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-sm btn-default">编辑</button>
+                            <button class="btn btn-sm btn-danger">删除</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:16px;text-align:center;">
+                    <button class="btn btn-primary">+ 添加步骤</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-close-modal="stepModal">关闭</button>
+                <button class="btn btn-primary">保存配置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

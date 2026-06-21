@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  biopharma-app:
+    build: .
+    container_name: biopharma-rdms
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./uploads:/app/uploads
+      - ./exports:/app/exports
+    depends_on:
+      tdengine:
+        condition: service_started
+    environment:
+      - TDENGINE_ENABLED=true
+      - TDENGINE_URL=jdbc:TAOS://tdengine:6030/biopharma
+    networks:
+      - biopharma-net
+
+  tdengine:
+    image: tdengine/tdengine:3.0.5.0
+    container_name: biopharma-tdengine
+    ports:
+      - "6030:6030"
+      - "6041:6041"
+    volumes:
+      - tdengine-data:/var/lib/taos
+    environment:
+      - TAOS_FQDN=tdengine
+    networks:
+      - biopharma-net
+
+volumes:
+  tdengine-data:
+
+networks:
+  biopharma-net:
+    driver: bridge

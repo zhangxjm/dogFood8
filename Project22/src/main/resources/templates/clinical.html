@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>临床数据 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical" class="active">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">临床数据</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">临床数据</h2>
+                    <div class="page-breadcrumb">首页 / 临床数据</div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:16px;">数据录入</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>患者编号</label>
+                                <input type="text" placeholder="请输入患者编号">
+                            </div>
+                            <div class="form-group">
+                                <label>关联药品</label>
+                                <select>
+                                    <option value="">请选择药品</option>
+                                    <option value="1">新型抗肿瘤药物</option>
+                                    <option value="2">糖尿病治疗新药</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>随访日期</label>
+                                <input type="date">
+                            </div>
+                            <div class="form-group">
+                                <label>录入人</label>
+                                <input type="text" placeholder="请输入录入人">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>参数名称</label>
+                                <input type="text" placeholder="请输入参数名称">
+                            </div>
+                            <div class="form-group">
+                                <label>参数值</label>
+                                <input type="text" placeholder="请输入参数值">
+                            </div>
+                            <div class="form-group">
+                                <label>单位</label>
+                                <input type="text" placeholder="请输入单位">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>备注</label>
+                            <textarea rows="2" placeholder="请输入备注信息"></textarea>
+                        </div>
+                        <div style="text-align:right;">
+                            <button type="button" class="btn btn-default">重置</button>
+                            <button type="submit" class="btn btn-primary">保存数据</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" class="search-input" placeholder="患者编号搜索">
+                            <select>
+                                <option value="">全部药品</option>
+                                <option value="1">新型抗肿瘤药物</option>
+                                <option value="2">糖尿病治疗新药</option>
+                            </select>
+                            <input type="date" placeholder="开始日期">
+                            <span>至</span>
+                            <input type="date" placeholder="结束日期">
+                            <button class="btn btn-primary">搜索</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-warning">批量导入</button>
+                            <button class="btn btn-success">批量导出</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>患者编号</th>
+                                    <th>关联药品</th>
+                                    <th>随访日期</th>
+                                    <th>参数名称</th>
+                                    <th>参数值</th>
+                                    <th>单位</th>
+                                    <th>录入人</th>
+                                    <th>创建时间</th>
+                                    <th>备注</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>P-2024-001</td>
+                                    <td>新型抗肿瘤药物</td>
+                                    <td>2024-01-15</td>
+                                    <td>白细胞计数</td>
+                                    <td>4.2</td>
+                                    <td>×10^9/L</td>
+                                    <td>王五</td>
+                                    <td>2024-01-15 14:30</td>
+                                    <td>正常范围</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>P-2024-001</td>
+                                    <td>新型抗肿瘤药物</td>
+                                    <td>2024-01-15</td>
+                                    <td>血红蛋白</td>
+                                    <td>128</td>
+                                    <td>g/L</td>
+                                    <td>王五</td>
+                                    <td>2024-01-15 14:32</td>
+                                    <td>正常范围</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>P-2024-002</td>
+                                    <td>糖尿病治疗新药</td>
+                                    <td>2024-01-14</td>
+                                    <td>空腹血糖</td>
+                                    <td>7.2</td>
+                                    <td>mmol/L</td>
+                                    <td>赵六</td>
+                                    <td>2024-01-14 10:15</td>
+                                    <td>略高于正常</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>P-2024-002</td>
+                                    <td>糖尿病治疗新药</td>
+                                    <td>2024-01-14</td>
+                                    <td>餐后2小时血糖</td>
+                                    <td>9.8</td>
+                                    <td>mmol/L</td>
+                                    <td>赵六</td>
+                                    <td>2024-01-14 10:18</td>
+                                    <td>-</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>P-2024-003</td>
+                                    <td>心脑血管药物</td>
+                                    <td>2024-01-13</td>
+                                    <td>血压(收缩压)</td>
+                                    <td>135</td>
+                                    <td>mmHg</td>
+                                    <td>孙七</td>
+                                    <td>2024-01-13 09:00</td>
+                                    <td>-</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 328 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>...</button>
+                        <button>66</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

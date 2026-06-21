@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统主界面 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard" class="active">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">系统概览</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">系统概览</h2>
+                    <div class="page-breadcrumb">首页 / 系统概览</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-label">药品总数</div>
+                        <div class="stat-value">128</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">进行中实验</div>
+                        <div class="stat-value">36</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">试剂耗材</div>
+                        <div class="stat-value">256</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">待处理任务</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom:16px;">最近活动</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>时间</th>
+                                    <th>操作人</th>
+                                    <th>操作类型</th>
+                                    <th>操作内容</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2024-01-15 14:30</td>
+                                    <td>张三</td>
+                                    <td><span class="badge badge-info">新增</span></td>
+                                    <td>新增药品：新型抗肿瘤药物BP-2024-001</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 13:15</td>
+                                    <td>李四</td>
+                                    <td><span class="badge badge-warning">修改</span></td>
+                                    <td>修改实验 EXP-001 进度为 65%</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 11:20</td>
+                                    <td>王五</td>
+                                    <td><span class="badge badge-success">完成</span></td>
+                                    <td>完成临床数据录入：患者 P-2024-015</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-15 10:05</td>
+                                    <td>赵六</td>
+                                    <td><span class="badge badge-danger">删除</span></td>
+                                    <td>删除过期试剂：R-2023-098</td>
+                                </tr>
+                                <tr>
+                                    <td>2024-01-14 17:45</td>
+                                    <td>张三</td>
+                                    <td><span class="badge badge-info">新增</span></td>
+                                    <td>新增实验流程：药物安全性评价流程</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

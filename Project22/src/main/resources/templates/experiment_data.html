@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实验数据 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data" class="active">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">实验数据</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">实验数据</h2>
+                    <div class="page-breadcrumb">首页 / 实验数据</div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom:16px;">数据录入</h3>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>选择实验</label>
+                                <select>
+                                    <option value="">请选择实验</option>
+                                    <option value="1">EXP-2024-001 抗肿瘤药物药效学研究</option>
+                                    <option value="2">EXP-2024-002 糖尿病药物安全性评价</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>参数名称</label>
+                                <input type="text" placeholder="请输入参数名称">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>参数值</label>
+                                <input type="text" placeholder="请输入参数值">
+                            </div>
+                            <div class="form-group">
+                                <label>单位</label>
+                                <input type="text" placeholder="请输入单位">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>记录时间</label>
+                                <input type="datetime-local">
+                            </div>
+                            <div class="form-group">
+                                <label>录入人</label>
+                                <input type="text" placeholder="请输入录入人">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>备注</label>
+                            <textarea rows="2" placeholder="请输入备注信息"></textarea>
+                        </div>
+                        <div style="text-align:right;">
+                            <button type="button" class="btn btn-default">重置</button>
+                            <button type="submit" class="btn btn-primary">保存数据</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <label>选择实验：</label>
+                            <select>
+                                <option value="">全部实验</option>
+                                <option value="1">EXP-2024-001 抗肿瘤药物药效学研究</option>
+                                <option value="2">EXP-2024-002 糖尿病药物安全性评价</option>
+                            </select>
+                            <input type="text" class="search-input" placeholder="参数名称搜索">
+                            <button class="btn btn-primary">搜索</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-warning">批量导入</button>
+                            <button class="btn btn-success">批量导出</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>所属实验</th>
+                                    <th>参数名称</th>
+                                    <th>参数值</th>
+                                    <th>单位</th>
+                                    <th>记录时间</th>
+                                    <th>录入人</th>
+                                    <th>备注</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>EXP-2024-001</td>
+                                    <td>肿瘤抑制率</td>
+                                    <td>78.5</td>
+                                    <td>%</td>
+                                    <td>2024-01-12 10:30</td>
+                                    <td>张三</td>
+                                    <td>小鼠模型实验第14天</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>EXP-2024-001</td>
+                                    <td>体重变化</td>
+                                    <td>-2.3</td>
+                                    <td>g</td>
+                                    <td>2024-01-12 10:35</td>
+                                    <td>张三</td>
+                                    <td>给药组小鼠平均体重变化</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>EXP-2024-001</td>
+                                    <td>血清ALT</td>
+                                    <td>45.2</td>
+                                    <td>U/L</td>
+                                    <td>2024-01-12 11:00</td>
+                                    <td>李四</td>
+                                    <td>肝功能指标检测</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>EXP-2024-002</td>
+                                    <td>空腹血糖</td>
+                                    <td>6.8</td>
+                                    <td>mmol/L</td>
+                                    <td>2024-01-10 09:15</td>
+                                    <td>王五</td>
+                                    <td>给药2周后检测</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>EXP-2024-002</td>
+                                    <td>糖化血红蛋白</td>
+                                    <td>5.9</td>
+                                    <td>%</td>
+                                    <td>2024-01-10 09:20</td>
+                                    <td>王五</td>
+                                    <td>长期血糖控制指标</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 156 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>...</button>
+                        <button>32</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

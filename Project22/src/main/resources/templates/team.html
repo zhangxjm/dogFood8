@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队管理 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team" class="active">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">团队管理</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">团队管理</h2>
+                    <div class="page-breadcrumb">首页 / 团队管理</div>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <input type="text" class="search-input" placeholder="请输入团队名称搜索">
+                            <button class="btn btn-primary">搜索</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-success" data-open-modal="teamModal">+ 新增团队</button>
+                        </div>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>团队名称</th>
+                                    <th>团队描述</th>
+                                    <th>团队负责人</th>
+                                    <th>成员数量</th>
+                                    <th>创建时间</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>肿瘤研发团队</td>
+                                    <td>专注于抗肿瘤新药研发，包括靶点发现、化合物筛选及临床前研究</td>
+                                    <td>张博士</td>
+                                    <td>15</td>
+                                    <td>2023-06-01 09:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>代谢疾病团队</td>
+                                    <td>糖尿病、肥胖等代谢疾病领域的创新药物研发</td>
+                                    <td>李博士</td>
+                                    <td>12</td>
+                                    <td>2023-06-15 10:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>心血管团队</td>
+                                    <td>心脑血管疾病新药研发及评价</td>
+                                    <td>王博士</td>
+                                    <td>10</td>
+                                    <td>2023-07-01 14:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>安全评价团队</td>
+                                    <td>新药临床前毒理学研究及安全性评价</td>
+                                    <td>赵博士</td>
+                                    <td>8</td>
+                                    <td>2023-07-10 09:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>细胞生物学团队</td>
+                                    <td>细胞生物学研究及细胞模型构建</td>
+                                    <td>孙博士</td>
+                                    <td>7</td>
+                                    <td>2023-08-01 11:00</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>临床研究团队</td>
+                                    <td>临床试验设计、实施及监查</td>
+                                    <td>周博士</td>
+                                    <td>9</td>
+                                    <td>2023-08-15 15:30</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="btn btn-sm btn-primary">成员</button>
+                                            <button class="btn btn-sm btn-default">编辑</button>
+                                            <button class="btn btn-sm btn-danger" data-confirm-delete>删除</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination">
+                        <span class="pagination-info">共 8 条记录</span>
+                        <button>&lt;</button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="teamModal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">新增团队</div>
+                <span class="modal-close" data-close-modal="teamModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label>团队名称</label>
+                        <input type="text" placeholder="请输入团队名称">
+                    </div>
+                    <div class="form-group">
+                        <label>团队负责人</label>
+                        <select>
+                            <option value="">请选择负责人</option>
+                            <option value="1">张博士</option>
+                            <option value="2">李博士</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>团队描述</label>
+                        <textarea rows="4" placeholder="请输入团队描述"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" data-close-modal="teamModal">取消</button>
+                <button class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

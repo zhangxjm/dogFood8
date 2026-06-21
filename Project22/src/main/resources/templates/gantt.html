@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>研发进度甘特图 - 生物医药研发数据管理系统</title>
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">研发数据管理系统</div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="/dashboard">系统概览</a></li>
+                <li><a href="/drug">药品管理</a></li>
+                <li><a href="/experiment">实验管理</a></li>
+                <li><a href="/experiment/data">实验数据</a></li>
+                <li><a href="/reagent">试剂耗材</a></li>
+                <li><a href="/clinical">临床数据</a></li>
+                <li><a href="/workflow">实验流程</a></li>
+                <li><a href="/gantt" class="active">甘特图</a></li>
+                <li><a href="/trace">数据溯源</a></li>
+                <li><a href="/team">团队管理</a></li>
+                <li><a href="/user">用户管理</a></li>
+            </ul>
+        </aside>
+        <div class="main-wrapper">
+            <header class="header">
+                <div class="header-left">研发进度甘特图</div>
+                <div class="header-right">
+                    <span class="user-info">欢迎您，管理员</span>
+                    <span class="logout-btn" id="logoutBtn">退出登录</span>
+                </div>
+            </header>
+            <main class="content">
+                <div class="page-header">
+                    <h2 class="page-title">研发进度甘特图</h2>
+                    <div class="page-breadcrumb">首页 / 研发进度甘特图</div>
+                </div>
+                <div class="card">
+                    <div class="toolbar">
+                        <div class="toolbar-left">
+                            <label>年度：</label>
+                            <select>
+                                <option>2024年</option>
+                                <option>2025年</option>
+                            </select>
+                            <label>团队：</label>
+                            <select>
+                                <option value="">全部团队</option>
+                                <option>肿瘤研发团队</option>
+                                <option>代谢疾病团队</option>
+                                <option>心血管团队</option>
+                            </select>
+                            <label>研发阶段：</label>
+                            <select>
+                                <option value="">全部阶段</option>
+                                <option>靶点发现</option>
+                                <option>临床前研究</option>
+                                <option>I期临床</option>
+                                <option>II期临床</option>
+                                <option>III期临床</option>
+                            </select>
+                            <button class="btn btn-primary">筛选</button>
+                        </div>
+                        <div class="toolbar-right">
+                            <button class="btn btn-default">导出图片</button>
+                        </div>
+                    </div>
+                    <div class="gantt-container">
+                        <div class="gantt-chart">
+                            <div class="gantt-header">
+                                <div class="gantt-cell label">项目名称 / 研发阶段</div>
+                                <div class="gantt-cell">1月</div>
+                                <div class="gantt-cell">2月</div>
+                                <div class="gantt-cell">3月</div>
+                                <div class="gantt-cell">4月</div>
+                                <div class="gantt-cell">5月</div>
+                                <div class="gantt-cell">6月</div>
+                                <div class="gantt-cell">7月</div>
+                                <div class="gantt-cell">8月</div>
+                                <div class="gantt-cell">9月</div>
+                                <div class="gantt-cell">10月</div>
+                                <div class="gantt-cell">11月</div>
+                                <div class="gantt-cell">12月</div>
+                            </div>
+
+                            <div class="gantt-row">
+                                <div class="gantt-cell label">BP-2024-001 新型抗肿瘤药物</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar" style="position:absolute;top:8px;left:0%;width:50%;">临床前研究</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-cell label" style="padding-left:32px;">└ 药效学研究</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar success" style="position:absolute;top:8px;left:0%;width:25%;">已完成</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-cell label" style="padding-left:32px;">└ 安全性评价</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar" style="position:absolute;top:8px;left:16%;width:33%;">进行中 65%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gantt-row">
+                                <div class="gantt-cell label">BP-2024-002 糖尿病治疗新药</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar warning" style="position:absolute;top:8px;left:8%;width:58%;">I/II期临床</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-cell label" style="padding-left:32px;">└ I期临床试验</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar success" style="position:absolute;top:8px;left:8%;width:25%;">已完成</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-cell label" style="padding-left:32px;">└ IIa期临床试验</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar" style="position:absolute;top:8px;left:33%;width:33%;">进行中 45%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gantt-row">
+                                <div class="gantt-cell label">BP-2023-015 心脑血管药物</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar" style="position:absolute;top:8px;left:0%;width:75%;">III期临床</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="gantt-row">
+                                <div class="gantt-cell label" style="padding-left:32px;">└ III期临床试验</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar" style="position:absolute;top:8px;left:0%;width:58%;">进行中 78%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="gantt-row">
+                                <div class="gantt-cell label">BP-2023-003 自身免疫疾病药物</div>
+                                <div class="gantt-cell" colspan="12">
+                                    <div style="position:relative;height:40px;">
+                                        <div class="gantt-bar danger" style="position:absolute;top:8px;left:0%;width:42%;">II期临床</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px;display:flex;gap:20px;justify-content:center;font-size:13px;color:#666;">
+                        <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:12px;background:#1e88e5;border-radius:2px;"></div>进行中</div>
+                        <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:12px;background:#43a047;border-radius:2px;"></div>已完成</div>
+                        <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:12px;background:#fb8c00;border-radius:2px;"></div>计划中</div>
+                        <div style="display:flex;align-items:center;gap:6px;"><div style="width:20px;height:12px;background:#e53935;border-radius:2px;"></div>延期</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
